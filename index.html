@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pantheon EQ</title>
 <link rel="stylesheet"
- href="css/style.css?v=050">
+ href="css/style.css?v=051">
 </head>
 <body>
 <header>
@@ -43,7 +43,7 @@
 
 
 
-<div class="eq-navigation" role="group"
+<button id="compact-menu" type="button" aria-label="Меню" aria-expanded="false">☰</button><div hidden class="eq-navigation" role="group"
      aria-label="Разделы сайта">
   <button type="button" data-page="home">⌂<span>Главная</span></button>
   <button type="button" data-page="history">▤<span>Записи</span></button>
@@ -626,7 +626,7 @@
 </section>
 
 <section class="panel simple-home" id="new">
-  <h1>Как ты себя чувствуешь?</h1>
+  <h1>Как настроение?</h1>
   <p class="muted">Выбери своё состояние</p>
 
   <form method="post" action="/add">
@@ -635,13 +635,13 @@
       <label class="simple-emotion calm">
         <input type="radio" name="emotion"
           value="Спокойствие" required>
-        <span><i>😌</i>Нормально</span>
+        <span><i>😌</i>Спокойно</span>
       </label>
 
       <label class="simple-emotion irritation">
         <input type="radio" name="emotion"
           value="Раздражение" required>
-        <span><i>😤</i>Раздражение</span>
+        <span><i>😤</i>Раздражён</span>
       </label>
 
       <label class="simple-emotion anger">
@@ -652,13 +652,13 @@
 
     </div>
 
-    <div id="simple-comment" hidden>
-      <label for="situation">В связи с чем?</label>
+    <div id="simple-comment">
+      <label for="situation">Почему?</label>
       <textarea id="situation" name="situation"
         maxlength="5000" rows="3"
         placeholder="Комментарий (необязательно)"></textarea>
-      <button class="primary big-save" type="submit">
-        Сохранить
+      <button class="primary big-save" type="submit" hidden>
+        Подтвердить
       </button>
     </div>
   </form>
@@ -682,7 +682,7 @@
 
 </section>
 
-<footer>PANTHEON EQ · V0.5.0 · Облачная версия</footer>
+<footer>PANTHEON EQ · V0.5.1 · Облачная версия</footer>
 </main>
 
 
@@ -702,6 +702,6 @@
     aria-label="Меню" aria-expanded="false">☰</button>
 </div>
 
-<script src="js/interface.js?v=050"></script><script type="module" src="js/cloud.js?v=050"></script>
+<script src="js/interface.js?v=051"></script><script type="module" src="js/cloud.js?v=051"></script>
 </body>
 </html>

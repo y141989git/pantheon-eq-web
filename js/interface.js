@@ -118,3 +118,59 @@ document.querySelectorAll("[data-page]").forEach(button => {
 });
 
 openEqPage("home", false);
+
+
+// V0.5.1
+const compact = document.getElementById("compact-menu");
+const navigation = document.querySelector(".eq-navigation");
+const moodForm = document.querySelector("#new form");
+const saveMood = moodForm.querySelector(".big-save");
+const commentBox = document.getElementById("simple-comment");
+let moodTimer;
+
+compact.onclick = () => {
+  navigation.hidden = !navigation.hidden;
+  compact.setAttribute("aria-expanded", String(!navigation.hidden));
+};
+
+navigation.querySelectorAll("button").forEach(button => {
+  button.addEventListener("click", () => {
+    navigation.hidden = true;
+    compact.setAttribute("aria-expanded","false");
+  });
+});
+
+const moodColors = {
+  "Спокойствие":"calm",
+  "Раздражение":"irritation",
+  "Гнев":"anger"
+};
+
+moodForm.querySelectorAll("input[name=emotion]").forEach(input => {
+  input.addEventListener("change", () => {
+    clearTimeout(moodTimer);
+    root.dataset.mood = moodColors[input.value];
+    root.dataset.flash = moodColors[input.value];
+    commentBox.hidden = false;
+    saveMood.hidden = false;
+    moodTimer = setTimeout(() => {
+      delete root.dataset.flash;
+    }, 1600);
+  });
+});
+
+moodForm.addEventListener("reset", () => {
+  clearTimeout(moodTimer);
+  delete root.dataset.mood;
+  delete root.dataset.flash;
+  queueMicrotask(() => {
+    commentBox.hidden = false;
+    saveMood.hidden = true;
+  });
+});
+
+document.getElementById("logout").addEventListener("click", () => {
+  moodForm.reset();
+  openEqPage("home");
+  navigation.hidden = true;
+});

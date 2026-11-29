@@ -743,3 +743,136 @@ main {
     font-size:10px;
   }
 }
+
+
+/* V0.5.1 */
+body {
+  transition: background-color .7s ease;
+}
+html[data-flash=calm] body {
+  background-color:#bce8cc;
+}
+html[data-flash=irritation] body {
+  background-color:#f8e6a1;
+}
+html[data-flash=anger] body {
+  background-color:#f3b8b8;
+}
+html[data-theme=dark][data-flash=calm] body {
+  background-color:#174b32;
+}
+html[data-theme=dark][data-flash=irritation] body {
+  background-color:#514417;
+}
+html[data-theme=dark][data-flash=anger] body {
+  background-color:#542424;
+}
+header {
+  padding:7px 12px!important;
+  min-height:0!important;
+}
+header .brand small {
+  display:none;
+}
+header .brand strong {
+  font-size:12px;
+}
+header .logo {
+  font-size:18px;
+}
+header .theme {
+  width:34px;
+  height:34px;
+}
+main {
+  position:relative;
+  padding-top:6px!important;
+}
+.account-bar {
+  margin:0 44px 5px 0!important;
+  min-height:32px;
+}
+.account-bar small {
+  font-size:10px;
+}
+.account-bar button {
+  width:30px;
+  height:30px;
+}
+#compact-menu {
+  position:absolute;
+  top:5px;
+  right:10px;
+  width:38px;
+  height:38px;
+  font-size:22px;
+  border-radius:10px;
+  z-index:30;
+}
+.eq-navigation {
+  position:relative!important;
+  top:auto!important;
+  margin:5px 0!important;
+}
+#new.simple-home {
+  margin-top:0!important;
+  padding:12px 8px!important;
+  background:transparent;
+  border:0;
+  box-shadow:none;
+}
+.simple-home h1 {
+  font-size:24px;
+  margin:4px 0 8px;
+}
+.simple-home > p {
+  display:none;
+}
+.simple-emotions {
+  margin:12px 0 16px;
+  gap:7px;
+}
+.simple-emotion span {
+  min-height:122px;
+  border:2px solid var(--emotion);
+  background:color-mix(in srgb,var(--emotion) 16%,transparent);
+  color:inherit;
+  font-size:12px;
+}
+.simple-emotion i {
+  font-size:clamp(42px,13vw,65px);
+}
+.simple-emotion.calm {
+  --emotion:#29965e;
+}
+.simple-emotion.irritation {
+  --emotion:#d4a017;
+}
+.simple-emotion.anger {
+  --emotion:#d34343;
+}
+.simple-emotion input:checked + span {
+  background:color-mix(in srgb,var(--emotion) 35%,transparent);
+  box-shadow:0 0 0 2px var(--emotion);
+}
+#simple-comment textarea {
+  min-height:78px;
+  margin-bottom:8px;
+}
+.big-save {
+  min-height:55px;
+  width:100%;
+  color:white!important;
+}
+html[data-mood=calm] .big-save {
+  background:#29965e!important;
+}
+html[data-mood=irritation] .big-save {
+  background:#b38400!important;
+}
+html[data-mood=anger] .big-save {
+  background:#d34343!important;
+}
+@media(prefers-reduced-motion:reduce) {
+  body {transition:none;}
+}
