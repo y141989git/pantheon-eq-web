@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pantheon EQ</title>
 <link rel="stylesheet"
- href="css/style.css?v=053">
+ href="css/style.css?v=054">
 </head>
 <body>
 <header>
@@ -49,6 +49,8 @@
   <button type="button" data-page="history">▤<span>Записи</span></button>
   <button type="button" data-page="calendar">▦<span>Календарь</span></button>
   <button type="button" data-page="statistics">▥<span>Статистика</span></button>
+<button type="button" data-page="appearance">◈<span>Оформление</span></button>
+
 </div>
 
 
@@ -632,22 +634,22 @@
   <form method="post" action="/add">
     <div class="simple-emotions">
 
-      <label class="simple-emotion calm">
+      <label class="simple-emotion anger">
         <input type="radio" name="emotion"
-          value="Спокойствие" required>
-        <span><i>😌</i>Спокойно</span>
+          value="Гнев" required>
+        <span><i>😡</i>Гнев</span>
       </label>
 
-      <label class="simple-emotion irritation">
+<label class="simple-emotion irritation">
         <input type="radio" name="emotion"
           value="Раздражение" required>
         <span><i>😤</i>Раздражён</span>
       </label>
 
-      <label class="simple-emotion anger">
+<label class="simple-emotion calm">
         <input type="radio" name="emotion"
-          value="Гнев" required>
-        <span><i>😡</i>Гнев</span>
+          value="Спокойствие" required>
+        <span><i>😌</i>Спокойно</span>
       </label>
 
     </div>
@@ -692,7 +694,40 @@
 
 </section>
 
-<footer>PANTHEON EQ · V0.5.3 · Облачная версия</footer>
+<footer>PANTHEON EQ · V0.5.4 · Облачная версия</footer>
+
+<section class="panel" id="appearance" hidden>
+  <h2>Оформление</h2>
+  <h3>Цветовая гамма</h3>
+  <div class="palette-grid">
+    <button data-palette="lavender" type="button">
+      <i style="background:#7865bf"></i>Лаванда
+    </button>
+    <button data-palette="sage" type="button">
+      <i style="background:#638452"></i>Шалфей
+    </button>
+    <button data-palette="ocean" type="button">
+      <i style="background:#427ca8"></i>Океан
+    </button>
+    <button data-palette="sand" type="button">
+      <i style="background:#a98755"></i>Песок
+    </button>
+  </div>
+  <h3>Тема</h3>
+  <div class="appearance-row">
+    <button type="button" data-eq-theme="light">☀ Светлая</button>
+    <button type="button" data-eq-theme="dark">☾ Тёмная</button>
+  </div>
+  <h3>Размер шрифта</h3>
+  <div class="appearance-row">
+    <button id="font-minus" type="button">А−</button>
+    <strong id="font-value">18 px</strong>
+    <button id="font-plus" type="button">А+</button>
+  </div>
+  <p class="font-preview">Спокойствие помогает выбирать свою реакцию.</p>
+  <button id="appearance-reset" type="button">Сбросить оформление</button>
+</section>
+
 </main>
 
 
@@ -712,6 +747,6 @@
     aria-label="Меню" aria-expanded="false">☰</button>
 </div>
 
-<script src="js/interface.js?v=053"></script><script type="module" src="js/cloud.js?v=053"></script>
+<script src="js/interface.js?v=054"></script><script type="module" src="js/cloud.js?v=054"></script>
 </body>
 </html>

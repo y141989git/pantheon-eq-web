@@ -75,7 +75,7 @@ const eqPages = {
   home: ["#new"],
   history: ["#history"],
   calendar: ["#calendar"],
-  statistics: ["#analytics"]
+  statistics: ["#analytics"], appearance: ["#appearance"]
 };
 
 ["#home",".metrics","#quick","#relationships",
@@ -232,3 +232,85 @@ document.addEventListener("keydown", event => {
 });
 
 resizeComment();
+
+
+// V0.5.4
+const eqPalettes = ["lavender","sage","ocean","sand"];
+
+function eqPref(key, fallback) {
+    try { return localStorage.getItem(key) || fallback; }
+    catch { return fallback; }
+}
+
+function eqStore(key, value) {
+    try { localStorage.setItem(key, value); }
+    catch {}
+}
+
+let eqPalette = eqPref("eq-palette","lavender");
+if (!eqPalettes.includes(eqPalette)) eqPalette = "lavender";
+
+let eqFont = Number(eqPref("eq-font","18"));
+if (!Number.isFinite(eqFont)) eqFont = 18;
+eqFont = Math.max(14, Math.min(26, eqFont));
+
+function applyAppearance() {
+    root.dataset.palette = eqPalette;
+    root.style.setProperty("--eq-font", eqFont + "px");
+    root.style.fontSize = eqFont + "px";
+
+    document.getElementById("font-value").textContent =
+        eqFont + " px";
+
+    document.querySelectorAll("[data-palette]").forEach(b => {
+        b.setAttribute("aria-pressed",
+            String(b.dataset.palette === eqPalette));
+    });
+
+    document.querySelectorAll("[data-eq-theme]").forEach(b => {
+        b.setAttribute("aria-pressed",
+            String(b.dataset.eqTheme === root.dataset.theme));
+    });
+
+    eqStore("eq-palette",eqPalette);
+    eqStore("eq-font",String(eqFont));
+}
+
+document.querySelectorAll("[data-palette]").forEach(b => {
+    b.onclick = () => {
+        eqPalette = b.dataset.palette;
+        applyAppearance();
+    };
+});
+
+document.querySelectorAll("[data-eq-theme]").forEach(b => {
+    b.onclick = () => {
+        root.dataset.theme = b.dataset.eqTheme;
+        eqStore("eq-theme",root.dataset.theme);
+        updateThemeIcon();
+        applyAppearance();
+    };
+});
+
+theme.addEventListener("click",applyAppearance);
+
+document.getElementById("font-minus").onclick = () => {
+    eqFont = Math.max(14,eqFont-2);
+    applyAppearance();
+};
+
+document.getElementById("font-plus").onclick = () => {
+    eqFont = Math.min(26,eqFont+2);
+    applyAppearance();
+};
+
+document.getElementById("appearance-reset").onclick = () => {
+    eqPalette = "lavender";
+    eqFont = 18;
+    root.dataset.theme = "light";
+    eqStore("eq-theme","light");
+    updateThemeIcon();
+    applyAppearance();
+};
+
+applyAppearance();

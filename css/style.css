@@ -1056,3 +1056,195 @@ html[data-theme=dark] #next-thought {
 main {
     padding-bottom:85px!important;
 }
+
+
+/* V0.5.4 — personal appearance */
+
+:root {
+    --eq-font:18px;
+}
+
+html[data-palette=sage][data-theme=light] {
+    --bg:#eaf1e3;
+    --panel:#fafff7;
+    --text:#293a25;
+    --muted:#596b54;
+    --line:#d3dfcb;
+    --accent:#638452;
+    --soft:#dce9d3;
+}
+
+html[data-palette=ocean][data-theme=light] {
+    --bg:#e5eff8;
+    --panel:#f8fcff;
+    --text:#253b4c;
+    --muted:#536b7e;
+    --line:#cfdeea;
+    --accent:#427ca8;
+    --soft:#d9e9f5;
+}
+
+html[data-palette=sand][data-theme=light] {
+    --bg:#f5ede0;
+    --panel:#fffcf6;
+    --text:#44382a;
+    --muted:#786956;
+    --line:#e5d8c4;
+    --accent:#957344;
+    --soft:#eee1cd;
+}
+
+html[data-palette=sage][data-theme=dark] {
+    --bg:#182119;
+    --panel:#222e24;
+    --text:#e3eedf;
+    --muted:#b3c3ad;
+    --line:#394b37;
+    --accent:#a1c58c;
+    --soft:#334630;
+}
+
+html[data-palette=ocean][data-theme=dark] {
+    --bg:#15212c;
+    --panel:#202f3e;
+    --text:#e1edf7;
+    --muted:#afc3d5;
+    --line:#374d60;
+    --accent:#8dbfe5;
+    --soft:#2b4257;
+}
+
+html[data-palette=sand][data-theme=dark] {
+    --bg:#252018;
+    --panel:#332c22;
+    --text:#f0e6d5;
+    --muted:#c6b59e;
+    --line:#504333;
+    --accent:#d9b47d;
+    --soft:#483a29;
+}
+
+body {
+    font-size:var(--eq-font);
+}
+
+#analytics, #history, #calendar {
+    font-size:1rem;
+    line-height:1.55;
+    overflow-wrap:anywhere;
+}
+
+#analytics p, #history p, #calendar p,
+#analytics label, #history label,
+#analytics button, #history button,
+#analytics textarea, #history textarea,
+#analytics select, #history select,
+#analytics small, #history small,
+#analytics .muted, #history .muted,
+#analytics .stat-title, #history summary,
+#analytics span, #history .entry strong {
+    font-size:1rem!important;
+}
+
+#analytics h2, #history h2,
+#calendar h2, #appearance h2 {
+    font-size:1.35rem;
+}
+
+#analytics h3, #history h3,
+#appearance h3 {
+    font-size:1.1rem;
+}
+
+#calendar .calendar-day {
+    font-size:1rem;
+}
+
+#calendar .calendar-grid > small {
+    font-size:.78rem;
+}
+
+#simple-comment textarea {
+    font-size:1rem;
+    line-height:1.4;
+}
+
+.simple-emotion span {
+    font-size:.82rem;
+}
+
+#thought-text {
+    font-size:1.15rem;
+}
+
+#compact-menu {
+    background:var(--accent);
+}
+
+.eq-navigation {
+    background:var(--panel)!important;
+    width:min(230px,85vw);
+}
+
+.eq-navigation button span {
+    font-size:.9rem!important;
+}
+
+.palette-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+}
+
+.palette-grid button,
+.appearance-row button,
+#appearance-reset {
+    border:1px solid var(--line);
+    background:var(--bg);
+    color:var(--text);
+    border-radius:13px;
+    padding:12px 8px;
+    min-height:46px;
+    font-size:.9rem;
+}
+
+.palette-grid button {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:9px;
+}
+
+.palette-grid i {
+    display:block;
+    width:32px;
+    height:32px;
+    border-radius:50%;
+}
+
+#appearance button[aria-pressed=true] {
+    border:2px solid var(--accent);
+    background:var(--soft);
+}
+
+.appearance-row {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+}
+
+.appearance-row button {
+    flex:1;
+}
+
+.font-preview {
+    padding:16px;
+    border-radius:13px;
+    background:var(--soft);
+    font-size:1rem;
+}
+
+#appearance-reset {
+    width:100%;
+}
