@@ -198,3 +198,37 @@ showThought();
 window.addEventListener("pageshow", event => {
     if (event.persisted) showThought();
 });
+
+
+// V0.5.3
+const compactComment = document.getElementById("situation");
+
+function resizeComment() {
+    compactComment.style.height = "auto";
+    compactComment.style.height =
+        Math.min(180, Math.max(44, compactComment.scrollHeight + 2)) + "px";
+}
+
+compactComment.addEventListener("input", resizeComment);
+
+moodForm.addEventListener("reset", () => {
+    queueMicrotask(resizeComment);
+});
+
+document.addEventListener("click", event => {
+    if (!navigation.hidden &&
+        !navigation.contains(event.target) &&
+        !compact.contains(event.target)) {
+        navigation.hidden = true;
+        compact.setAttribute("aria-expanded","false");
+    }
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        navigation.hidden = true;
+        compact.setAttribute("aria-expanded","false");
+    }
+});
+
+resizeComment();

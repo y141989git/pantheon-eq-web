@@ -934,3 +934,125 @@ html[data-mood=anger] .big-save {
 html[data-theme=dark] .daily-thought {
     background:rgba(220,220,240,.045);
 }
+
+
+/* V0.5.3 */
+
+#compact-menu {
+    position:fixed!important;
+    top:auto!important;
+    left:auto!important;
+    right:16px!important;
+    bottom:calc(18px + env(safe-area-inset-bottom))!important;
+    width:52px;
+    height:52px;
+    border:0;
+    border-radius:50%;
+    background:#7865bf;
+    color:#fff;
+    font-size:24px;
+    box-shadow:0 5px 20px rgba(70,50,130,.25);
+    z-index:1000;
+}
+
+.eq-navigation {
+    position:fixed!important;
+    top:auto!important;
+    left:auto!important;
+    right:16px!important;
+    bottom:calc(82px + env(safe-area-inset-bottom))!important;
+    width:190px;
+    padding:8px;
+    margin:0!important;
+    display:grid;
+    grid-template-columns:1fr!important;
+    gap:5px;
+    border-radius:17px;
+    background:#fff;
+    box-shadow:0 6px 30px rgba(0,0,0,.18);
+    z-index:999;
+}
+
+.eq-navigation[hidden] {
+    display:none!important;
+}
+
+.eq-navigation button {
+    display:flex;
+    flex-direction:row;
+    align-items:center;
+    justify-content:flex-start;
+    gap:10px;
+    min-height:43px;
+    padding:8px 12px;
+}
+
+.eq-navigation button span {
+    font-size:14px!important;
+}
+
+html[data-theme=dark] .eq-navigation {
+    background:#25252d;
+}
+
+.account-bar {
+    margin-right:0!important;
+}
+
+#simple-comment textarea {
+    min-height:44px!important;
+    height:44px;
+    max-height:180px;
+    padding:10px 12px;
+    line-height:22px;
+    box-sizing:border-box;
+    resize:none;
+}
+
+.daily-thought {
+    position:relative;
+    margin:12px 0 8px;
+    padding:17px 18px 19px;
+    background:#e8f2d9;
+    border:1px solid #d8e6c7;
+    color:#394d30;
+}
+
+.thought-mark {
+    display:none!important;
+}
+
+.thought-top {
+    position:absolute;
+    right:8px;
+    bottom:6px;
+}
+
+#thought-text {
+    margin:0 0 16px;
+    font-size:clamp(19px,5.4vw,24px);
+    line-height:1.45;
+    color:inherit;
+}
+
+.daily-thought small {
+    padding-right:40px;
+}
+
+#next-thought {
+    color:#657b53;
+}
+
+html[data-theme=dark] .daily-thought {
+    background:#293b27;
+    border-color:#3e5238;
+    color:#dcebcf;
+}
+
+html[data-theme=dark] #next-thought {
+    color:#bed3ad;
+}
+
+main {
+    padding-bottom:85px!important;
+}
