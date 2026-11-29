@@ -1339,3 +1339,150 @@ body {
 #appearance-reset {
     margin-top:18px;
 }
+
+
+/* V0.5.6 — Chinese and weather */
+
+.chinese-daily,
+.weather-card {
+    margin:12px 0;
+    padding:16px;
+    border:1px solid var(--line);
+    border-radius:18px;
+    background:var(--panel);
+    color:var(--text);
+}
+
+.daily-heading {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    margin-bottom:12px;
+}
+
+.daily-heading small {
+    font-size:.68rem;
+    letter-spacing:1px;
+    color:var(--muted);
+}
+
+.daily-heading button {
+    border:1px solid var(--line);
+    background:var(--soft);
+    color:var(--text);
+    border-radius:10px;
+    padding:7px 10px;
+    min-height:36px;
+    font-size:.75rem;
+    cursor:pointer;
+}
+
+#daily-hanzi {
+    font-size:1.45rem;
+    font-weight:500;
+    line-height:1.6;
+    margin:6px 0;
+}
+
+#daily-pinyin {
+    font-size:.85rem;
+    color:var(--accent);
+    line-height:1.6;
+    margin:6px 0;
+}
+
+#daily-translation {
+    font-size:.95rem;
+    line-height:1.5;
+    margin:8px 0 0;
+}
+
+.weather-main {
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.weather-icon {
+    font-size:2.8rem;
+}
+
+.weather-temp {
+    font-size:2.5rem;
+    line-height:1.2;
+}
+
+.weather-card p {
+    margin:5px 0;
+}
+
+.weather-muted {
+    color:var(--muted);
+    font-size:.85rem;
+}
+
+.weather-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+    margin-top:14px;
+}
+
+.weather-grid > div {
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+    padding:10px;
+    border-radius:12px;
+    background:var(--bg);
+}
+
+.weather-grid small,
+.weather-hours small {
+    font-size:.7rem;
+    color:var(--muted);
+}
+
+.weather-grid strong {
+    font-size:.9rem;
+}
+
+.weather-card h3 {
+    font-size:.95rem;
+    margin:18px 0 10px;
+}
+
+.weather-hours {
+    display:flex;
+    overflow-x:auto;
+    gap:7px;
+    padding-bottom:8px;
+}
+
+.weather-hours > div {
+    flex:1 0 52px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:5px;
+    padding:9px 4px;
+    border-radius:10px;
+    background:var(--bg);
+}
+
+.weather-hours span {
+    font-size:1.4rem;
+}
+
+#weather-status,
+.weather-source {
+    display:block;
+    font-size:.65rem;
+    color:var(--muted);
+    margin-top:8px;
+}
+
+.weather-source a {
+    color:var(--muted);
+}

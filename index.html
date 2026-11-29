@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pantheon EQ</title>
 <link rel="stylesheet"
- href="css/style.css?v=055">
+ href="css/style.css?v=056">
 </head>
 <body>
 <header>
@@ -671,6 +671,30 @@
   <p id="thought-text"></p>
   <small>МИНУТА ДЛЯ СЕБЯ</small>
 </div>
+
+<div class="chinese-daily">
+  <div class="daily-heading">
+    <small>🇨🇳 КИТАЙСКИЙ · HSK 4–5</small>
+    <button type="button" id="next-chinese"
+      aria-label="Следующая фраза">↻</button>
+  </div>
+  <p id="daily-hanzi" lang="zh-CN"></p>
+  <p id="daily-pinyin"></p>
+  <p id="daily-translation"></p>
+</div>
+
+<div class="weather-card">
+  <div class="daily-heading">
+    <strong id="weather-city">Погода</strong>
+    <button type="button" id="weather-refresh">↻ Обновить</button>
+  </div>
+  <div id="weather-content">Загрузка погоды…</div>
+  <small id="weather-status" aria-live="polite"></small>
+  <small class="weather-source">
+    <a href="https://open-meteo.com/" target="_blank"
+       rel="noopener noreferrer">Open-Meteo</a>
+  </small>
+</div>
 </section>
 
 
@@ -691,7 +715,7 @@
 
 </section>
 
-<footer>PANTHEON EQ · V0.5.5 · Облачная версия</footer>
+<footer>PANTHEON EQ · V0.5.6 · Облачная версия</footer>
 
 <section class="panel" id="appearance" hidden>
   <h2>Оформление</h2>
@@ -752,6 +776,7 @@
     aria-label="Меню" aria-expanded="false">☰</button>
 </div>
 
-<script src="js/interface.js?v=055"></script><script type="module" src="js/cloud.js?v=055"></script>
+<script src="js/interface.js?v=056"></script><script type="module" src="js/cloud.js?v=056"></script>
+<script defer src="js/daily.js?v=056"></script>
 </body>
 </html>
