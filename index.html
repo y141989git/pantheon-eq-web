@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pantheon EQ</title>
 <link rel="stylesheet"
- href="css/style.css?v=051">
+ href="css/style.css?v=052">
 </head>
 <body>
 <header>
@@ -653,8 +653,8 @@
     </div>
 
     <div id="simple-comment">
-      <label for="situation">Почему?</label>
-      <textarea id="situation" name="situation"
+      
+      <textarea aria-label="Комментарий" id="situation" name="situation"
         maxlength="5000" rows="3"
         placeholder="Комментарий (необязательно)"></textarea>
       <button class="primary big-save" type="submit" hidden>
@@ -662,6 +662,16 @@
       </button>
     </div>
   </form>
+
+<div class="daily-thought">
+  <div class="thought-top">
+    <span class="thought-mark">❝</span>
+    <button type="button" id="next-thought"
+      aria-label="Следующая мысль">↻</button>
+  </div>
+  <p id="thought-text"></p>
+  <small>МИНУТА ДЛЯ СЕБЯ</small>
+</div>
 </section>
 
 
@@ -682,7 +692,7 @@
 
 </section>
 
-<footer>PANTHEON EQ · V0.5.1 · Облачная версия</footer>
+<footer>PANTHEON EQ · V0.5.2 · Облачная версия</footer>
 </main>
 
 
@@ -702,6 +712,6 @@
     aria-label="Меню" aria-expanded="false">☰</button>
 </div>
 
-<script src="js/interface.js?v=051"></script><script type="module" src="js/cloud.js?v=051"></script>
+<script src="js/interface.js?v=052"></script><script type="module" src="js/cloud.js?v=052"></script>
 </body>
 </html>

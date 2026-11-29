@@ -876,3 +876,61 @@ html[data-mood=anger] .big-save {
 @media(prefers-reduced-motion:reduce) {
   body {transition:none;}
 }
+
+
+/* V0.5.2 — daily thought */
+
+#simple-comment label[for=situation] {
+    display:none;
+}
+
+.daily-thought {
+    margin:20px 0 8px;
+    padding:16px 19px 20px;
+    border-radius:19px;
+    text-align:left;
+    border:1px solid var(--line);
+    background:rgba(120,120,140,.055);
+}
+
+.thought-top {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.thought-mark {
+    font-size:39px;
+    line-height:1;
+    opacity:.35;
+}
+
+#next-thought {
+    border:0;
+    background:transparent;
+    color:inherit;
+    opacity:.65;
+    font-size:23px;
+    min-width:44px;
+    min-height:44px;
+    padding:4px;
+    cursor:pointer;
+}
+
+#thought-text {
+    margin:6px 0 17px;
+    font-size:clamp(19px,5.4vw,24px);
+    font-weight:500;
+    line-height:1.45;
+    letter-spacing:-.35px;
+}
+
+.daily-thought small {
+    font-size:10px;
+    letter-spacing:2px;
+    opacity:.55;
+}
+
+html[data-theme=dark] .daily-thought {
+    background:rgba(220,220,240,.045);
+}
