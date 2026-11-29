@@ -350,7 +350,8 @@ function renderAnalytics() {
   target.append(cards);
 
   const total = counts.reduce((a,b)=>a+b,0);
-  const oldCount = rows.length-total;
+  const noteCount = rows.filter(e=>e.emotion==="Заметка").length;
+  const oldCount = rows.length-total-noteCount;
 
   if (total) {
     const strip = node("div","","emotion-strip");
@@ -368,6 +369,10 @@ function renderAnalytics() {
   target.append(node("p",
     "Всего записей: "+rows.length,"muted"));
 
+  if(noteCount) {
+    target.append(node("p","Свободные заметки: "+noteCount));
+  }
+
   if(oldCount) {
     target.append(node("small",
       "Другие эмоции из старых записей: "+oldCount));
@@ -377,7 +382,7 @@ function renderAnalytics() {
 
   const grouped = new Map();
 
-  rows.forEach(e=>{
+  rows.filter(e=>e.emotion!=="Заметка").forEach(e=>{
     const day = dateKey(e.created_at);
     if (!grouped.has(day)) grouped.set(day,[0,0,0]);
     const k = names.indexOf(e.emotion);
@@ -429,6 +434,7 @@ function renderAnalytics() {
     "Всего записей: "+rows.length,
     ...names.map((name,k)=>name+": "+counts[k]),
     "Другие эмоции: "+oldCount,
+    "Свободные заметки: "+noteCount,
     "",
     "ХРОНОЛОГИЯ:",
     ...[...rows].sort((a,b)=>
@@ -654,9 +660,32 @@ $("#new form").onsubmit = event => {
     }),
     () => {
       form.reset();
-      $("#simple-comment").hidden = true;
+      $("#simple-comment").hidden = false;
     }
   );
+};
+
+
+// V0.5.5 — independent text note
+$("#note-save").onclick = () => {
+    const form = $("#new form");
+    const text = $("#situation").value.trim();
+    if (!text || busy || !session) return;
+
+    mutate(
+        () => addRecord("episodes",{
+            emotion:"Заметка",
+            intensity:1,
+            category:"Другое",
+            situation:text,
+            reaction:"",
+            reflection:""
+        }),
+        () => {
+            form.reset();
+            $("#simple-comment").hidden = false;
+        }
+    );
 };
 
 $("#quick form").onsubmit = event => {

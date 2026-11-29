@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pantheon EQ</title>
 <link rel="stylesheet"
- href="css/style.css?v=054">
+ href="css/style.css?v=055">
 </head>
 <body>
 <header>
@@ -36,10 +36,7 @@
   <p id="auth-message" role="status"></p>
 </section>
 <main id="private-content" hidden>
-<div class="account-bar">
-  <small id="sync-status">Подключение...</small>
-  <button id="logout" class="theme">↪</button>
-</div>
+
 
 
 
@@ -656,9 +653,9 @@
 
     <div id="simple-comment">
       
-      <textarea aria-label="Комментарий" id="situation" name="situation"
+      <div class="comment-with-save"><textarea aria-label="Комментарий" id="situation" name="situation"
         maxlength="5000" rows="1"
-        placeholder="Комментарий (необязательно)"></textarea>
+        placeholder="Комментарий (необязательно)"></textarea><button id="note-save" type="button" hidden aria-label="Сохранить заметку">✓</button></div>
       <button class="primary big-save" type="submit" hidden>
         Подтвердить
       </button>
@@ -694,7 +691,7 @@
 
 </section>
 
-<footer>PANTHEON EQ · V0.5.4 · Облачная версия</footer>
+<footer>PANTHEON EQ · V0.5.5 · Облачная версия</footer>
 
 <section class="panel" id="appearance" hidden>
   <h2>Оформление</h2>
@@ -725,9 +722,17 @@
     <button id="font-plus" type="button">А+</button>
   </div>
   <p class="font-preview">Спокойствие помогает выбирать свою реакцию.</p>
-  <button id="appearance-reset" type="button">Сбросить оформление</button>
+  
+<h3>Порядок пунктов меню</h3>
+<p class="muted">Перемещай разделы вверх и вниз.</p>
+<div id="menu-order-list"></div>
+<button id="appearance-reset" type="button">Сбросить оформление</button>
 </section>
 
+<div class="account-bar bottom-account">
+  <small id="sync-status">Подключение...</small>
+  <button id="logout" class="theme">↪</button>
+</div>
 </main>
 
 
@@ -747,6 +752,6 @@
     aria-label="Меню" aria-expanded="false">☰</button>
 </div>
 
-<script src="js/interface.js?v=054"></script><script type="module" src="js/cloud.js?v=054"></script>
+<script src="js/interface.js?v=055"></script><script type="module" src="js/cloud.js?v=055"></script>
 </body>
 </html>

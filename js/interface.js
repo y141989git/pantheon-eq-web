@@ -314,3 +314,81 @@ document.getElementById("appearance-reset").onclick = () => {
 };
 
 applyAppearance();
+
+
+// V0.5.5 — menu order and free notes
+const noteButton = document.getElementById("note-save");
+
+function updateNoteButton() {
+    noteButton.hidden = !compactComment.value.trim();
+}
+
+compactComment.addEventListener("input",updateNoteButton);
+
+moodForm.addEventListener("reset",()=>{
+    queueMicrotask(updateNoteButton);
+});
+
+updateNoteButton();
+
+const menuButtons = [...navigation.querySelectorAll("[data-page]")];
+const defaultMenuOrder = menuButtons.map(b=>b.dataset.page);
+let menuOrder = [...defaultMenuOrder];
+
+try {
+    const saved = JSON.parse(eqPref("eq-menu-order","[]"));
+    if (Array.isArray(saved)) {
+        menuOrder = [...new Set(saved.filter(
+            x=>defaultMenuOrder.includes(x)
+        ))];
+        defaultMenuOrder.forEach(x=>{
+            if(!menuOrder.includes(x)) menuOrder.push(x);
+        });
+    }
+} catch {}
+
+function renderMenuOrder() {
+    const list = document.getElementById("menu-order-list");
+    list.replaceChildren();
+
+    menuOrder.forEach((key,index)=>{
+        const original = menuButtons.find(b=>b.dataset.page===key);
+        navigation.append(original);
+
+        const row = document.createElement("div");
+        row.className = "menu-order-row";
+
+        const label = document.createElement("span");
+        label.textContent = original.querySelector("span").textContent;
+        row.append(label);
+
+        [-1,1].forEach(direction=>{
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = direction===-1?"↑":"↓";
+            button.setAttribute("aria-label",
+                direction===-1?"Переместить вверх":"Переместить вниз");
+            const next = index+direction;
+            button.disabled = next<0 || next>=menuOrder.length;
+
+            button.onclick = ()=>{
+                [menuOrder[index],menuOrder[next]] =
+                    [menuOrder[next],menuOrder[index]];
+                renderMenuOrder();
+            };
+            row.append(button);
+        });
+
+        list.append(row);
+    });
+
+    eqStore("eq-menu-order",JSON.stringify(menuOrder));
+}
+
+document.getElementById("appearance-reset")
+    .addEventListener("click",()=>{
+        menuOrder = [...defaultMenuOrder];
+        renderMenuOrder();
+    });
+
+renderMenuOrder();
