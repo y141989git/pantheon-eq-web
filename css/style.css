@@ -1486,3 +1486,53 @@ body {
 .weather-source a {
     color:var(--muted);
 }
+
+/* V0.5.7 — compact dashboard */
+.weather-limits {
+    margin-left:auto;
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+    font-size:.9rem;
+}
+.weather-hours {
+    margin-top:10px;
+}
+.weather-hours > div {
+    flex:0 0 22%;
+    min-width:58px;
+}
+.dashboard-account-link {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:15px 18px;
+    margin:14px 0;
+    border:1px solid var(--line);
+    border-radius:16px;
+    background:var(--panel);
+    color:var(--text);
+    text-decoration:none;
+    font-size:1.15rem;
+    font-weight:600;
+}
+#compact-menu {
+    position:fixed!important;
+    left:50%!important;
+    right:auto!important;
+    bottom:calc(16px + env(safe-area-inset-bottom))!important;
+    transform:translateX(-50%)!important;
+    width:76px!important;
+    height:40px!important;
+    border-radius:24px!important;
+    font-size:23px!important;
+}
+.eq-navigation {
+    left:50%!important;
+    right:auto!important;
+    bottom:calc(66px + env(safe-area-inset-bottom))!important;
+    transform:translateX(-50%)!important;
+}
+#private-content {
+    padding-bottom:80px;
+}

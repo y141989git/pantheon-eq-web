@@ -79,28 +79,13 @@ async function weather() {
     try {
         const p=await position();
 
+
         const params=new URLSearchParams({
             latitude:p.lat,
             longitude:p.lon,
-            current:[
-                "temperature_2m",
-                "relative_humidity_2m",
-                "apparent_temperature",
-                "weather_code",
-                "pressure_msl",
-                "wind_speed_10m"
-            ].join(","),
-            hourly:[
-                "temperature_2m",
-                "weather_code",
-                "precipitation_probability"
-            ].join(","),
-            daily:[
-                "sunrise","sunset",
-                "temperature_2m_max",
-                "temperature_2m_min"
-            ].join(","),
-            wind_speed_unit:"ms",
+            current:"temperature_2m,weather_code,is_day",
+            hourly:"temperature_2m,weather_code,precipitation_probability,is_day",
+            daily:"temperature_2m_max,temperature_2m_min",
             timezone:"auto",
             forecast_days:"2"
         });
@@ -120,51 +105,51 @@ async function weather() {
         const target=$("weather-content");
         target.replaceChildren();
 
+
+        function weatherIcon(code,day) {
+            if(!day && code===0) return "🌙";
+            if(!day && code<=2) return "☁️";
+            return condition(code)[0];
+        }
+
         const top=element("div",undefined,"weather-main");
         top.append(
-            element("span",emoji,"weather-icon"),
-            element("strong",value(w.temperature_2m,"°C"),"weather-temp")
+            element("span",
+                weatherIcon(w.weather_code,w.is_day),
+                "weather-icon"),
+            element("strong",
+                value(w.temperature_2m,"°"),
+                "weather-temp")
         );
+
+        const limits=element("div",undefined,"weather-limits");
+        limits.append(
+            element("small","Мин. "+value(d.daily.temperature_2m_min[0],"°")),
+            element("small","Макс. "+value(d.daily.temperature_2m_max[0],"°"))
+        );
+        top.append(limits);
         target.append(top);
-        target.append(element("p",description));
-        target.append(element("p",
-            "Ощущается как "+value(w.apparent_temperature,"°C"),
-            "weather-muted"));
 
         let idx=d.hourly.time.findIndex(t=>
             t>=w.time.slice(0,13)+":00");
         if(idx<0) idx=0;
 
-        const details=[
-            ["Ветер",value(w.wind_speed_10m," м/с",1)],
-            ["Влажность",value(w.relative_humidity_2m,"%")],
-            ["Давление",value(w.pressure_msl*0.750062," мм рт. ст.")],
-            ["Осадки, вероятность",value(d.hourly.precipitation_probability[idx],"%")],
-            ["Восход",d.daily.sunrise[0].slice(11)],
-            ["Закат",d.daily.sunset[0].slice(11)],
-            ["Максимум",value(d.daily.temperature_2m_max[0],"°C")],
-            ["Минимум",value(d.daily.temperature_2m_min[0],"°C")]
-        ];
-
-        const grid=element("div",undefined,"weather-grid");
-        details.forEach(([label,v])=>{
-            const item=element("div");
-            item.append(element("small",label),element("strong",v));
-            grid.append(item);
-        });
-        target.append(grid);
-
         target.append(element("h3","Ближайшие часы"));
+        target.append(element("small","Вероятность осадков","weather-muted"));
 
         const hours=element("div",undefined,"weather-hours");
 
-        for(let k=idx;k<Math.min(idx+13,d.hourly.time.length);k+=3){
+        for(let k=idx;k<Math.min(idx+24,d.hourly.time.length);k+=2){
             const item=element("div");
             item.append(
                 element("small",d.hourly.time[k].slice(11)),
-                element("span",condition(d.hourly.weather_code[k])[0]),
-                element("strong",value(d.hourly.temperature_2m[k],"°")),
-                element("small",value(d.hourly.precipitation_probability[k],"%"))
+                element("span",weatherIcon(
+                    d.hourly.weather_code[k],
+                    d.hourly.is_day[k])),
+                element("strong",
+                    value(d.hourly.temperature_2m[k],"°")),
+                element("small",
+                    value(d.hourly.precipitation_probability[k],"%"))
             );
             hours.append(item);
         }
