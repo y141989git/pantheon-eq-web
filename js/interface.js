@@ -17,12 +17,6 @@ theme.addEventListener("click", () => {
 
 updateThemeIcon();
 
-const intensity = document.getElementById("intensity");
-intensity.addEventListener("input", () => {
-    document.getElementById("level").textContent =
-        intensity.value + " / 10";
-});
-
 function showDay(day) {
     const data = JSON.parse(
         document.getElementById("calendar-data").textContent
@@ -76,14 +70,26 @@ document.addEventListener("keydown", event => {
 
 
 // V0.4.2 — переключение страниц
+
 const eqPages = {
-  home: ["#home", ".metrics", "#quick", "#new"],
+  home: ["#new"],
   history: ["#history"],
-  relationships: ["#relationships"],
-  practice: ["#practice"],
   calendar: ["#calendar"],
-  statistics: ["#analytics", "#patterns"]
+  statistics: ["#analytics"]
 };
+
+["#home",".metrics","#quick","#relationships",
+ "#practice","#patterns"].forEach(selector => {
+  document.querySelector(selector).hidden = true;
+});
+
+document.querySelectorAll(
+  '#new input[name="emotion"]'
+).forEach(input => {
+  input.addEventListener("change", () => {
+    document.getElementById("simple-comment").hidden = false;
+  });
+});
 
 function openEqPage(page, scroll = true) {
   if (!eqPages[page]) page = "home";

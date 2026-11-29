@@ -203,6 +203,7 @@ function deleteButton(table,id) {
   return b;
 }
 
+
 function renderHistory() {
   const section = $("#history");
   removeAfter(section.querySelector("h2"));
@@ -214,41 +215,31 @@ function renderHistory() {
 
   entries.forEach(e => {
     const article = node("article","","entry");
-    const head = node("div","","entry-head");
-
-    head.append(
-      node("strong",(emotions[e.emotion] || "")+" "+e.emotion),
-      node("span",e.intensity+"/10","pill")
-    );
 
     article.append(
-      head,
-      node("small",dateLabel(e.created_at)+" · "+e.category),
-      node("p",e.situation)
+      node("strong",(emotions[e.emotion]||"")+" "+e.emotion),
+      node("p",dateLabel(e.created_at),"muted"),
+      node("p",e.situation || "Без комментария")
     );
 
-    const reflection = node("div","","reflection");
-    field("Моя реакция",e.reaction,reflection);
-    field("Самоанализ",e.reflection,reflection);
-    article.append(reflection);
+    if (e.reflection) {
+      article.append(node("p","Самоанализ: "+e.reflection));
+    }
+
+    if (e.reaction) {
+      article.append(node("small","Реакция: "+e.reaction));
+    }
 
     const details = node("details");
-    details.append(node("summary","Дополнить или исправить запись"));
+    details.append(node("summary","Изменить комментарий"));
 
     const form = node("form");
-
-    selectField(form,"category","Источник эмоции",categories,e.category);
-    textField(form,"situation","Ситуация",e.situation,true);
-    selectField(form,"reaction","Реакция",reactions,e.reaction);
-    textField(form,"reflection","Самоанализ",e.reflection);
-
-    form.append(node("button","Сохранить изменения","primary"));
+    textField(form,"situation","Комментарий",e.situation);
+    form.append(node("button","Сохранить","primary"));
 
     form.onsubmit = event => {
       event.preventDefault();
-      const data = formValues(form);
-      if (!data.situation.trim()) return;
-      mutate(() => editRecord("episodes",e.id,data));
+      mutate(()=>editRecord("episodes",e.id,formValues(form)));
     };
 
     details.append(form);
@@ -300,179 +291,8 @@ function renderMetrics() {
 }
 
 
-let statsPeriod = "30";
 
-function renderAnalytics() {
-  const section = $("#analytics");
-  removeAfter(section.querySelector("h2"));
-  const target = container(section,"cloud-analytics");
-
-  const periods = node("div","","stats-periods");
-
-  [["7","7 дней"],["30","30 дней"],["all","Всё время"]]
-    .forEach(([value,label]) => {
-      const b = node("button",label);
-      b.type = "button";
-      b.classList.toggle("active",statsPeriod === value);
-      b.setAttribute("aria-pressed",
-        String(statsPeriod === value));
-      b.onclick = () => {
-        statsPeriod = value;
-        renderAnalytics();
-        renderPatterns();
-      };
-      periods.append(b);
-    });
-
-  target.append(periods);
-
-  const rows = statisticsRows();
-  const total = rows.length;
-  const avg = total
-    ? rows.reduce((s,e)=>s+Number(e.intensity),0)/total
-    : null;
-
-  const anger = rows.filter(e =>
-    ["Гнев","Раздражение"].includes(e.emotion)
-  ).length;
-
-  const cards = node("div","","stats-cards");
-
-  [
-    ["Всего эпизодов",total],
-    ["Средняя интенсивность",avg===null?"—":avg.toFixed(1)],
-    ["Гнев и раздражение",anger],
-    ["Доля гнева и раздражения",
-      total?Math.round(anger/total*100)+"%":"—"]
-  ].forEach(([label,value]) => {
-    const card = node("article","","stats-card");
-    card.append(node("small",label),node("strong",String(value)));
-    cards.append(card);
-  });
-
-  target.append(cards);
-
-  if (!total) {
-    target.append(node("p","За этот период нет записей.","muted"));
-    return;
-  }
-
-  target.append(node("h3","Распределение эмоций"));
-
-  const colors = {
-    "Гнев":"#b94d52",
-    "Раздражение":"#d8a84e",
-    "Тревога":"#6389c8",
-    "Обида":"#9976bd",
-    "Спокойствие":"#55a38c",
-    "Радость":"#81ac59"
-  };
-
-  const donut = node("div","","emotion-donut");
-  const legend = node("div","","emotion-legend");
-  let offset = 0;
-  const segments = [];
-
-  const names = [...new Set(rows.map(e=>e.emotion))];
-
-  names.forEach(name => {
-    const subset = rows.filter(e=>e.emotion===name);
-    const count = subset.length;
-    const percent = count/total*100;
-    const color = colors[name] || "#807d90";
-
-    segments.push(
-      `${color} ${offset}% ${offset+percent}%`
-    );
-    offset += percent;
-
-    const line = node("div","","legend-row");
-    const dot = node("i");
-    dot.style.background = color;
-
-    line.append(
-      dot,
-      node("span",(emotions[name]||"")+" "+name),
-      node("strong",count+" · "+Math.round(percent)+"%")
-    );
-    legend.append(line);
-  });
-
-  donut.style.background =
-    "conic-gradient("+segments.join(",")+")";
-
-  const center = node("div","","donut-center");
-  center.append(node("strong",String(total)),node("small","эпизодов"));
-  donut.append(center);
-
-  const distribution = node("div","","distribution");
-  distribution.append(donut,legend);
-  target.append(distribution);
-
-  target.append(node("h3","Динамика интенсивности"));
-
-  const grouped = new Map();
-
-  rows.forEach(e=>{
-    const key = dateKey(e.created_at);
-    if (!grouped.has(key)) grouped.set(key,[]);
-    grouped.get(key).push(Number(e.intensity));
-  });
-
-  const days = [...grouped.entries()]
-    .sort((a,b)=>a[0].localeCompare(b[0]));
-
-  const chart = node("div","","daily-chart");
-
-  days.forEach(([date,values])=>{
-    const mean = values.reduce((a,b)=>a+b,0)/values.length;
-    const col = node("div","","daily-column");
-    const area = node("div","","daily-area");
-    const bar = node("div","","daily-bar");
-
-    bar.style.height = mean*10+"%";
-    bar.title = date+" · "+mean.toFixed(1)+"/10";
-
-    area.append(bar);
-    col.append(
-      node("small",mean.toFixed(1)),
-      area,
-      node("small",date.slice(8)+"."+date.slice(5,7)),
-      node("small",values.length+" эп.")
-    );
-    chart.append(col);
-  });
-
-  target.append(chart);
-  target.append(node("small",
-    "Средняя интенсивность по дням с записями. Шкала 1–10."));
-
-  target.append(node("h3","Средняя интенсивность по эмоциям"));
-
-  names.forEach(name=>{
-    const subset = rows.filter(e=>e.emotion===name);
-    const mean = subset.reduce(
-      (s,e)=>s+Number(e.intensity),0
-    )/subset.length;
-
-    const stat = node("div","","stat");
-    const title = node("div","","stat-title");
-
-    title.append(
-      node("span",(emotions[name]||"")+" "+name),
-      node("strong",mean.toFixed(1)+"/10")
-    );
-
-    const track = node("div","","track");
-    const bar = node("div","","bar");
-    bar.style.width = mean*10+"%";
-    bar.style.background = colors[name] || "#807d90";
-
-    track.append(bar);
-    stat.append(title,track);
-    target.append(stat);
-  });
-}
+let statsPeriod = "7";
 
 function statisticsRows() {
   if (statsPeriod === "all") return entries;
@@ -482,6 +302,171 @@ function statisticsRows() {
   cutoff.setDate(cutoff.getDate()-Number(statsPeriod)+1);
 
   return entries.filter(e=>new Date(e.created_at)>=cutoff);
+}
+
+function renderAnalytics() {
+  const section = $("#analytics");
+  removeAfter(section.querySelector("h2"));
+  section.querySelector("h2").textContent = "Моя статистика";
+
+  const target = container(section,"cloud-analytics");
+  const periods = node("div","","stats-periods");
+
+  [["7","7 дней"],["30","30 дней"],["all","Всё время"]]
+    .forEach(([value,label])=>{
+      const b = node("button",label);
+      b.type = "button";
+      b.classList.toggle("active",statsPeriod===value);
+      b.onclick = ()=>{
+        statsPeriod = value;
+        renderAnalytics();
+      };
+      periods.append(b);
+    });
+
+  target.append(periods);
+
+  const rows = statisticsRows();
+  const names = ["Спокойствие","Раздражение","Гнев"];
+  const colors = ["#45977b","#d39a36","#c65050"];
+  const counts = names.map(name=>
+    rows.filter(e=>e.emotion===name).length
+  );
+
+  const cards = node("div","","simple-stats");
+
+  names.forEach((name,k)=>{
+    const card = node("article","","stats-card");
+    const number = node("strong",String(counts[k]));
+    number.style.color = colors[k];
+    card.append(
+      node("span",emotions[name]),
+      number,
+      node("small",name)
+    );
+    cards.append(card);
+  });
+
+  target.append(cards);
+
+  const total = counts.reduce((a,b)=>a+b,0);
+  const oldCount = rows.length-total;
+
+  if (total) {
+    const strip = node("div","","emotion-strip");
+
+    counts.forEach((count,k)=>{
+      const part = node("div");
+      part.style.width = count/total*100+"%";
+      part.style.background = colors[k];
+      strip.append(part);
+    });
+
+    target.append(strip);
+  }
+
+  target.append(node("p",
+    "Всего записей: "+rows.length,"muted"));
+
+  if(oldCount) {
+    target.append(node("small",
+      "Другие эмоции из старых записей: "+oldCount));
+  }
+
+  target.append(node("h3","Динамика по дням"));
+
+  const grouped = new Map();
+
+  rows.forEach(e=>{
+    const day = dateKey(e.created_at);
+    if (!grouped.has(day)) grouped.set(day,[0,0,0]);
+    const k = names.indexOf(e.emotion);
+    if(k>=0) grouped.get(day)[k]++;
+  });
+
+  if(statsPeriod !== "all") {
+    for(let k=0;k<Number(statsPeriod);k++){
+      const d = new Date();
+      d.setDate(d.getDate()-k);
+      const key = dateKey(d);
+      if(!grouped.has(key)) grouped.set(key,[0,0,0]);
+    }
+  }
+
+  const days = [...grouped.entries()]
+    .sort((a,b)=>a[0].localeCompare(b[0]));
+
+  const max = Math.max(1,...days.map(
+    ([_,v])=>v.reduce((a,b)=>a+b,0)
+  ));
+
+  days.forEach(([day,values])=>{
+    const row = node("div","","emotion-day");
+    const track = node("div","","emotion-day-track");
+
+    values.forEach((count,k)=>{
+      const part = node("div");
+      part.style.width = count/max*100+"%";
+      part.style.background = colors[k];
+      part.title = names[k]+": "+count;
+      track.append(part);
+    });
+
+    row.append(
+      node("small",day.slice(8)+"."+day.slice(5,7)),
+      track,
+      node("small",String(values.reduce((a,b)=>a+b,0)))
+    );
+
+    target.append(row);
+  });
+
+  const report = [
+    "PANTHEON EQ — эмоциональный отчёт",
+    "Дата формирования: "+dateLabel(new Date()),
+    "Период: "+(statsPeriod==="all"
+      ?"Всё время":statsPeriod+" дней"),
+    "Всего записей: "+rows.length,
+    ...names.map((name,k)=>name+": "+counts[k]),
+    "Другие эмоции: "+oldCount,
+    "",
+    "ХРОНОЛОГИЯ:",
+    ...[...rows].sort((a,b)=>
+      new Date(a.created_at)-new Date(b.created_at)
+    ).map(e=>
+      dateLabel(e.created_at)+" | "+e.emotion+
+      " | "+(e.situation||"Без комментария")
+    ),
+    "",
+    "Проанализируй повторяющиеся триггеры,",
+    "динамику эмоциональных эпизодов и контекст.",
+    "Предложи практические рекомендации.",
+    "Не ставь диагнозы и не считай частоту записей",
+    "долей времени в каждом состоянии."
+  ].join("\n");
+
+  const copy = node("button",
+    "📋 Скопировать отчёт для ChatGPT","primary");
+
+  copy.type = "button";
+  copy.onclick = async ()=>{
+    try {
+      await navigator.clipboard.writeText(report);
+      copy.textContent = "✓ Отчёт скопирован";
+      setTimeout(()=>{
+        copy.textContent = "📋 Скопировать отчёт для ChatGPT";
+      },2500);
+    } catch {
+      const field = node("textarea");
+      field.value = report;
+      field.rows = 10;
+      field.readOnly = true;
+      target.append(field);
+      field.select();
+    }
+  };
+
+  target.append(copy);
 }
 
 function renderPatterns() {
@@ -588,7 +573,7 @@ function renderCalendar() {
       if(!rows.length) target.append(node("p","Нет записей"));
 
       rows.forEach(e=>{
-        target.append(node("p",e.emotion+" · "+e.intensity+"/10 — "+e.situation));
+        target.append(node("p",e.emotion+" — "+(e.situation||"Без комментария")));
       });
     };
 
@@ -648,19 +633,28 @@ $("#logout").onclick = async () => {
   }
 };
 
+
 $("#new form").onsubmit = event => {
   event.preventDefault();
-  const form = event.currentTarget;
-  const data = formValues(form);
-  data.intensity = Number(data.intensity);
 
-  if (!data.situation.trim()) return;
+  const form = event.currentTarget;
+  const values = formValues(form);
+
+  if (!["Спокойствие","Раздражение","Гнев"]
+      .includes(values.emotion)) return;
 
   mutate(
-    () => addRecord("episodes",data),
+    () => addRecord("episodes", {
+      emotion: values.emotion,
+      intensity: 5,
+      category: "Другое",
+      situation: (values.situation || "").trim(),
+      reaction: "",
+      reflection: ""
+    }),
     () => {
       form.reset();
-      $("#level").textContent = "5 / 10";
+      $("#simple-comment").hidden = true;
     }
   );
 };
@@ -702,7 +696,7 @@ db.auth.onAuthStateChange((event,newSession)=>{
     relations = [];
     showSession(false);
 
-    ["cloud-history","cloud-relations","day-details"].forEach(id=>{
+    ["cloud-history","cloud-relations","day-details","cloud-analytics","cloud-patterns"].forEach(id=>{
       document.getElementById(id)?.replaceChildren();
     });
 

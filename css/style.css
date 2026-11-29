@@ -610,3 +610,136 @@ main {
     padding:10px;
   }
 }
+
+
+/* V0.5.0 — минималистичный дневник */
+
+.eq-navigation {
+  grid-template-columns:repeat(4,minmax(0,1fr));
+}
+
+.simple-home {
+  text-align:center;
+  padding:25px 16px;
+}
+
+.simple-home h1 {
+  font-size:clamp(23px,5vw,34px);
+  letter-spacing:-1px;
+}
+
+.simple-emotions {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+  margin:25px 0;
+}
+
+.simple-emotion {
+  position:relative;
+  cursor:pointer;
+}
+
+.simple-emotion input {
+  position:absolute;
+  opacity:0;
+}
+
+.simple-emotion span {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  min-height:112px;
+  border:2px solid var(--line);
+  border-radius:17px;
+  padding:10px 2px;
+  font-size:clamp(10px,2.8vw,14px);
+  font-weight:600;
+}
+
+.simple-emotion i {
+  font-style:normal;
+  font-size:43px;
+}
+
+.simple-emotion.calm {--emotion:#45977b}
+.simple-emotion.irritation {--emotion:#d39a36}
+.simple-emotion.anger {--emotion:#c65050}
+
+.simple-emotion input:checked + span {
+  border-color:var(--emotion);
+  background:var(--soft);
+  color:var(--emotion);
+}
+
+.simple-emotion input:focus-visible + span {
+  outline:2px solid var(--accent);
+}
+
+#simple-comment {
+  text-align:left;
+}
+
+#simple-comment label {
+  display:block;
+  margin-bottom:8px;
+  font-weight:600;
+}
+
+.big-save {
+  min-height:58px;
+  font-size:18px;
+}
+
+.simple-stats {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:6px;
+}
+
+.simple-stats article {
+  text-align:center;
+  padding:10px 2px;
+}
+
+.simple-stats article span {
+  font-size:28px;
+}
+
+.simple-stats article small {
+  font-size:10px;
+}
+
+.emotion-strip {
+  display:flex;
+  height:16px;
+  border-radius:10px;
+  overflow:hidden;
+  margin:18px 0;
+}
+
+.emotion-day {
+  display:grid;
+  grid-template-columns:40px 1fr 25px;
+  gap:8px;
+  align-items:center;
+  margin:9px 0;
+}
+
+.emotion-day-track {
+  display:flex;
+  background:var(--soft);
+  height:15px;
+  overflow:hidden;
+  border-radius:5px;
+}
+
+@media(max-width:600px) {
+  .eq-navigation {
+    grid-template-columns:repeat(4,minmax(0,1fr));
+  }
+  .eq-navigation button span {
+    font-size:10px;
+  }
+}
