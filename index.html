@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pantheon EQ</title>
 <link rel="stylesheet"
- href="css/style.css?v=057">
+ href="css/style.css?v=058">
 </head>
 <body>
 <header>
@@ -17,7 +17,14 @@
       <small>Эмоциональный интеллект</small>
     </div>
   </div>
-  <button id="theme" class="theme" type="button">☾</button>
+
+<div class="header-actions">
+  <button id="layout-toggle" type="button"
+    aria-label="Переключить версию сайта">
+    🖥️ Версия для ПК
+  </button>
+<button id="theme" class="theme" type="button">☾</button>
+</div>
 </header>
 
 
@@ -628,7 +635,9 @@
   <h1>Как настроение?</h1>
   <p class="muted">Выбери своё состояние</p>
 
-  <form method="post" action="/add">
+  <div class="dashboard-layout">
+<div class="dashboard-left">
+<form method="post" action="/add">
     <div class="simple-emotions">
 
       <label class="simple-emotion anger">
@@ -652,7 +661,7 @@
     </div>
 
     <div id="simple-comment">
-      
+
       <div class="comment-with-save"><textarea aria-label="Комментарий" id="situation" name="situation"
         maxlength="5000" rows="1"
         placeholder="Комментарий (необязательно)"></textarea><button id="note-save" type="button" hidden aria-label="Сохранить заметку">✓</button></div>
@@ -664,7 +673,7 @@
 
 <div class="daily-thought">
   <div class="thought-top">
-    
+
     <button type="button" id="next-thought"
       aria-label="Следующая мысль">↻</button>
   </div>
@@ -683,6 +692,8 @@
   <p id="daily-translation"></p>
 </div>
 
+</div>
+<div class="dashboard-right">
 <div class="weather-card">
   <div class="daily-heading">
     <strong id="weather-city">Погода</strong>
@@ -696,11 +707,25 @@
   </small>
 </div>
 
+
+<section id="finance-card" class="finance-card" hidden>
+  <div class="daily-heading">
+    <strong>💰 Мои финансы</strong>
+    <button type="button" id="finance-refresh">↻</button>
+  </div>
+  <div id="finance-summary"></div>
+  <h3>Платежи по кредитным картам</h3>
+  <div id="finance-payments"></div>
+  <small id="finance-updated"></small>
+</section>
+
 <a class="dashboard-account-link"
    href="https://docs.google.com/spreadsheets/d/1x74HEoA-G6nlDH7xMKas231kLDvEXuFm7puCkqSkDrg/edit?usp=drivesdk"
    target="_blank" rel="noopener noreferrer">
    💳 Счёт <span>↗</span>
 </a>
+</div>
+</div>
 </section>
 
 
@@ -721,7 +746,7 @@
 
 </section>
 
-<footer>PANTHEON EQ · V0.5.7 · Облачная версия</footer>
+<footer>PANTHEON EQ · V0.5.8 · Облачная версия</footer>
 
 <section class="panel" id="appearance" hidden>
   <h2>Оформление</h2>
@@ -745,14 +770,21 @@
     <button type="button" data-eq-theme="light">☀ Светлая</button>
     <button type="button" data-eq-theme="dark">☾ Тёмная</button>
   </div>
-  <h3>Размер шрифта</h3>
+
+<h3>Версия сайта</h3>
+<div class="appearance-row" id="layout-options">
+  <button type="button" data-layout-choice="auto">Авто</button>
+  <button type="button" data-layout-choice="desktop">Компьютер</button>
+  <button type="button" data-layout-choice="mobile">Телефон</button>
+</div>
+<h3>Размер шрифта</h3>
   <div class="appearance-row">
     <button id="font-minus" type="button">А−</button>
     <strong id="font-value">18 px</strong>
     <button id="font-plus" type="button">А+</button>
   </div>
   <p class="font-preview">Спокойствие помогает выбирать свою реакцию.</p>
-  
+
 <h3>Порядок пунктов меню</h3>
 <p class="muted">Перемещай разделы вверх и вниз.</p>
 <div id="menu-order-list"></div>
@@ -782,7 +814,8 @@
     aria-label="Меню" aria-expanded="false">☰</button>
 </div>
 
-<script src="js/interface.js?v=057"></script><script type="module" src="js/cloud.js?v=057"></script>
-<script defer src="js/daily.js?v=057"></script>
+<script src="js/interface.js?v=058"></script><script type="module" src="js/cloud.js?v=058"></script>
+<script defer src="js/daily.js?v=058"></script>
+<script type="module" src="js/finance.js?v=058"></script>
 </body>
 </html>

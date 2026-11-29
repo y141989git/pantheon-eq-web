@@ -1536,3 +1536,135 @@ body {
 #private-content {
     padding-bottom:80px;
 }
+
+/* V0.5.8 — adaptive dashboard */
+
+.header-actions {
+    display:flex;
+    gap:10px;
+    align-items:center;
+}
+
+#layout-toggle {
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:9px 13px;
+    background:var(--soft);
+    color:var(--text);
+    font-size:.8rem;
+}
+
+.dashboard-layout {
+    display:block;
+}
+
+.dashboard-left,
+.dashboard-right {
+    min-width:0;
+}
+
+.finance-card {
+    border:1px solid var(--line);
+    background:var(--panel);
+    border-radius:18px;
+    padding:17px;
+    margin:12px 0;
+}
+
+.finance-card[hidden] {
+    display:none!important;
+}
+
+.finance-card h3 {
+    margin:16px 0 8px;
+    font-size:1rem;
+}
+
+.finance-amount {
+    font-size:1.7rem;
+    font-weight:700;
+    color:var(--accent);
+}
+
+.finance-subtotal {
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    padding:7px 0;
+    border-bottom:1px solid var(--line);
+}
+
+.finance-payment {
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    padding:9px 0;
+    border-bottom:1px solid var(--line);
+}
+
+.finance-payment small,
+#finance-updated {
+    color:var(--muted);
+}
+
+#layout-options {
+    flex-wrap:wrap;
+}
+
+#layout-options [aria-pressed="true"] {
+    border-color:var(--accent);
+    color:var(--accent);
+    font-weight:700;
+}
+
+@media(max-width:600px) {
+    #layout-toggle {
+        padding:8px;
+        font-size:.7rem;
+    }
+    header {
+        gap:8px;
+    }
+    .brand small {
+        display:none;
+    }
+}
+
+@media(min-width:900px) {
+    html[data-layout="auto"] main {
+        max-width:1180px;
+    }
+
+    html[data-layout="auto"] .dashboard-layout {
+        display:grid;
+        grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+        gap:22px;
+        align-items:start;
+    }
+}
+
+html[data-layout="desktop"] main {
+    max-width:1180px;
+}
+
+html[data-layout="desktop"] .dashboard-layout {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:22px;
+    align-items:start;
+}
+
+html[data-layout="mobile"] main {
+    max-width:640px;
+}
+
+html[data-layout="mobile"] .dashboard-layout {
+    display:block;
+}
+
+@media(max-width:600px) {
+    html[data-layout="desktop"] main {
+        width:720px;
+        max-width:none;
+    }
+}

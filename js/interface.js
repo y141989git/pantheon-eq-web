@@ -392,3 +392,56 @@ document.getElementById("appearance-reset")
     });
 
 renderMenuOrder();
+
+// V0.5.8 — responsive desktop / mobile mode
+const layoutToggle = document.getElementById("layout-toggle");
+const layoutMedia = matchMedia("(min-width:900px)");
+const allowedLayouts = ["auto","desktop","mobile"];
+let layoutChoice = eqPref("eq-layout","auto");
+
+if (!allowedLayouts.includes(layoutChoice)) layoutChoice = "auto";
+
+function effectiveLayout() {
+    if (layoutChoice !== "auto") return layoutChoice;
+    return layoutMedia.matches ? "desktop" : "mobile";
+}
+
+function applyLayout() {
+    root.dataset.layout = layoutChoice;
+
+    const desktop = effectiveLayout() === "desktop";
+    layoutToggle.textContent = desktop
+        ? "📱 Версия для телефона"
+        : "🖥️ Версия для ПК";
+
+    document.querySelectorAll("[data-layout-choice]")
+        .forEach(button => {
+            button.setAttribute(
+                "aria-pressed",
+                String(button.dataset.layoutChoice === layoutChoice)
+            );
+        });
+}
+
+function setLayout(value) {
+    if (!allowedLayouts.includes(value)) return;
+    layoutChoice = value;
+    eqStore("eq-layout",value);
+    applyLayout();
+}
+
+layoutToggle.addEventListener("click", () => {
+    setLayout(effectiveLayout() === "desktop" ? "mobile" : "desktop");
+});
+
+document.querySelectorAll("[data-layout-choice]").forEach(button => {
+    button.addEventListener("click", () =>
+        setLayout(button.dataset.layoutChoice)
+    );
+});
+
+document.getElementById("appearance-reset")
+    .addEventListener("click", () => setLayout("auto"));
+
+layoutMedia.addEventListener("change", applyLayout);
+applyLayout();
