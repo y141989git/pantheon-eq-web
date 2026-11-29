@@ -7,6 +7,9 @@ const payments = document.getElementById("finance-payments");
 const updated = document.getElementById("finance-updated");
 
 let requestId = 0;
+const financeOwner = "800eedda-c5d0-4ca3-9e54-4eaad1521cd2";
+const financeButton = document.getElementById("finance-refresh");
+financeButton.textContent = "Обновить";
 
 function node(tag,text,cls) {
     const element=document.createElement(tag);
@@ -16,6 +19,7 @@ function node(tag,text,cls) {
 }
 
 function rub(value) {
+    if(value==null || value==="") return "—";
     const n=Number(value);
     return Number.isFinite(n)
         ? n.toLocaleString("ru-RU")+" ₽"
@@ -30,7 +34,8 @@ async function refreshFinances() {
 
     try {
         const session=await getSession();
-        if(request!==requestId || !session) return;
+        if(request!==requestId || session?.user?.id!==financeOwner) return;
+        card.hidden=false;
 
         const {data,error}=await db
             .from("finance_snapshots")
@@ -39,10 +44,14 @@ async function refreshFinances() {
             .maybeSingle();
 
         if(error) throw error;
-        if(request!==requestId || !data) return;
+        if(request!==requestId) return;
+        if(!data) {
+            summary.append(node("p","Нажми «Обновить» для загрузки финансов."));
+            return;
+        }
 
         const current=await getSession();
-        if(current?.user?.id!==session.user.id) return;
+        if(request!==requestId || current?.user?.id!==financeOwner) return;
 
         const f=data.data||{};
         summary.append(
@@ -64,16 +73,31 @@ async function refreshFinances() {
             payments.append(node("p","Нет записей о платежах."));
         }
 
+
+        const header=node("div","","finance-payment finance-table-head");
+        header.append(
+            node("span","Банк"),
+            node("span","Срок оплаты"),
+            node("span","Статус")
+        );
+        payments.append(header);
+
         for(const p of list) {
             const line=node("div","","finance-payment");
-            const left=node("div");
-            left.append(
+            const status=String(p.status||"").trim().toLowerCase();
+            const paid=status==="оплатил" || status==="оплачено";
+            const unpaid=!status || status==="уточнить";
+
+            line.append(
                 node("strong",p.bank||"Карта"),
-                node("small",(p.date||"Дата не указана"))
+                node("span",p.date||"—","payment-date"),
+                node("span",
+                    paid ? "✓ Оплачено" :
+                    unpaid ? "Не оплачено" : p.status,
+                    paid ? "payment-paid" :
+                    unpaid ? "payment-unpaid" : "payment-other"
+                )
             );
-            const right=node("div");
-            right.append(node("small",p.status||"Статус не указан"));
-            line.append(left,right);
             payments.append(line);
         }
 
@@ -84,6 +108,9 @@ async function refreshFinances() {
         // Финансовая таблица пока не настроена:
         // остальные разделы сайта продолжают работать.
         console.warn("Финансовая сводка недоступна",e.message);
+        if(request===requestId && !card.hidden) {
+            summary.append(node("p","Сводка недоступна. Попробуй обновить."));
+        }
     }
 }
 
@@ -98,8 +125,30 @@ db.auth.onAuthStateChange((event,session)=>{
     }
 });
 
-document.getElementById("finance-refresh")
-    .addEventListener("click",refreshFinances);
+
+financeButton.addEventListener("click", async () => {
+    const session = await getSession();
+    if(session?.user?.id !== financeOwner) return;
+    financeButton.disabled = true;
+    financeButton.textContent = "Загрузка…";
+    try {
+        const {error} = await db.functions.invoke("finance-sync", {
+            body: {},
+            headers: {
+                Authorization: "Bearer " + session.access_token
+            }
+        });
+        if(error) throw error;
+        await refreshFinances();
+    } catch(error) {
+        console.warn("Finance sync failed", error.message);
+        alert("Ошибка обновления финансов: " + error.message);
+    } finally {
+        financeButton.disabled = false;
+        financeButton.textContent = "Обновить";
+    }
+});
+
 
 document.addEventListener("visibilitychange",()=>{
     if(!document.hidden) refreshFinances();

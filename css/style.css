@@ -1668,3 +1668,31 @@ html[data-layout="mobile"] .dashboard-layout {
         max-width:none;
     }
 }
+
+/* V0.6.0 Finance and chat dashboard */
+.finance-payment {
+    display:grid;
+    grid-template-columns:1fr 1fr 1.15fr;
+    align-items:center;
+    gap:8px;
+    padding:12px 0;
+    font-size:.82rem;
+}
+.finance-table-head {
+    font-size:.68rem;
+    opacity:.65;
+}
+.payment-date {
+    opacity:.8;
+}
+.payment-paid {
+    color:#29945e;
+    font-weight:600;
+}
+.payment-unpaid {
+    color:#d95353;
+    font-weight:600;
+}
+.payment-other {
+    color:#b58b32;
+}
