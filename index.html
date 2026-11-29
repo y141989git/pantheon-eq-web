@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pantheon EQ</title>
 <link rel="stylesheet"
- href="css/style.css">
+ href="css/style.css?v=042">
 </head>
 <body>
 <header>
@@ -39,6 +39,17 @@
 <div class="account-bar">
   <small id="sync-status">Подключение...</small>
   <button id="logout" class="theme">↪</button>
+</div>
+
+
+<div class="eq-navigation" role="group"
+     aria-label="Разделы сайта">
+  <button type="button" data-page="home">⌂<span>Главная</span></button>
+  <button type="button" data-page="history">▤<span>Записи</span></button>
+  <button type="button" data-page="relationships">♡<span>Отношения</span></button>
+  <button type="button" data-page="practice">◎<span>Практика</span></button>
+  <button type="button" data-page="calendar">▦<span>Календарь</span></button>
+  <button type="button" data-page="statistics">▥<span>Статистика</span></button>
 </div>
 
 <section class="hero" id="home">
@@ -736,7 +747,7 @@
   
 </section>
 
-<footer>PANTHEON EQ · V0.4.1 · Облачная версия</footer>
+<footer>PANTHEON EQ · V0.4.2 · Облачная версия</footer>
 </main>
 
 
@@ -756,6 +767,6 @@
     aria-label="Меню" aria-expanded="false">☰</button>
 </div>
 
-<script src="js/interface.js"></script><script type="module" src="js/cloud.js"></script>
+<script src="js/interface.js?v=042"></script><script type="module" src="js/cloud.js?v=042"></script>
 </body>
 </html>

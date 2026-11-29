@@ -61,7 +61,7 @@ function errorMessage(e) {
 function showSession(active) {
   $("#auth-panel").hidden = active;
   $("#private-content").hidden = !active;
-  $(".floating-navigation").hidden = !active;
+  $(".floating-navigation").hidden = true;
 }
 
 function container(section, id) {
@@ -299,38 +299,189 @@ function renderMetrics() {
     new Date().toLocaleDateString("ru-RU")+" · ЛИЧНОЕ ПРОСТРАНСТВО";
 }
 
+
+let statsPeriod = "30";
+
 function renderAnalytics() {
   const section = $("#analytics");
   removeAfter(section.querySelector("h2"));
   const target = container(section,"cloud-analytics");
 
-  Object.keys(emotions).forEach(name => {
-    const rows = entries.filter(e => e.emotion === name);
-    if (!rows.length) return;
+  const periods = node("div","","stats-periods");
 
-    const avg = rows.reduce((s,e)=>s+e.intensity,0)/rows.length;
+  [["7","7 дней"],["30","30 дней"],["all","Всё время"]]
+    .forEach(([value,label]) => {
+      const b = node("button",label);
+      b.type = "button";
+      b.classList.toggle("active",statsPeriod === value);
+      b.setAttribute("aria-pressed",
+        String(statsPeriod === value));
+      b.onclick = () => {
+        statsPeriod = value;
+        renderAnalytics();
+        renderPatterns();
+      };
+      periods.append(b);
+    });
+
+  target.append(periods);
+
+  const rows = statisticsRows();
+  const total = rows.length;
+  const avg = total
+    ? rows.reduce((s,e)=>s+Number(e.intensity),0)/total
+    : null;
+
+  const anger = rows.filter(e =>
+    ["Гнев","Раздражение"].includes(e.emotion)
+  ).length;
+
+  const cards = node("div","","stats-cards");
+
+  [
+    ["Всего эпизодов",total],
+    ["Средняя интенсивность",avg===null?"—":avg.toFixed(1)],
+    ["Гнев и раздражение",anger],
+    ["Доля гнева и раздражения",
+      total?Math.round(anger/total*100)+"%":"—"]
+  ].forEach(([label,value]) => {
+    const card = node("article","","stats-card");
+    card.append(node("small",label),node("strong",String(value)));
+    cards.append(card);
+  });
+
+  target.append(cards);
+
+  if (!total) {
+    target.append(node("p","За этот период нет записей.","muted"));
+    return;
+  }
+
+  target.append(node("h3","Распределение эмоций"));
+
+  const colors = {
+    "Гнев":"#b94d52",
+    "Раздражение":"#d8a84e",
+    "Тревога":"#6389c8",
+    "Обида":"#9976bd",
+    "Спокойствие":"#55a38c",
+    "Радость":"#81ac59"
+  };
+
+  const donut = node("div","","emotion-donut");
+  const legend = node("div","","emotion-legend");
+  let offset = 0;
+  const segments = [];
+
+  const names = [...new Set(rows.map(e=>e.emotion))];
+
+  names.forEach(name => {
+    const subset = rows.filter(e=>e.emotion===name);
+    const count = subset.length;
+    const percent = count/total*100;
+    const color = colors[name] || "#807d90";
+
+    segments.push(
+      `${color} ${offset}% ${offset+percent}%`
+    );
+    offset += percent;
+
+    const line = node("div","","legend-row");
+    const dot = node("i");
+    dot.style.background = color;
+
+    line.append(
+      dot,
+      node("span",(emotions[name]||"")+" "+name),
+      node("strong",count+" · "+Math.round(percent)+"%")
+    );
+    legend.append(line);
+  });
+
+  donut.style.background =
+    "conic-gradient("+segments.join(",")+")";
+
+  const center = node("div","","donut-center");
+  center.append(node("strong",String(total)),node("small","эпизодов"));
+  donut.append(center);
+
+  const distribution = node("div","","distribution");
+  distribution.append(donut,legend);
+  target.append(distribution);
+
+  target.append(node("h3","Динамика интенсивности"));
+
+  const grouped = new Map();
+
+  rows.forEach(e=>{
+    const key = dateKey(e.created_at);
+    if (!grouped.has(key)) grouped.set(key,[]);
+    grouped.get(key).push(Number(e.intensity));
+  });
+
+  const days = [...grouped.entries()]
+    .sort((a,b)=>a[0].localeCompare(b[0]));
+
+  const chart = node("div","","daily-chart");
+
+  days.forEach(([date,values])=>{
+    const mean = values.reduce((a,b)=>a+b,0)/values.length;
+    const col = node("div","","daily-column");
+    const area = node("div","","daily-area");
+    const bar = node("div","","daily-bar");
+
+    bar.style.height = mean*10+"%";
+    bar.title = date+" · "+mean.toFixed(1)+"/10";
+
+    area.append(bar);
+    col.append(
+      node("small",mean.toFixed(1)),
+      area,
+      node("small",date.slice(8)+"."+date.slice(5,7)),
+      node("small",values.length+" эп.")
+    );
+    chart.append(col);
+  });
+
+  target.append(chart);
+  target.append(node("small",
+    "Средняя интенсивность по дням с записями. Шкала 1–10."));
+
+  target.append(node("h3","Средняя интенсивность по эмоциям"));
+
+  names.forEach(name=>{
+    const subset = rows.filter(e=>e.emotion===name);
+    const mean = subset.reduce(
+      (s,e)=>s+Number(e.intensity),0
+    )/subset.length;
+
     const stat = node("div","","stat");
     const title = node("div","","stat-title");
 
     title.append(
-      node("span",emotions[name]+" "+name),
-      node("small",rows.length+" эп. · "+avg.toFixed(1)+"/10")
+      node("span",(emotions[name]||"")+" "+name),
+      node("strong",mean.toFixed(1)+"/10")
     );
 
     const track = node("div","","track");
     const bar = node("div","","bar");
-    bar.style.width = (avg*10)+"%";
+    bar.style.width = mean*10+"%";
+    bar.style.background = colors[name] || "#807d90";
 
     track.append(bar);
     stat.append(title,track);
     target.append(stat);
   });
+}
 
-  if (!entries.length) {
-    target.append(node("p","Статистика появится после первой записи.","muted"));
-  }
+function statisticsRows() {
+  if (statsPeriod === "all") return entries;
 
-  target.append(node("small","Длина полосы — средняя интенсивность."));
+  const cutoff = new Date();
+  cutoff.setHours(0,0,0,0);
+  cutoff.setDate(cutoff.getDate()-Number(statsPeriod)+1);
+
+  return entries.filter(e=>new Date(e.created_at)>=cutoff);
 }
 
 function renderPatterns() {
@@ -353,17 +504,21 @@ function renderPatterns() {
     [...counts.entries()].sort((a,b)=>b[1]-a[1]).forEach(([name,count]) => {
       const row = node("div","","stat-title");
       row.append(node("span",name),node("strong",String(count)));
-      target.append(row);
+      const track = node("div","","track");
+      const bar = node("div","","bar");
+      bar.style.width = count/rows.length*100+"%";
+      track.append(bar);
+      target.append(row,track);
     });
   }
 
   group(
     "Источники гнева и раздражения",
-    entries.filter(e=>["Гнев","Раздражение"].includes(e.emotion)),
+    statisticsRows().filter(e=>["Гнев","Раздражение"].includes(e.emotion)),
     "category"
   );
 
-  group("Мои способы реагирования",entries,"reaction");
+  group("Мои способы реагирования",statisticsRows(),"reaction");
 }
 
 let calendarMonth = new Date();

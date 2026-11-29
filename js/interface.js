@@ -73,3 +73,42 @@ document.addEventListener("click", event => {
 document.addEventListener("keydown", event => {
     if (event.key === "Escape") setMenu(false);
 });
+
+
+// V0.4.2 — переключение страниц
+const eqPages = {
+  home: ["#home", ".metrics", "#quick", "#new"],
+  history: ["#history"],
+  relationships: ["#relationships"],
+  practice: ["#practice"],
+  calendar: ["#calendar"],
+  statistics: ["#analytics", "#patterns"]
+};
+
+function openEqPage(page, scroll = true) {
+  if (!eqPages[page]) page = "home";
+
+  Object.values(eqPages).flat().forEach(selector => {
+    document.querySelector(selector).hidden = true;
+  });
+
+  eqPages[page].forEach(selector => {
+    document.querySelector(selector).hidden = false;
+  });
+
+  document.querySelectorAll("[data-page]").forEach(button => {
+    const active = button.dataset.page === page;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+
+  if (scroll) window.scrollTo({top:0, behavior:"instant"});
+}
+
+document.querySelectorAll("[data-page]").forEach(button => {
+  button.addEventListener("click", () => {
+    openEqPage(button.dataset.page);
+  });
+});
+
+openEqPage("home", false);
