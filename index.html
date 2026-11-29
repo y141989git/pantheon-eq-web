@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pantheon EQ</title>
+<link rel="stylesheet"
+ href="css/style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="logo">◈</span>
+    <div>
+      <strong>PANTHEON EQ</strong>
+      <small>Эмоциональный интеллект</small>
+    </div>
+  </div>
+  <button id="theme" class="theme" type="button">☾</button>
+</header>
+
+
+<section id="auth-panel" class="panel auth-panel">
+  <span class="eyebrow">ЛИЧНОЕ ПРОСТРАНСТВО</span>
+  <h2>Вход в Pantheon EQ</h2>
+  <form id="login-form">
+    <label>Электронная почта</label>
+    <input name="email" type="email"
+      autocomplete="username" required>
+    <label>Пароль</label>
+    <input name="password" type="password"
+      autocomplete="current-password" required>
+    <button class="primary">Войти</button>
+  </form>
+  <p id="auth-message" role="status"></p>
+</section>
+<main id="private-content" hidden>
+<div class="account-bar">
+  <small id="sync-status">Подключение...</small>
+  <button id="logout" class="theme">↪</button>
+</div>
+
+<section class="hero" id="home">
+  <span class="eyebrow">29.11.2026 · ЛИЧНОЕ ПРОСТРАНСТВО</span>
+  <h1>Понимать себя.</h1>
+  <p>Замечай эмоции, осмысливай реакции,
+     меняй привычные сценарии поведения.</p>
+</section>
+
+<div class="metrics">
+  <article>
+    <small>Эпизодов сегодня</small>
+    <b>0</b>
+  </article>
+  <article>
+    <small>Средняя интенсивность</small>
+    <b>—</b>
+  </article>
+</div>
+
+
+    <section class="panel" id="quick">
+  <span class="eyebrow">БЫСТРАЯ ФИКСАЦИЯ</span>
+  <h2>🔥 Вспышка гнева</h2>
+  <p class="muted">Зафиксируй эмоцию сейчас.
+  Разобрать ситуацию можно позже.</p>
+  <form action="/quick" method="post">
+    
+    <div class="quick-grid">
+      
+      <button name="intensity" value="2"
+        type="submit">2/10</button>
+      
+      <button name="intensity" value="4"
+        type="submit">4/10</button>
+      
+      <button name="intensity" value="6"
+        type="submit">6/10</button>
+      
+      <button name="intensity" value="8"
+        type="submit">8/10</button>
+      
+      <button name="intensity" value="10"
+        type="submit">10/10</button>
+      
+    </div>
+  </form>
+</section>
+
+<section class="panel" id="relationships">
+  <span class="eyebrow">ОТНОШЕНИЯ</span>
+  <h2>❤️ Мои отношения</h2>
+  <p class="muted">Наблюдение за собственными реакциями,
+  потребностями и качеством общения.</p>
+  <form method="post" action="/relationship">
+    
+    <label>Тип события</label>
+    <select name="kind">
+      <option>Положительный момент</option>
+      <option>Конфликт</option>
+      <option>Недопонимание</option>
+      <option>Спокойный разговор</option>
+    </select>
+    <label>Что произошло?</label>
+    <textarea name="event" rows="3" required
+      placeholder="Факты без обвинений"></textarea>
+    <label>Что я почувствовал?</label>
+    <textarea name="feeling" rows="2"></textarea>
+    <label>Какая моя потребность стояла за этим?</label>
+    <textarea name="need" rows="2"
+      placeholder="Уважение, внимание, отдых, близость..."></textarea>
+    <label>Что я могу сделать со своей стороны?</label>
+    <textarea name="action" rows="2"></textarea>
+    <button class="primary">Сохранить наблюдение</button>
+  </form>
+
+  
+</section>
+
+<section class="panel" id="calendar">
+  <span class="eyebrow">КАЛЕНДАРЬ</span>
+  <h2>📅 Эмоции · 11.2026</h2>
+  <div class="calendar-grid">
+    
+      <small>Пн</small>
+    
+      <small>Вт</small>
+    
+      <small>Ср</small>
+    
+      <small>Чт</small>
+    
+      <small>Пт</small>
+    
+      <small>Сб</small>
+    
+      <small>Вс</small>
+    
+    
+      
+        
+          <div></div>
+        
+      
+        
+          <div></div>
+        
+      
+        
+          <div></div>
+        
+      
+        
+          <div></div>
+        
+      
+        
+          <div></div>
+        
+      
+        
+          <div></div>
+        
+      
+        
+          
+          
+          <button type="button"
+            class="calendar-day
+            "
+            onclick="showDay(1)">
+            1
+            
+          </button>
+        
+      
+    
+      
+        
+          
+          
+          <button type="button"
+            class="calendar-day
+            "
+            onclick="showDay(2)">
+            2
+            
+          </button>
+        
+      
+        
+          
+          
+          <button type="button"
+            class="calendar-day
+            "
+            onclick="showDay(3)">
+            3
+            
+          </button>
+        
+      
+        
+          
+          
+          <button type="button"
+            class="calendar-day
+            "
+            onclick="showDay(4)">
+            4
+            
+          </button>
+        
+      
+        
+          
+          
+          <button type="button"
+            class="calendar-day
+            "
+            onclick="showDay(5)">
+            5
+            
+          </button>
+        
+      
+        
+          
+          
+          <button type="button"
+            class="calendar-day
+            "
+            onclick="showDay(6)">
+            6
+            
+          </button>
+        
+      
+        
+          
+          
+          <button type="button"
+            class="calendar-day
+            "
+            onclick="showDay(7)">
+            7
+            
+          </button>
+        
+      
+        
+          
+          
+          <button type="button"
+            class="calendar-day
+            "
+            onclick="showDay(8)">
+            8
+            
+          </button>
+        
+      
+    
+      
+        
+          
+          
+          <button type="button"
+            class="calendar-day
+            "
+            onclick="showDay(9)">
+            9
+            
+          </button>
+        
+      
+        
+          
+          
+          <button type="button"
+            class="calendar-day
+            "
+            onclick="showDay(10)">
+            10
+            
+          </button>
+        
+      
+        
+          
+          
+          <button type="button"
+            class="calendar-day
+            "
+            onclick="showDay(11)">
+            11
+            
+          </button>
+        
+      
+        
+          
+          
+          <button type="button"
+            class="calendar-day
+            "
+            onclick="showDay(12)">
+            12
+            
+          </button>
+        
+      
+        
+          
+          
+          <button type="button"
+            class="calendar-day
+            "
+            onclick="showDay(13)">
+            13
+            
+          </button>
+        
+      
+        
+          
+          
+          <button type="button"
+            class="calendar-day
+            "
+            onclick="showDay(14)">
+            14
+            
+          </button>
+        
+      
+        
+          
+          
+          <button type="button"
+            class="calendar-day
+            "
+            onclick="showDay(15)">
+            15
+            
+          </button>
+        
+      
+    
+      
+        
+          
+          
+          <button type="button"
+            class="calendar-day
+            "
+            onclick="showDay(16)">
+            16
+            
+          </button>
+        
+      
+        
+          
+          
+          <button type="button"
+            class="calendar-day
+            "
+            onclick="showDay(17)">
+            17
+            
+          </button>
+        
+      
+        
+          
+          
+          <button type="button"
+            class="calendar-day
+            "
+            onclick="showDay(18)">
+            18
+            
+          </button>
+        
+      
+        
+          
+          
+          <button type="button"
+            class="calendar-day
+            "
+            onclick="showDay(19)">
+            19
+            
+          </button>
+        
+      
+        
+          
+          
+          <button type="button"
+            class="calendar-day
+            "
+            onclick="showDay(20)">
+            20
+            
+          </button>
+        
+      
+        
+          
+          
+          <button type="button"
+            class="calendar-day
+            "
+            onclick="showDay(21)">
+            21
+            
+          </button>
+        
+      
+        
+          
+          
+          <button type="button"
+            class="calendar-day
+            "
+            onclick="showDay(22)">
+            22
+            
+          </button>
+        
+      
+    
+      
+        
+          
+          
+          <button type="button"
+            class="calendar-day
+            "
+            onclick="showDay(23)">
+            23
+            
+          </button>
+        
+      
+        
+          
+          
+          <button type="button"
+            class="calendar-day
+            "
+            onclick="showDay(24)">
+            24
+            
+          </button>
+        
+      
+        
+          
+          
+          <button type="button"
+            class="calendar-day
+            "
+            onclick="showDay(25)">
+            25
+            
+          </button>
+        
+      
+        
+          
+          
+          <button type="button"
+            class="calendar-day
+            "
+            onclick="showDay(26)">
+            26
+            
+          </button>
+        
+      
+        
+          
+          
+          <button type="button"
+            class="calendar-day
+            "
+            onclick="showDay(27)">
+            27
+            
+          </button>
+        
+      
+        
+          
+          
+          <button type="button"
+            class="calendar-day
+            "
+            onclick="showDay(28)">
+            28
+            
+          </button>
+        
+      
+        
+          
+          
+          <button type="button"
+            class="calendar-day
+            "
+            onclick="showDay(29)">
+            29
+            
+          </button>
+        
+      
+    
+      
+        
+          
+          
+          <button type="button"
+            class="calendar-day
+            "
+            onclick="showDay(30)">
+            30
+            
+          </button>
+        
+      
+        
+          <div></div>
+        
+      
+        
+          <div></div>
+        
+      
+        
+          <div></div>
+        
+      
+        
+          <div></div>
+        
+      
+        
+          <div></div>
+        
+      
+        
+          <div></div>
+        
+      
+    
+  </div>
+  <p class="muted">
+    🔴 Гнев · 🟡 Раздражение · 🟣 Другие эмоции
+  </p>
+  <div id="day-details" class="reflection" hidden></div>
+  <script id="calendar-data" type="application/json">
+    {}
+  </script>
+</section>
+
+<section class="panel" id="practice">
+  <span class="eyebrow">САМОРАЗВИТИЕ</span>
+  <h2>🧠 Психологический практикум</h2>
+
+  <details>
+    <summary>01 · Техника STOP</summary>
+    <p>Остановись. Сделай несколько спокойных вдохов.
+    Заметь эмоцию, мысли и напряжение в теле.
+    Выбери действие вместо автоматической реакции.</p>
+  </details>
+
+  <details>
+    <summary>02 · Факты и интерпретации</summary>
+    <p>Что объективно произошло?
+    Как я интерпретировал событие?
+    Какие другие объяснения возможны?</p>
+  </details>
+
+  <details>
+    <summary>03 · Ненасильственное общение</summary>
+    <p>Опиши наблюдение без оценки.
+    Назови своё чувство и потребность.
+    Сформулируй конкретную просьбу.</p>
+  </details>
+
+  <details>
+    <summary>04 · Восстановление после конфликта</summary>
+    <p>Что зависело от меня?
+    За какое своё действие я могу взять ответственность?
+    Как восстановить контакт без взаимных обвинений?</p>
+  </details>
+</section>
+
+<section class="panel" id="patterns">
+  <span class="eyebrow">ПОВЕДЕНЧЕСКИЕ СЦЕНАРИИ</span>
+  <h2>📊 Расширенная аналитика</h2>
+  <h3>Источники гнева и раздражения</h3>
+  
+    <p class="muted">Пока недостаточно записей.</p>
+  
+  <h3>Мои способы реагирования</h3>
+  
+    <p class="muted">Пока недостаточно записей.</p>
+  
+</section>
+    <section class="panel" id="new">
+  <span class="eyebrow">01 / НАБЛЮДЕНИЕ</span>
+  <h2>Что ты сейчас чувствуешь?</h2>
+
+  <form method="post" action="/add">
+    
+    <div class="emotions">
+      
+      <label class="emotion">
+        <input type="radio" name="emotion"
+         value="Гнев" required>
+        <span><i>😡</i>Гнев</span>
+      </label>
+      
+      <label class="emotion">
+        <input type="radio" name="emotion"
+         value="Раздражение" required>
+        <span><i>😤</i>Раздражение</span>
+      </label>
+      
+      <label class="emotion">
+        <input type="radio" name="emotion"
+         value="Тревога" required>
+        <span><i>😟</i>Тревога</span>
+      </label>
+      
+      <label class="emotion">
+        <input type="radio" name="emotion"
+         value="Обида" required>
+        <span><i>😔</i>Обида</span>
+      </label>
+      
+      <label class="emotion">
+        <input type="radio" name="emotion"
+         value="Спокойствие" required>
+        <span><i>😌</i>Спокойствие</span>
+      </label>
+      
+      <label class="emotion">
+        <input type="radio" name="emotion"
+         value="Радость" required>
+        <span><i>😊</i>Радость</span>
+      </label>
+      
+    </div>
+
+    <div class="range-title">
+      <label for="intensity">Интенсивность</label>
+      <output id="level">5 / 10</output>
+    </div>
+    <input type="range" id="intensity"
+     name="intensity" min="1" max="10" value="5">
+    <div class="range-labels">
+      <small>Слабая</small><small>Сильная</small>
+    </div>
+
+    <label for="category">Источник эмоции</label>
+    <select id="category" name="category">
+      
+      <option>Отношения</option>
+      
+      <option>Работа</option>
+      
+      <option>Быт</option>
+      
+      <option>Деньги</option>
+      
+      <option>Другие люди</option>
+      
+      <option>Другое</option>
+      
+    </select>
+
+    <label for="situation">Что произошло?</label>
+    <textarea id="situation" name="situation"
+      required maxlength="5000" rows="3"
+      placeholder="Опиши ситуацию без оценок и обвинений..."></textarea>
+
+    <label for="reaction">Как ты отреагировал?</label>
+    <select id="reaction" name="reaction">
+      
+      <option>Спокойно обсудил</option>
+      
+      <option>Сделал паузу</option>
+      
+      <option>Повысил голос</option>
+      
+      <option>Промолчал</option>
+      
+      <option>Ушёл от разговора</option>
+      
+      <option>Другое</option>
+      
+    </select>
+
+    <label for="reflection">Что можно было сделать иначе?</label>
+    <textarea id="reflection" name="reflection"
+      maxlength="5000" rows="3"
+      placeholder="Твои мысли и альтернативная реакция..."></textarea>
+
+    <button class="primary" type="submit">
+      Сохранить эпизод
+    </button>
+  </form>
+</section>
+
+<section class="panel" id="analytics">
+  <span class="eyebrow">02 / АНАЛИТИКА</span>
+  <h2>Эмоциональный профиль</h2>
+  
+  <p class="muted">Статистика появится после первой записи.</p>
+  
+  <small>Длина полосы — средняя интенсивность эмоции.</small>
+</section>
+
+<section class="panel" id="history">
+  <span class="eyebrow">03 / ДНЕВНИК</span>
+  <h2>История наблюдений</h2>
+  
+  <p class="muted">Здесь будут твои эмоциональные эпизоды.</p>
+  
+</section>
+
+<footer>PANTHEON EQ · V0.4.1 · Облачная версия</footer>
+</main>
+
+
+<div class="floating-navigation" hidden>
+  <div id="floating-menu" hidden>
+    <a href="#home">⌂ Главная</a>
+    <a href="#quick">🔥 Быстрая запись</a>
+    <a href="#new">⊕ Новый эпизод</a>
+    <a href="#relationships">❤️ Отношения</a>
+    <a href="#calendar">📅 Календарь</a>
+    <a href="#history">📓 Дневник</a>
+    <a href="#practice">🧠 Практикум</a>
+    <a href="#analytics">📊 Аналитика</a>
+    <a href="#patterns">📈 Триггеры и реакции</a>
+  </div>
+  <button id="menu-toggle" type="button"
+    aria-label="Меню" aria-expanded="false">☰</button>
+</div>
+
+<script src="js/interface.js"></script><script type="module" src="js/cloud.js"></script>
+</body>
+</html>
