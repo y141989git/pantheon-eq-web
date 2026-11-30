@@ -2064,3 +2064,9 @@ html:has(:is(textarea,input:not([type]),input[type="text"],input[type="search"],
 
 /* V0.9.16 left-aligned phrase cards */
 .daily-thought,.chinese-daily,.humor-daily,.pmp-daily,.work-daily,#thought-text,#daily-hanzi,#daily-pinyin,#daily-translation,#humor-text,#pmp-english,#pmp-russian,#work-text{text-align:left!important;}
+
+/* V0.9.17 — personal ChatGPT trends */
+#my-trends{scroll-margin-top:100px;text-align:left;}
+#my-trends .trend-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:16px 0;}
+#my-trends .trend-actions button{border:1px solid var(--line);border-radius:12px;padding:11px 6px;background:var(--soft);color:var(--text);font-weight:600;}
+#trend-status{display:block;color:var(--muted);font-size:.78rem;}
