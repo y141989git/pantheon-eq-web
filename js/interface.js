@@ -381,7 +381,7 @@ try {
     }
 } catch {}
 
-function renderMenuOrder() {
+function renderMenuOrder(changed=false) {
     const list = document.getElementById("menu-order-list");
     list.replaceChildren();
 
@@ -408,7 +408,7 @@ function renderMenuOrder() {
             button.onclick = ()=>{
                 [menuOrder[index],menuOrder[next]] =
                     [menuOrder[next],menuOrder[index]];
-                renderMenuOrder();
+                renderMenuOrder(true);
             };
             row.append(button);
         });
@@ -417,14 +417,21 @@ function renderMenuOrder() {
     });
 
     eqStore("eq-menu-order",JSON.stringify(menuOrder));
+    if(changed) window.dispatchEvent(new CustomEvent("eq-menu-changed",{detail:[...menuOrder]}));
 }
 
 document.getElementById("appearance-reset")
     .addEventListener("click",()=>{
         menuOrder = [...defaultMenuOrder];
-        renderMenuOrder();
+        renderMenuOrder(true);
     });
 
+window.eqApplyMenuOrder = order => {
+ if(!Array.isArray(order))return;
+ menuOrder=[...new Set(order.filter(x=>defaultMenuOrder.includes(x)))];
+ defaultMenuOrder.forEach(x=>{if(!menuOrder.includes(x))menuOrder.push(x);});
+ renderMenuOrder();
+};
 renderMenuOrder();
 
 // V0.5.8 — responsive desktop / mobile mode
