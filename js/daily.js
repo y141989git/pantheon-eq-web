@@ -58,21 +58,18 @@ function condition(code) {
 
 function position() {
     return new Promise(resolve=>{
-        const fallback=()=>resolve({
-            lat:55.7558,lon:37.6176,
-            name:"Москва · по умолчанию"
-        });
+        let cached;
+        try {cached=JSON.parse(localStorage.getItem("eq-weather-position"));} catch {}
+        const valid=cached && Number.isFinite(cached.lat) && Number.isFinite(cached.lon);
+        const fallback=()=>resolve(valid ? {...cached,name:"Последнее местоположение"} : {lat:55.7558,lon:37.6176,name:"Москва · по умолчанию"});
         if(!navigator.geolocation) return fallback();
-        navigator.geolocation.getCurrentPosition(
-            p=>resolve({
-                lat:Math.round(p.coords.latitude*100)/100,
-                lon:Math.round(p.coords.longitude*100)/100,
-                name:"Моё местоположение"
-            }),
-            fallback,
-            {timeout:8000,maximumAge:600000,
-             enableHighAccuracy:false}
-        );
+        const timer=setTimeout(fallback,2200);
+        navigator.geolocation.getCurrentPosition(p=>{
+            clearTimeout(timer);
+            const result={lat:Math.round(p.coords.latitude*100)/100,lon:Math.round(p.coords.longitude*100)/100,name:"Моё местоположение"};
+            try {localStorage.setItem("eq-weather-position",JSON.stringify(result));} catch {}
+            resolve(result);
+        },()=>{clearTimeout(timer);fallback();},{timeout:2200,maximumAge:900000,enableHighAccuracy:false});
     });
 }
 
@@ -105,7 +102,7 @@ async function weather() {
 
         const response=await fetch(
             "https://api.open-meteo.com/v1/forecast?"+params,
-            {signal:AbortSignal.timeout(15000)}
+            {signal:AbortSignal.timeout(8000)}
         );
 
         if(!response.ok) throw Error("Weather API");
