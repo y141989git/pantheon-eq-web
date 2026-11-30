@@ -1,21 +1,27 @@
 const root = document.documentElement;
 const theme = document.getElementById("theme");
-root.dataset.theme = localStorage.getItem("eq-theme")
-    || "light";
-
+const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+let themeMode = "auto";
+try { themeMode = localStorage.getItem("eq-theme-mode") || "auto"; } catch {}
+if (!["auto","light","dark"].includes(themeMode)) themeMode = "auto";
 function updateThemeIcon() {
-    theme.textContent = root.dataset.theme === "dark"
-        ? "☀" : "☾";
+    theme.textContent = themeMode === "auto" ? "◐" : root.dataset.theme === "dark" ? "☀" : "☾";
+    theme.title = "Тема: " + ({auto:"системная",light:"светлая",dark:"тёмная"}[themeMode]);
+    theme.setAttribute("aria-label",theme.title);
 }
-
-theme.addEventListener("click", () => {
-    root.dataset.theme = root.dataset.theme === "dark"
-        ? "light" : "dark";
-    localStorage.setItem("eq-theme", root.dataset.theme);
+function applyThemeMode(mode) {
+    themeMode = mode;
+    root.dataset.theme = mode === "auto" ? (systemTheme.matches ? "dark" : "light") : mode;
+    root.style.colorScheme = root.dataset.theme;
+    try {localStorage.setItem("eq-theme-mode",mode);} catch {}
     updateThemeIcon();
-});
-
-updateThemeIcon();
+    document.querySelectorAll("[data-eq-theme]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.eqTheme===mode)));
+}
+theme.addEventListener("click",()=>applyThemeMode(themeMode==="auto"?(systemTheme.matches?"light":"dark"):themeMode==="light"?"dark":"auto"));
+const onSystemTheme = ()=>{if(themeMode==="auto")applyThemeMode("auto");};
+if(systemTheme.addEventListener)systemTheme.addEventListener("change",onSystemTheme);
+else systemTheme.addListener(onSystemTheme);
+applyThemeMode(themeMode);
 
 function showDay(day) {
     const data = JSON.parse(
@@ -291,7 +297,7 @@ function applyAppearance() {
 
     document.querySelectorAll("[data-eq-theme]").forEach(b => {
         b.setAttribute("aria-pressed",
-            String(b.dataset.eqTheme === root.dataset.theme));
+            String(b.dataset.eqTheme === themeMode));
     });
 
     eqStore("eq-palette",eqPalette);
@@ -307,9 +313,7 @@ document.querySelectorAll("[data-palette]").forEach(b => {
 
 document.querySelectorAll("[data-eq-theme]").forEach(b => {
     b.onclick = () => {
-        root.dataset.theme = b.dataset.eqTheme;
-        eqStore("eq-theme",root.dataset.theme);
-        updateThemeIcon();
+        applyThemeMode(b.dataset.eqTheme);
         applyAppearance();
     };
 });
@@ -329,9 +333,7 @@ document.getElementById("font-plus").onclick = () => {
 document.getElementById("appearance-reset").onclick = () => {
     eqPalette = "lavender";
     eqFont = 18;
-    root.dataset.theme = "light";
-    eqStore("eq-theme","light");
-    updateThemeIcon();
+    applyThemeMode("auto");
     applyAppearance();
 };
 
