@@ -231,10 +231,10 @@ function renderHistory() {
     }
 
     const details = node("details");
-    details.append(node("summary","Изменить комментарий"));
+    details.append(node("summary","Изменить подробности"));
 
     const form = node("form");
-    textField(form,"situation","Комментарий",e.situation);
+    textField(form,"situation","Подробности",e.situation);
     form.append(node("button","Сохранить","primary"));
 
     form.onsubmit = event => {
@@ -672,10 +672,18 @@ $("#note-save").onclick = () => {
     const text = $("#situation").value.trim();
     if (!text || busy || !session) return;
 
+    const selected = form.querySelector(
+        'input[name="emotion"]:checked'
+    )?.value;
+
+    const emotion = [
+        "Гнев", "Раздражение", "Спокойствие"
+    ].includes(selected) ? selected : "Заметка";
+
     mutate(
         () => addRecord("episodes",{
-            emotion:"Заметка",
-            intensity:1,
+            emotion:emotion,
+            intensity:emotion === "Заметка" ? 1 : 5,
             category:"Другое",
             situation:text,
             reaction:"",
