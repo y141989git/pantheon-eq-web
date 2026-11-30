@@ -1902,3 +1902,12 @@ button:focus-visible,a:focus-visible,summary:focus-visible {outline:2px solid va
 @keyframes eq-toast-top-in {from {opacity:0;transform:translate(-50%,-12px);}to {opacity:1;transform:translate(-50%,0);}}
 .copy-history {display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin:0 0 12px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--text);font-weight:600;}
 .copy-history:disabled {opacity:.5;}
+
+/* V0.7.4 compact history */
+#cloud-history .history-entry-heading {display:flex;align-items:center;justify-content:space-between;gap:8px;}
+#cloud-history .history-edit {display:inline-flex;align-items:center;justify-content:center;flex:0 0 36px;width:36px;height:36px;padding:0;border:0;background:transparent;color:var(--muted);font-size:22px;font-weight:400;opacity:.7;}
+#cloud-history .history-edit:hover,#cloud-history .history-edit:focus-visible {opacity:1;color:var(--accent);}
+#cloud-history .history-date {font-size:.78rem;margin:4px 0 10px;}
+#cloud-history .history-text {font-weight:600;line-height:1.5;margin:8px 0 12px;}
+#cloud-history .history-editor[hidden] {display:none!important;}
+#cloud-history .history-editor {margin:10px 0;}
