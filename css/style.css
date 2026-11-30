@@ -1972,3 +1972,10 @@ html[data-theme="dark"] .pmp-daily {background:linear-gradient(135deg,#18283c,#2
 .pmp-daily .phrase-project-link {color:#b9cde3;}
 .chinese-daily .phrase-project-link {color:var(--accent);}
 .daily-thought .thought-top:has(#next-thought[hidden]) {display:none;}
+
+/* V0.8.4 compact finance actions */
+.finance-actions {display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.finance-card .finance-sheet,.finance-card #finance-refresh {display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;min-width:36px;min-height:36px;padding:0;margin:0;box-sizing:border-box;}
+.finance-card .finance-sheet {background:#e5f4e9;border:1px solid #b8d9c1;border-radius:8px;text-decoration:none;}
+.finance-card #finance-refresh {border-radius:50%;font-size:20px;line-height:1;}
+html[data-theme="dark"] .finance-card .finance-sheet {background:#254434;border-color:#426a50;}
