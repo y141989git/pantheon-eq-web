@@ -1955,3 +1955,12 @@ html[data-theme="dark"] .chinese-daily::before {opacity:.13;}
 #humor-text {color:inherit;}
 html[data-theme="dark"] .humor-daily {background:linear-gradient(135deg,#41371f,#503322);border-color:#715333;color:#ffe6c1;box-shadow:var(--eq-card-shadow);}
 html[data-theme="dark"] .humor-daily .daily-heading,html[data-theme="dark"] .humor-daily .daily-heading button {color:#e6b978;}
+
+/* V0.8.2 — PMP insight */
+.pmp-daily {margin:14px 0;padding:16px;border:1px solid #354d68;border-radius:14px;background:linear-gradient(135deg,#20364f,#293f58);color:#fff;box-shadow:var(--eq-card-shadow);text-align:left;}
+.pmp-daily .daily-heading {display:flex;align-items:center;justify-content:space-between;gap:8px;color:#b9cde3;}
+.pmp-daily .daily-heading small {font-size:.65rem;letter-spacing:.06em;line-height:1.4;color:#b9cde3;}
+.pmp-daily .daily-heading button {border:0;background:transparent;color:#b9cde3;font-size:1.2rem;flex-shrink:0;}
+#pmp-english {font-size:1.2rem;font-weight:650;line-height:1.45;margin:10px 0;color:#fff;}
+#pmp-russian {font-size:.9rem;line-height:1.5;margin:8px 0 0;color:#c0d1e3;}
+html[data-theme="dark"] .pmp-daily {background:linear-gradient(135deg,#18283c,#25384f);}
