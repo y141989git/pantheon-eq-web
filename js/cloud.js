@@ -658,7 +658,7 @@ async function refresh() {
   renderPatterns();
   renderCalendar();
 
-  status("☁ Синхронизировано · "+new Date().toLocaleTimeString("ru-RU"));
+  status("Обновлено · "+new Date().toLocaleTimeString("ru-RU"));
 }
 
 $("#login-form").onsubmit = async event => {
