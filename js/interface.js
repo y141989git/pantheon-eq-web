@@ -504,6 +504,16 @@ document.getElementById("situation")
                 return;
             }
             if (!confirm("Открыть приложение " + name + "?")) return;
+            if (button.dataset.app === "zvuk") {
+                location.href = "https://zvuk.com/";
+                return;
+            }
+
+            if (button.dataset.app === "music") {
+                location.href = "https://music.yandex.ru/";
+                return;
+            }
+
             location.href = "intent://" + path +
                 "#Intent;scheme=" + scheme +
                 ";package=" + pkg + ";end";
