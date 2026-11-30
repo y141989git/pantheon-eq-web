@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pantheon EQ</title>
 <link rel="stylesheet"
- href="css/style.css?v=083">
+ href="css/style.css?v=084">
 </head>
 <body>
 <header>
@@ -729,7 +729,10 @@
 <section id="finance-card" class="finance-card" hidden>
   <div class="daily-heading">
     <strong>💰 Мои финансы</strong>
-    <button type="button" id="finance-refresh">↻</button>
+    <div class="finance-actions">
+      <a class="finance-sheet" href="https://docs.google.com/spreadsheets/d/1x74HEoA-G6nlDH7xMKas231kLDvEXuFm7puCkqSkDrg/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer" title="Счёт · Google Таблицы" aria-label="Открыть таблицу Счёт"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#188038" d="M5 2h10l5 5v15H5z"/><path fill="#81c995" d="M15 2v5h5z"/><path fill="none" stroke="white" stroke-width="1.2" d="M8 11h9v8H8zM8 15h9M12.5 11v8"/></svg></a>
+      <button type="button" id="finance-refresh" aria-label="Обновить финансы" title="Обновить финансы">↻</button>
+    </div>
   </div>
   <div id="finance-summary"></div>
   <h3>Платежи по кредитным картам</h3>
@@ -737,11 +740,7 @@
   <small id="finance-updated"></small>
 </section>
 
-<a class="dashboard-account-link"
-   href="https://docs.google.com/spreadsheets/d/1x74HEoA-G6nlDH7xMKas231kLDvEXuFm7puCkqSkDrg/edit?usp=drivesdk"
-   target="_blank" rel="noopener noreferrer">
-   💳 Счёт <span>↗</span>
-</a>
+
 </div>
 </div>
 </section>
@@ -811,7 +810,7 @@
 </section>
 
 <div class="account-bar bottom-account">
-  <small id="sync-status">Подключение...</small><small class="footer-version">V0.8.3</small>
+  <small id="sync-status">Подключение...</small><small class="footer-version">V0.8.4</small>
   <button id="logout" class="theme">↪</button>
 </div>
 
@@ -879,8 +878,8 @@
     aria-label="Меню" aria-expanded="false">☰</button>
 </div>
 
-<script src="js/interface.js?v=083"></script><script type="module" src="js/cloud.js?v=083"></script>
-<script defer src="js/daily.js?v=083"></script>
-<script type="module" src="js/finance.js?v=083"></script>
+<script src="js/interface.js?v=084"></script><script type="module" src="js/cloud.js?v=084"></script>
+<script defer src="js/daily.js?v=084"></script>
+<script type="module" src="js/finance.js?v=084"></script>
 </body>
 </html>
