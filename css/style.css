@@ -2023,3 +2023,7 @@ html.news-reader-open{overflow:hidden;}
 .simple-emotion i{font-size:clamp(21px,6.5vw,32.5px);}
 #brand-home{appearance:none;background:transparent;border:0;color:inherit;padding:0;text-align:left;font:inherit;cursor:pointer;}
 #brand-home:focus-visible{outline:2px solid var(--accent);outline-offset:4px;}
+
+/* V0.9.5 */
+.news-discuss-all{display:block;width:100%;margin:12px 0 8px;padding:12px 10px;border:1px solid var(--accent);border-radius:12px;background:color-mix(in srgb,var(--accent) 12%,transparent);color:inherit;font:inherit;font-weight:600;cursor:pointer;}
+.news-discuss-all:disabled{opacity:.5;cursor:default;}
