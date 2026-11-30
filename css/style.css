@@ -2070,3 +2070,14 @@ html:has(:is(textarea,input:not([type]),input[type="text"],input[type="search"],
 #my-trends .trend-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:16px 0;}
 #my-trends .trend-actions button{border:1px solid var(--line);border-radius:12px;padding:11px 6px;background:var(--soft);color:var(--text);font-weight:600;}
 #trend-status{display:block;color:var(--muted);font-size:.78rem;}
+
+/* V0.9.18 — vibrant trends card */
+#my-trends{
+ background:linear-gradient(125deg,#302c78 0%,#6751a8 38%,#bd5790 72%,#e59b67 100%)!important;
+ color:#fff!important;border:0!important;box-shadow:0 12px 32px rgba(93,66,150,.24);
+}
+#my-trends .eyebrow,#my-trends .muted,#my-trends #trend-status{color:rgba(255,255,255,.82)!important;}
+#my-trends h2{color:#fff!important;}
+#my-trends .trend-actions{grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0 0;}
+#my-trends .trend-actions button{background:rgba(255,255,255,.17)!important;color:#fff!important;border:1px solid rgba(255,255,255,.35)!important;backdrop-filter:blur(8px);font-weight:700;}
+#my-trends .trend-actions button:active{background:rgba(255,255,255,.3)!important;}
