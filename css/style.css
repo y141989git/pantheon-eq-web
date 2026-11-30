@@ -2018,3 +2018,8 @@ html.news-reader-open{overflow:hidden;}
 .news-reader h2{font-size:1.55em;line-height:1.3;margin:16px 0;}
 .news-reader-text{font-size:1.1em;line-height:1.8;white-space:pre-line;overflow-wrap:anywhere;}
 .news-reader>a{display:inline-block;margin-top:24px;color:LinkText;}
+
+/* V0.9.4 */
+.simple-emotion i{font-size:clamp(21px,6.5vw,32.5px);}
+#brand-home{appearance:none;background:transparent;border:0;color:inherit;padding:0;text-align:left;font:inherit;cursor:pointer;}
+#brand-home:focus-visible{outline:2px solid var(--accent);outline-offset:4px;}
