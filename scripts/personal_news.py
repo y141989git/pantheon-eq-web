@@ -1,5 +1,7 @@
 import json, urllib.request, urllib.parse, xml.etree.ElementTree as ET, datetime, pathlib, concurrent.futures
-queries=[("energy","international oil gas LNG market when:2d","en-US","US","US:en",3),("china-russia","Россия Китай сотрудничество when:3d","ru","RU","RU:ru",1),("china-kazakhstan","Казахстан Китай сотрудничество when:3d","ru","RU","RU:ru",1),("tech","технологии искусственный интеллект электроника when:2d","ru","RU","RU:ru",2)]
+queries=[("lng","international LNG market when:3d","en-US","US","US:en",1),("oilgas","international oil gas industry when:3d","en-US","US","US:en",1),("china-russia","Россия Китай сотрудничество when:3d","ru","RU","RU:ru",1),("china-kazakhstan","Казахстан Китай сотрудничество when:3d","ru","RU","RU:ru",1),("tech","технологии искусственный интеллект электроника when:2d","ru","RU","RU:ru",2)]
+from googlenewsdecoder import gnewsdecoder
+
 def fetch(q):
     cat,term,hl,gl,ceid,count=q
     url="https://news.google.com/rss/search?"+urllib.parse.urlencode(dict(q=term,hl=hl,gl=gl,ceid=ceid))
@@ -11,6 +13,13 @@ def fetch(q):
         link=item.findtext("link","")
         source=item.find("source")
         if not title or not link.startswith("https://"): continue
+        try:
+            decoded=gnewsdecoder(link, interval=0)
+            direct=decoded.get("decoded_url","") if decoded.get("status") else ""
+            if direct.startswith("https://") and urllib.parse.urlparse(direct).hostname not in ("news.google.com","www.google.com","google.com"):
+                link=direct
+        except Exception:
+            pass
         image=""
         for child in item.iter():
             if child.tag.endswith("}thumbnail") or child.tag.endswith("}content"):
@@ -22,5 +31,5 @@ def fetch(q):
 with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
     groups=list(pool.map(fetch,queries))
 items=[x for group in groups for x in group]
-if len(items)!=7: raise RuntimeError("Incomplete feed; preserving previous snapshot")
+if len(items)!=6: raise RuntimeError("Incomplete feed; preserving previous snapshot")
 pathlib.Path("news.json").write_text(json.dumps(dict(updated=datetime.datetime.now(datetime.timezone.utc).isoformat(),items=items),ensure_ascii=False),encoding="utf-8")
