@@ -522,7 +522,8 @@ document.getElementById("situation")
         button.addEventListener("click", () => {
             const [name,path,scheme,pkg] = apps[button.dataset.app];
             if (!/Android/i.test(navigator.userAgent)) {
-                alert("Эта кнопка предназначена для Android.");
+                const urls = {zvuk:"https://zvuk.com/",music:"https://music.yandex.ru/",telegram:"https://web.telegram.org/"};
+                window.open(urls[button.dataset.app], "_blank", "noopener,noreferrer");
                 return;
             }
             if (button.dataset.app === "zvuk") {
