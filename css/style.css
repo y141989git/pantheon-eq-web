@@ -2032,3 +2032,8 @@ html.news-reader-open{overflow:hidden;}
 #compact-menu{left:75%!important;}
 .eq-navigation{left:auto!important;right:clamp(8px,calc(25vw - 115px),25vw)!important;transform:none!important;width:min(230px,calc(100vw - 16px));}
 #personal-news,#finance-card,#quick-apps{scroll-margin-top:72px;}
+
+/* V0.9.7 desktop and mobile menu */
+html body #private-content #compact-menu{position:fixed!important;left:75vw!important;right:auto!important;transform:translateX(-50%)!important;}
+html body #private-content .eq-navigation{position:fixed!important;left:auto!important;right:clamp(8px,calc(25vw - 115px),25vw)!important;transform:none!important;}
+html body .eq-navigation button{box-sizing:border-box;min-height:37px!important;padding:5px 12px!important;}
