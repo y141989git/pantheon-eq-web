@@ -1,8 +1,8 @@
 (() => {
  const card=document.getElementById("personal-news");if(!card)return;
  const list=document.getElementById("news-items"),status=document.getElementById("news-status"),button=document.getElementById("news-refresh");
- const labels={energy:"Нефть · Газ · СПГ","china-russia":"Россия · Китай","china-kazakhstan":"Казахстан · Китай",tech:"Технологии"};
- const icons={energy:"🛢️","china-russia":"🇷🇺 🇨🇳","china-kazakhstan":"🇰🇿 🇨🇳",tech:"💡"};
+ const labels={energy:"Нефть · Газ",lng:"СПГ",oilgas:"Нефть и газ","china-russia":"Россия · Китай","china-kazakhstan":"Казахстан · Китай",tech:"Технологии"};
+ const icons={energy:"🛢️",lng:"🚢",oilgas:"🛢️","china-russia":"🇷🇺 🇨🇳","china-kazakhstan":"🇰🇿 🇨🇳",tech:"💡"};
  let busy=false;
  async function load(){
  if(busy)return;busy=true;button.disabled=true;
@@ -10,7 +10,9 @@
  const r=await fetch("news.json?t="+Date.now(),{cache:"no-store",signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error();
  const d=await r.json();if(!Array.isArray(d.items)||!d.items.length)throw Error();
  const frag=document.createDocumentFragment();
+ let legacyEnergy=0;
  for(const item of d.items){
+ if(item.category==="energy" && ++legacyEnergy>2)continue;
  if(!/^https:\/\//.test(item.url))continue;
  const a=document.createElement("a");a.className="news-row";a.href=item.url;a.target="_blank";a.rel="noopener noreferrer";
  const body=document.createElement("div"),meta=document.createElement("small"),title=document.createElement("strong"),thumb=document.createElement("span");
