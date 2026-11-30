@@ -2027,3 +2027,8 @@ html.news-reader-open{overflow:hidden;}
 /* V0.9.5 */
 .news-discuss-all{display:block;width:100%;margin:12px 0 8px;padding:12px 10px;border:1px solid var(--accent);border-radius:12px;background:color-mix(in srgb,var(--accent) 12%,transparent);color:inherit;font:inherit;font-weight:600;cursor:pointer;}
 .news-discuss-all:disabled{opacity:.5;cursor:default;}
+
+/* V0.9.6 floating shortcuts */
+#compact-menu{left:75%!important;}
+.eq-navigation{left:auto!important;right:clamp(8px,calc(25vw - 115px),25vw)!important;transform:none!important;width:min(230px,calc(100vw - 16px));}
+#personal-news,#finance-card,#quick-apps{scroll-margin-top:72px;}
