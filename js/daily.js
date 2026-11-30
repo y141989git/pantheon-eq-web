@@ -153,27 +153,25 @@ async function weather() {
             t>=w.time.slice(0,13)+":00");
         if(idx<0) idx=0;
 
-        target.append(element("h3","Ближайшие часы"));
-        target.append(element("small","Вероятность осадков","weather-muted"));
-
-        const hours=element("div",undefined,"weather-hours");
-
-        for(let k=idx;k<Math.min(idx+24,d.hourly.time.length);k+=2){
-            const item=element("div");
-            item.append(
-                element("small",d.hourly.time[k].slice(11)),
-                element("span",weatherIcon(
-                    d.hourly.weather_code[k],
-                    d.hourly.is_day[k])),
-                element("strong",
-                    value(d.hourly.temperature_2m[k],"°")),
-                element("small",
-                    value(d.hourly.precipitation_probability[k],"%"))
-            );
-            hours.append(item);
+        const h=d.hourly;
+        const today=w.time.slice(0,10);
+        const wet=k=>[51,53,55,56,57,61,63,65,66,67,71,73,75,77,80,81,82,85,86,95,96,99].includes(h.weather_code[k]) || (h.precipitation_probability[k]??0)>=40;
+        const type=k=>[71,73,75,77,85,86].includes(h.weather_code[k])?"Снег":[51,53,55,56,57,61,63,65,66,67,80,81,82,95,96,99].includes(h.weather_code[k])?"Дождь":"Возможны осадки";
+        const near=Array.from({length:Math.min(3,h.time.length-idx)},(_,i)=>idx+i);
+        const first=near.find(wet);
+        const summary=element("div",undefined,"weather-rain-summary");
+        summary.append(element("strong",first===undefined?"☂️ В ближайшие 3 часа осадки маловероятны":"☔ В ближайшие 3 часа: "+type(first).toLowerCase()+" · "+h.time[first].slice(11)));
+        const groups=[];
+        for(let k=idx;k<h.time.length&&h.time[k].slice(0,10)===today;k++){
+            if(!wet(k))continue;
+            const last=groups[groups.length-1],kind=type(k);
+            if(last&&last.end===k-1&&last.kind===kind){last.end=k;last.max=Math.max(last.max,h.precipitation_probability[k]??0);}
+            else groups.push({start:k,end:k,kind,max:h.precipitation_probability[k]??0});
         }
+        summary.append(element("small",groups.length?"Осадки до конца дня:":"До конца дня осадки маловероятны."));
+        for(const g of groups){const start=h.time[g.start].slice(11),end=h.time[g.end].slice(11);summary.append(element("div",start+(start===end?"":"–"+end)+" · "+g.kind+" · до "+g.max+"%"));}
+        target.append(summary);
 
-        target.append(hours);
 
         $("weather-status").textContent=
             "Обновлено: "+new Date().toLocaleTimeString("ru-RU");
