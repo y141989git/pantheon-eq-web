@@ -169,7 +169,10 @@ const moodColors = {
 };
 
 moodForm.querySelectorAll("input[name=emotion]").forEach(input => {
+  const focusDetails=()=>{commentBox.hidden=false;const field=moodForm.querySelector("#situation");if(field){field.focus();field.scrollIntoView({block:"nearest",behavior:"instant"});}};
+  input.addEventListener("click",focusDetails);
   input.addEventListener("change", () => {
+    focusDetails();
     clearTimeout(moodTimer);
     root.dataset.mood = moodColors[input.value];
     root.dataset.flash = moodColors[input.value];
