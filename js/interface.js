@@ -525,7 +525,6 @@ document.getElementById("situation")
                 alert("Эта кнопка предназначена для Android.");
                 return;
             }
-            if (!confirm("Открыть приложение " + name + "?")) return;
             if (button.dataset.app === "zvuk") {
                 location.href = "https://zvuk.com/";
                 return;
