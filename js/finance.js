@@ -76,8 +76,9 @@ async function refreshFinances() {
 
         const header=node("div","","finance-payment finance-table-head");
         header.append(
+            node("span","Сумма"),
             node("span","Банк"),
-            node("span","Срок оплаты"),
+            node("span","Конец ЛП"),
             node("span","Статус")
         );
         payments.append(header);
@@ -89,11 +90,12 @@ async function refreshFinances() {
             const unpaid=!status || status==="уточнить";
 
             line.append(
+                node("strong",rub(p.amount),"payment-amount"),
                 node("strong",p.bank||"Карта"),
                 node("span",p.date||"—","payment-date"),
                 node("span",
-                    paid ? "✓ Оплачено" :
-                    unpaid ? "Не оплачено" : p.status,
+                    paid ? "Оплатил" :
+                    unpaid ? "—" : p.status,
                     paid ? "payment-paid" :
                     unpaid ? "payment-unpaid" : "payment-other"
                 )
