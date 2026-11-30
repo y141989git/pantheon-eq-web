@@ -207,6 +207,45 @@ function deleteButton(table,id) {
 function renderHistory() {
   const section = $("#history");
   removeAfter(section.querySelector("h2"));
+  const copy = node("button","⧉ Скопировать всё","copy-history");
+  copy.type = "button";
+  copy.disabled = !entries.length;
+  copy.onclick = async () => {
+    if (!session) return;
+    const rows = [...entries].sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
+    const text = [
+      "PANTHEON EQ — Дневник эмоций за всё время",
+      "Количество записей: "+rows.length,
+      "Проанализируй динамику эмоций, повторяющиеся ситуации и реакции. Отделяй факты от предположений и предложи практические рекомендации.",
+      "",
+      ...rows.map((e,i)=>[
+        (i+1)+". "+dateLabel(e.created_at)+" — "+e.emotion,
+        e.emotion!=="Заметка" && e.intensity ? "Интенсивность: "+e.intensity+"/10" : "",
+        e.category && e.category!=="Другое" ? "Категория: "+e.category : "",
+        e.situation ? "Подробности: "+e.situation : "Без подробностей",
+        e.reaction ? "Реакция: "+e.reaction : "",
+        e.reflection ? "Самоанализ: "+e.reflection : ""
+      ].filter(Boolean).join("\n"))
+    ].join("\n\n");
+    try {
+      await navigator.clipboard.writeText(text);
+      const toast = node("div","✓ Скопировано записей: "+rows.length,"eq-toast eq-toast-success");
+      toast.setAttribute("role","status");
+      document.querySelector(".eq-toast")?.remove();
+      document.body.append(toast);
+      setTimeout(()=>toast.remove(),3000);
+    } catch {
+      const field = node("textarea");
+      field.value = text;
+      field.readOnly = true;
+      field.rows = 8;
+      copy.after(field);
+      field.focus();
+      field.select();
+      alert("Автоматическое копирование недоступно. Скопируй выделенный текст вручную.");
+    }
+  };
+  section.append(copy);
   const target = container(section,"cloud-history");
 
   if (!entries.length) {
