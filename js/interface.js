@@ -576,3 +576,58 @@ document.getElementById("situation")
    }
  });
 })();
+
+// V0.7.2 — press, drag and release menu
+(() => {
+ let gesture = null;
+ let suppressClickUntil = 0;
+ const setOpen = open => {
+   navigation.hidden = !open;
+   compact.setAttribute("aria-expanded", String(open));
+ };
+ const highlight = button => {
+   if (!gesture || gesture.target === button) return;
+   gesture.target?.classList.remove("drag-target");
+   gesture.target = button;
+   button?.classList.add("drag-target");
+ };
+ const hit = e => {
+   const b = document.elementFromPoint(e.clientX,e.clientY)?.closest("button[data-page]");
+   return b && navigation.contains(b) && !navigation.hidden ? b : null;
+ };
+ compact.addEventListener("pointerdown", e => {
+   if (e.pointerType === "mouse" || !e.isPrimary || gesture) return;
+   gesture = {id:e.pointerId,x:e.clientX,y:e.clientY,wasOpen:!navigation.hidden,moved:false,target:null};
+   compact.setPointerCapture(e.pointerId);
+   setOpen(true);
+ });
+ compact.addEventListener("pointermove", e => {
+   if (!gesture || gesture.id !== e.pointerId) return;
+   if (Math.hypot(e.clientX-gesture.x,e.clientY-gesture.y)>8) gesture.moved=true;
+   if (gesture.moved) highlight(hit(e));
+ });
+ function finish(e,cancelled) {
+   if (!gesture || gesture.id !== e.pointerId) return;
+   const g=gesture;
+   const target=cancelled?null:hit(e);
+   highlight(null);
+   gesture=null;
+   suppressClickUntil=performance.now()+700;
+   if (compact.hasPointerCapture(e.pointerId)) compact.releasePointerCapture(e.pointerId);
+   if (cancelled) {setOpen(false);return;}
+   if (target && g.moved) {setOpen(false);target.click();return;}
+   setOpen(g.moved?false:!g.wasOpen);
+ }
+ compact.addEventListener("pointerup",e=>finish(e,false));
+ compact.addEventListener("pointercancel",e=>finish(e,true));
+ compact.addEventListener("lostpointercapture",e=>finish(e,true));
+ compact.addEventListener("click",e=>{
+   if (e.detail!==0 && performance.now()<suppressClickUntil) {
+     e.preventDefault();e.stopImmediatePropagation();
+   }
+ },true);
+ compact.addEventListener("contextmenu",e=>e.preventDefault());
+ document.addEventListener("keydown",e=>{
+   if(e.key==="Escape" && gesture) finish({pointerId:gesture.id},true);
+ });
+})();
