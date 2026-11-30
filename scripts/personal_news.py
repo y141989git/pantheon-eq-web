@@ -1,5 +1,5 @@
 import json, urllib.request, urllib.parse, xml.etree.ElementTree as ET, datetime, pathlib, concurrent.futures
-queries=[("lng","international LNG market when:3d","en-US","US","US:en",1),("oilgas","international oil gas industry when:3d","en-US","US","US:en",1),("china-russia","Россия Китай сотрудничество when:3d","ru","RU","RU:ru",1),("china-kazakhstan","Казахстан Китай сотрудничество when:3d","ru","RU","RU:ru",1),("tech","технологии искусственный интеллект электроника when:2d","ru","RU","RU:ru",2)]
+queries=[("lng","international LNG market when:3d","en-US","US","US:en",1),("oilgas","international oil gas industry when:3d","en-US","US","US:en",1),("china-russia","Россия Китай сотрудничество when:3d","ru","RU","RU:ru",1),("china-kazakhstan","Казахстан Китай сотрудничество when:3d","ru","RU","RU:ru",1),("ai","AI models releases research OpenAI Anthropic Google when:3d","en-US","US","US:en",1),("gadgets","smartphones laptops tablets new devices when:3d","en-US","US","US:en",1),("tips","ChatGPT AI productivity tips OR macOS Windows Android how to when:7d","en-US","US","US:en",1)]
 from googlenewsdecoder import gnewsdecoder
 from html.parser import HTMLParser
 
@@ -50,5 +50,5 @@ def fetch(q):
 with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
     groups=list(pool.map(fetch,queries))
 items=[x for group in groups for x in group]
-if len(items)!=6: raise RuntimeError("Incomplete feed; preserving previous snapshot")
+if len(items)!=7: raise RuntimeError("Incomplete feed; preserving previous snapshot")
 pathlib.Path("news.json").write_text(json.dumps(dict(updated=datetime.datetime.now(datetime.timezone.utc).isoformat(),items=items),ensure_ascii=False),encoding="utf-8")
