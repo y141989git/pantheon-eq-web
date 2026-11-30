@@ -542,3 +542,24 @@ document.getElementById("situation")
         home.append(panel);
     }
 })();
+
+// V0.6.9 header project shortcuts, sourced from the main project list.
+(() => {
+ const menu = document.getElementById("header-projects");
+ const list = menu?.querySelector(".header-project-list");
+ if (!list) return;
+ document.querySelectorAll("#my-projects .project-link").forEach(link => {
+   const copy = link.cloneNode(true);
+   copy.addEventListener("click", () => { menu.open = false; });
+   list.append(copy);
+ });
+ document.addEventListener("click", e => {
+   if (!menu.contains(e.target)) menu.open = false;
+ });
+ document.addEventListener("keydown", e => {
+   if (e.key === "Escape" && menu.open) {
+     menu.open = false;
+     menu.querySelector("summary").focus();
+   }
+ });
+})();
