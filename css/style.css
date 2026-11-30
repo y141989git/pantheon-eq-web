@@ -1911,3 +1911,27 @@ button:focus-visible,a:focus-visible,summary:focus-visible {outline:2px solid va
 #cloud-history .history-text {font-weight:600;line-height:1.5;margin:8px 0 12px;}
 #cloud-history .history-editor[hidden] {display:none!important;}
 #cloud-history .history-editor {margin:10px 0;}
+
+/* V0.7.5 — Chinese ornament and soft card elevation */
+:root {--eq-card-shadow:0 3px 8px #18233808,0 9px 22px #1823380d;}
+html[data-theme="dark"] {--eq-card-shadow:0 3px 8px #0003,0 9px 22px #0004;}
+.panel:not(.simple-home),.daily-thought,.chinese-daily,.weather-card,.finance-card,.dashboard-account-link,.my-projects .project-link,.quick-app-grid button,.simple-emotion span,.metrics article,.stats-card {
+ box-shadow:var(--eq-card-shadow);
+}
+.chinese-daily {
+ position:relative;isolation:isolate;overflow:hidden;
+ background-color:var(--panel);
+ padding:20px 16px;
+ border-radius:18px;
+}
+.chinese-daily::before {
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23b48a51' stroke-width='1'%3E%3Cpath d='M0 16H48V48H16V24H40V40H24V32H32M64 48H48M16 0V16M48 64V48M0 48H8V56H16V64M64 16H56V8H48V0'/%3E%3C/g%3E%3C/svg%3E");
+ background-size:64px 64px;opacity:.16;
+ mask-image:linear-gradient(135deg,transparent 15%,#000 100%);
+}
+#daily-hanzi {font-size:1.85rem;font-weight:600;line-height:1.55;margin:10px 0;}
+#daily-pinyin {font-size:1.08rem;line-height:1.55;margin:8px 0;overflow-wrap:anywhere;}
+#daily-translation {font-size:1.15rem;font-weight:600;line-height:1.5;color:#193c70;margin:10px 0 0;}
+html[data-theme="dark"] #daily-translation {color:#a9c8ff;}
+html[data-theme="dark"] .chinese-daily::before {opacity:.13;}
