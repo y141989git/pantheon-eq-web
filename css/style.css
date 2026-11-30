@@ -1883,3 +1883,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible {outline:2px solid va
  header {flex-wrap:wrap;}
  header .header-actions {margin-left:auto;}
 }
+
+/* V0.7.1 phrase cards */
+.phrase-tap {cursor:pointer; -webkit-tap-highlight-color:transparent;}
+.phrase-tap:active {outline:1px solid var(--accent);outline-offset:-1px;}
