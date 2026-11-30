@@ -520,3 +520,16 @@ document.getElementById("situation")
         });
     });
 })();
+
+// V0.6.6 — position projects below app shortcuts
+(() => {
+    const panel = document.getElementById("my-projects");
+    const apps = document.getElementById("quick-apps");
+    const home = document.getElementById("new");
+    if (!panel || !home) return;
+    if (apps && home.contains(apps)) {
+        apps.after(panel);
+    } else {
+        home.append(panel);
+    }
+})();

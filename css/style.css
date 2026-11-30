@@ -1775,3 +1775,49 @@ header .header-actions {
 .zvuk-icon {background:#73e6c2;color:#112b24;}
 .music-icon {background:#151515;color:#ffdf00;}
 .telegram-icon {background:#249bd7;color:white;}
+
+/* V0.6.6 — My projects */
+.my-projects {
+    margin-top: 12px;
+    padding: 12px 0 24px;
+}
+.project-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    margin-top: 10px;
+    border: 1px solid currentColor;
+    border-radius: 16px;
+    text-decoration: none;
+    color: inherit;
+}
+.project-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: #a52b32;
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+}
+.project-info {
+    flex: 1;
+    min-width: 0;
+}
+.project-info strong {
+    display: block;
+    font-size: .95rem;
+}
+.project-info small {
+    display: block;
+    font-size: .72rem;
+    opacity: .7;
+    margin-top: 4px;
+}
+.project-arrow {
+    font-size: 1.2rem;
+    opacity: .7;
+}
