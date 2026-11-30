@@ -1,6 +1,25 @@
 import json, urllib.request, urllib.parse, xml.etree.ElementTree as ET, datetime, pathlib, concurrent.futures
 queries=[("lng","international LNG market when:3d","en-US","US","US:en",1),("oilgas","international oil gas industry when:3d","en-US","US","US:en",1),("china-russia","Россия Китай сотрудничество when:3d","ru","RU","RU:ru",1),("china-kazakhstan","Казахстан Китай сотрудничество when:3d","ru","RU","RU:ru",1),("tech","технологии искусственный интеллект электроника when:2d","ru","RU","RU:ru",2)]
 from googlenewsdecoder import gnewsdecoder
+from html.parser import HTMLParser
+
+class ExcerptParser(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts=[]
+    def handle_data(self,data):
+        self.parts.append(data)
+
+def excerpt(item,title,source):
+    parser=ExcerptParser()
+    parser.feed(item.findtext('description',''))
+    value=' '.join(' '.join(parser.parts).split())
+    name=source.text if source is not None else ''
+    clean=value.replace(title,'',1).strip(' -–—') if value.startswith(title) else value
+    if name and clean.endswith(name): clean=clean[:-len(name)].strip(' -–—')
+    if len(clean)<35 or clean in title: return ''
+    return ' '.join(clean.split()[:25])
+
 
 def fetch(q):
     cat,term,hl,gl,ceid,count=q
@@ -25,7 +44,7 @@ def fetch(q):
             if child.tag.endswith("}thumbnail") or child.tag.endswith("}content"):
                 u=child.get("url","")
                 if u.startswith("https://"): image=u;break
-        out.append(dict(category=cat,title=title,url=link,source=source.text if source is not None else "",published=item.findtext("pubDate",""),image=image))
+        out.append(dict(category=cat,title=title,url=link,source=source.text if source is not None else "",published=item.findtext("pubDate",""),image=image,excerpt=excerpt(item,title,source)))
         if len(out)>=count:break
     return out
 with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
