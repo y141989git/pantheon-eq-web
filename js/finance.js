@@ -130,7 +130,7 @@ financeButton.addEventListener("click", async () => {
     const session = await getSession();
     if(session?.user?.id !== financeOwner) return;
     financeButton.disabled = true;
-    financeButton.textContent = "Загрузка…";
+    financeButton.textContent = "↻";
     try {
         const {error} = await db.functions.invoke("finance-sync", {
             body: {},
