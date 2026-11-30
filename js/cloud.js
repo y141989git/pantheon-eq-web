@@ -815,3 +815,41 @@ showSession(false);
 getSession().catch(e=>{
   $("#auth-message").textContent = errorMessage(e);
 });
+
+ // V0.9.15 — account menu preferences
+ let menuSyncRunning=false, menuSyncAgain=false;
+ const menuKey=id=>"eq-menu-pending:"+id;
+ async function syncMenuOrder(){
+   if(!session || !navigator.onLine)return;
+   if(menuSyncRunning){menuSyncAgain=true;return;}
+   menuSyncRunning=true;
+   const id=session.user.id;
+   try{
+     const {data,error}=await db.auth.getUser();
+     if(error)throw error;
+     if(session?.user.id!==id || data.user?.id!==id)return;
+     const remote=data.user.user_metadata?.eq_menu_order;
+     let pending=null;
+     try{pending=JSON.parse(localStorage.getItem(menuKey(id))||"null");}catch{}
+     if(pending && (!remote || pending.changedAt>remote.changedAt)){
+       const {error}=await db.auth.updateUser({data:{eq_menu_order:pending}});
+       if(error)throw error;
+     }else if(remote && !pending || remote && pending && remote.changedAt>=pending.changedAt){
+       window.eqApplyMenuOrder?.(remote.order);
+     }
+     if(pending && JSON.parse(localStorage.getItem(menuKey(id))||"null")?.changedAt===pending.changedAt)localStorage.removeItem(menuKey(id));
+   }catch(e){console.warn("Menu sync:",e.message);}
+   finally{menuSyncRunning=false;if(menuSyncAgain){menuSyncAgain=false;syncMenuOrder();}}
+ }
+ window.addEventListener("eq-menu-changed",e=>{
+   if(!session)return;
+   const id=session.user.id;
+   const old=JSON.parse(localStorage.getItem(menuKey(id))||"null");
+   localStorage.setItem(menuKey(id),JSON.stringify({order:e.detail,changedAt:Math.max(Date.now(),(old?.changedAt||0)+1)}));
+   syncMenuOrder();
+ });
+ db.auth.onAuthStateChange((event,s)=>{if(s && ["INITIAL_SESSION","SIGNED_IN"].includes(event))setTimeout(syncMenuOrder,0);});
+ window.addEventListener("online",syncMenuOrder);
+ window.addEventListener("focus",syncMenuOrder);
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)syncMenuOrder();});
+ setInterval(()=>{if(!document.hidden)syncMenuOrder();},30000);
