@@ -119,7 +119,7 @@ function openEqPage(page, scroll = true) {
 
 document.querySelectorAll("[data-page]").forEach(button => {
   button.addEventListener("click", () => {
-    const targets={phrases:"phrases-start",projects:"my-projects",news:"personal-news",finance:"finance-card",apps:"quick-apps"};
+    const targets={trends:"my-trends",phrases:"phrases-start",projects:"my-projects",news:"personal-news",finance:"finance-card",apps:"quick-apps"};
     const target=targets[button.dataset.page];
     if (target) {
       openEqPage("home", false);
