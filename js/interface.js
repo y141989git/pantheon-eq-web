@@ -80,8 +80,7 @@ document.addEventListener("keydown", event => {
 const eqPages = {
   home: ["#new"],
   history: ["#history"],
-  calendar: ["#calendar"],
-  statistics: ["#analytics"], appearance: ["#appearance"]
+  statistics: ["#calendar","#analytics"], appearance: ["#appearance"]
 };
 
 ["#home",".metrics","#quick","#relationships",
@@ -98,6 +97,7 @@ document.querySelectorAll(
 });
 
 function openEqPage(page, scroll = true) {
+  if (page === "calendar") page = "statistics";
   if (!eqPages[page]) page = "home";
 
   Object.values(eqPages).flat().forEach(selector => {
