@@ -255,10 +255,17 @@ function renderHistory() {
   entries.forEach(e => {
     const article = node("article","","entry");
 
+    const heading = node("div","","history-entry-heading");
+    const edit = node("button","✎","history-edit");
+    edit.type = "button";
+    edit.setAttribute("aria-label","Изменить подробности");
+    edit.title = "Изменить подробности";
+    edit.setAttribute("aria-expanded","false");
+    heading.append(node("strong",(emotions[e.emotion]||"")+" "+e.emotion),edit);
     article.append(
-      node("strong",(emotions[e.emotion]||"")+" "+e.emotion),
-      node("p",dateLabel(e.created_at),"muted"),
-      node("p",e.situation || "Без комментария")
+      heading,
+      node("p",dateLabel(e.created_at),"muted history-date"),
+      node("p",e.situation || "Без комментария","history-text")
     );
 
     if (e.reflection) {
@@ -269,8 +276,13 @@ function renderHistory() {
       article.append(node("small","Реакция: "+e.reaction));
     }
 
-    const details = node("details");
-    details.append(node("summary","Изменить подробности"));
+    const details = node("div","","history-editor");
+    details.hidden = true;
+    edit.onclick = () => {
+      details.hidden = !details.hidden;
+      edit.setAttribute("aria-expanded",String(!details.hidden));
+      if (!details.hidden) details.querySelector("textarea")?.focus();
+    };
 
     const form = node("form");
     textField(form,"situation","Подробности",e.situation);
