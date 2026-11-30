@@ -112,6 +112,15 @@ async function weather() {
             return condition(code)[0];
         }
 
+        
+        $("header-weather-icon").textContent =
+            weatherIcon(w.weather_code,w.is_day);
+
+        $("header-weather-temp").textContent =
+            value(w.temperature_2m,"°");
+
+        $("header-weather").title = description;
+
         const top=element("div",undefined,"weather-main");
         top.append(
             element("span",

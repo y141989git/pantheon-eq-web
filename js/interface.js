@@ -445,3 +445,40 @@ document.getElementById("appearance-reset")
 
 layoutMedia.addEventListener("change", applyLayout);
 applyLayout();
+
+// V0.6.2: weather shortcut
+document.getElementById("header-weather")
+    .addEventListener("click", () => {
+        if (document.getElementById("private-content").hidden) return;
+        openEqPage("home", false);
+        requestAnimationFrame(() => {
+            document.getElementById("weather-widget")
+                .scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+        });
+    });
+
+// Submit details with Enter
+document.getElementById("situation")
+    .addEventListener("keydown", e => {
+        if (e.key !== "Enter" || e.shiftKey ||
+            e.isComposing || e.keyCode === 229) return;
+        e.preventDefault();
+        if (e.repeat) return;
+
+        const field = e.currentTarget;
+        const form = field.closest("form");
+        const mood = form.querySelector(
+            'input[name="emotion"]:checked'
+        );
+        const button = mood
+            ? form.querySelector('button[type="submit"]')
+            : document.getElementById("note-save");
+
+        if (button && !button.disabled &&
+            (mood || field.value.trim())) {
+            button.click();
+        }
+    });

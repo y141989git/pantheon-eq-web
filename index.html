@@ -6,23 +6,26 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pantheon EQ</title>
 <link rel="stylesheet"
- href="css/style.css?v=060">
+ href="css/style.css?v=062">
 </head>
 <body>
 <header>
   <div class="brand">
     <span class="logo">◈</span>
     <div>
-      <strong>PANTHEON EQ</strong>
-      <small>Эмоциональный интеллект</small>
+      <strong>EQ <span class='brand-yura'>Yura</span></strong>
+      
     </div>
   </div>
 
 <div class="header-actions">
-  <button id="layout-toggle" type="button"
-    aria-label="Переключить версию сайта">
-    🖥️ Версия для ПК
-  </button>
+  <button id="header-weather" type="button"
+       aria-label="Перейти к прогнозу погоды">
+       <span id="header-weather-icon">🌤️</span>
+       <strong id="header-weather-temp">—°</strong>
+    </button>
+    <button id="layout-toggle" type="button" hidden
+       style="display:none"></button>
 <button id="theme" class="theme" type="button">☾</button>
 </div>
 </header>
@@ -662,9 +665,9 @@
 
     <div id="simple-comment">
 
-      <div class="comment-with-save"><textarea aria-label="Комментарий" id="situation" name="situation"
+      <div class="comment-with-save"><textarea aria-label="Подробности" id="situation" enterkeyhint="send" name="situation"
         maxlength="5000" rows="1"
-        placeholder="Комментарий (необязательно)"></textarea><button id="note-save" type="button" hidden aria-label="Сохранить заметку">✓</button></div>
+        placeholder="Подробности"></textarea><button id="note-save" type="button" hidden aria-label="Сохранить заметку">✓</button></div>
       <button class="primary big-save" type="submit" hidden>
         Подтвердить
       </button>
@@ -696,7 +699,7 @@
 
 </div>
 <div class="dashboard-right">
-<div class="weather-card">
+<div class="weather-card" id="weather-widget">
   <div class="daily-heading">
     <strong id="weather-city">Погода</strong>
     <button type="button" id="weather-refresh">↻ Обновить</button>
@@ -748,7 +751,7 @@
 
 </section>
 
-<footer>PANTHEON EQ · V0.6.0 · Облачная версия</footer>
+<footer>PANTHEON EQ · V0.6.2 · Облачная версия</footer>
 
 <section class="panel" id="appearance" hidden>
   <h2>Оформление</h2>
@@ -816,8 +819,8 @@
     aria-label="Меню" aria-expanded="false">☰</button>
 </div>
 
-<script src="js/interface.js?v=060"></script><script type="module" src="js/cloud.js?v=060"></script>
-<script defer src="js/daily.js?v=060"></script>
-<script type="module" src="js/finance.js?v=060"></script>
+<script src="js/interface.js?v=062"></script><script type="module" src="js/cloud.js?v=062"></script>
+<script defer src="js/daily.js?v=062"></script>
+<script type="module" src="js/finance.js?v=062"></script>
 </body>
 </html>
