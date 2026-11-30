@@ -1994,3 +1994,10 @@ html[data-theme="dark"] .work-daily .daily-heading small {color:#a1d0bf;}
 .finance-card .finance-actions #finance-refresh::before {content:"↻";font-size:22px;line-height:1;display:block;}
 .finance-card .finance-actions #finance-refresh:disabled::before {animation:finance-spin 1s linear infinite;}
 @keyframes finance-spin {to {transform:rotate(360deg);}}
+
+/* V0.8.7 personal news */
+#personal-news{margin:14px 0;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--panel);box-shadow:var(--eq-card-shadow);text-align:left;}
+#personal-news .daily-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;}
+#news-refresh{width:36px;height:36px;padding:0;flex:0 0 36px;border-radius:8px;}
+.news-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);color:var(--text);text-decoration:none;}
+.news-row>div{flex:1;min-width:0;}.news-row small{display:block;color:var(--muted);font-size:.65rem;margin-bottom:5px;}.news-row strong{display:block;font-size:.92rem;line-height:1.4;}.news-thumb{display:grid;place-items:center;flex:0 0 64px;height:64px;background:var(--soft);border-radius:10px;overflow:hidden;font-size:20px;}.news-thumb img{width:100%;height:100%;object-fit:cover;}#news-status{display:block;margin-top:10px;color:var(--muted);font-size:.7rem;}
