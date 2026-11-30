@@ -1942,3 +1942,9 @@ html[data-theme="dark"] .chinese-daily::before {opacity:.13;}
 .bottom-account #logout {width:28px;height:28px;min-height:28px;padding:0;font-size:13px;margin:0;}
 .footer-version {opacity:.65;white-space:nowrap;}
 .my-projects {padding-bottom:4px;}
+
+/* V0.7.9 humor card */
+.humor-daily {margin:14px 0;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--panel);box-shadow:var(--eq-card-shadow);text-align:center;}
+.humor-daily .daily-heading {display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);}
+.humor-daily .daily-heading button {border:0;background:transparent;color:var(--accent);font-size:1.2rem;}
+#humor-text {font-size:1.12rem;font-weight:600;line-height:1.5;margin:8px 0;}
