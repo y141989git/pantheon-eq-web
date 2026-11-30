@@ -2048,3 +2048,6 @@ html[data-palette="sunset"][data-theme="dark"]{--bg:#30241f;--gradient-end:#3926
 html[data-palette="mist"][data-theme="light"]{--bg:#f2ebfa;--gradient-end:#e4d5ed;--panel:#fffbff;--text:#3d304c;--muted:#74617f;--line:#e0d3eb;--accent:#8060a8;--soft:#ece0f5;}
 html[data-palette="mist"][data-theme="dark"]{--bg:#262034;--gradient-end:#36243c;--panel:#332b40;--text:#f1e6fa;--muted:#c4b3d4;--line:#4c3e5d;--accent:#c3a3e8;--soft:#493858;}
 html body{min-height:100vh;background-color:var(--bg);background-image:linear-gradient(145deg,var(--bg),var(--gradient-end,var(--bg)));background-attachment:fixed;}
+
+/* V0.9.12 compact precipitation forecast */
+.weather-rain-summary{display:grid;gap:5px;margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:.85rem;line-height:1.45;}.weather-rain-summary strong{font-size:.9rem;}.weather-rain-summary small{color:var(--muted);}
