@@ -1948,3 +1948,10 @@ html[data-theme="dark"] .chinese-daily::before {opacity:.13;}
 .humor-daily .daily-heading {display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);}
 .humor-daily .daily-heading button {border:0;background:transparent;color:var(--accent);font-size:1.2rem;}
 #humor-text {font-size:1.12rem;font-weight:600;line-height:1.5;margin:8px 0;}
+
+/* V0.8.1 warm humor gradient */
+.humor-daily {background:linear-gradient(135deg,#fff5ce 0%,#ffebc8 48%,#ffdbb5 100%);border-color:#e9cfa3;color:#594025;box-shadow:0 4px 14px #a66b2512;}
+.humor-daily .daily-heading,.humor-daily .daily-heading button {color:#926a37;}
+#humor-text {color:inherit;}
+html[data-theme="dark"] .humor-daily {background:linear-gradient(135deg,#41371f,#503322);border-color:#715333;color:#ffe6c1;box-shadow:var(--eq-card-shadow);}
+html[data-theme="dark"] .humor-daily .daily-heading,html[data-theme="dark"] .humor-daily .daily-heading button {color:#e6b978;}
