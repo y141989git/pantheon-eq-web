@@ -9,7 +9,7 @@ const updated = document.getElementById("finance-updated");
 let requestId = 0;
 const financeOwner = "800eedda-c5d0-4ca3-9e54-4eaad1521cd2";
 const financeButton = document.getElementById("finance-refresh");
-financeButton.textContent = "Обновить";
+financeButton.textContent = "↻";
 
 function node(tag,text,cls) {
     const element=document.createElement(tag);
@@ -46,7 +46,7 @@ async function refreshFinances() {
         if(error) throw error;
         if(request!==requestId) return;
         if(!data) {
-            summary.append(node("p","Нажми «Обновить» для загрузки финансов."));
+            summary.append(node("p","Нажми ↻ для загрузки финансов."));
             return;
         }
 
@@ -109,7 +109,7 @@ async function refreshFinances() {
         // остальные разделы сайта продолжают работать.
         console.warn("Финансовая сводка недоступна",e.message);
         if(request===requestId && !card.hidden) {
-            summary.append(node("p","Сводка недоступна. Попробуй обновить."));
+            summary.append(node("p","Сводка недоступна. Нажми ↻."));
         }
     }
 }
@@ -145,7 +145,7 @@ financeButton.addEventListener("click", async () => {
         alert("Ошибка обновления финансов: " + error.message);
     } finally {
         financeButton.disabled = false;
-        financeButton.textContent = "Обновить";
+        financeButton.textContent = "↻";
     }
 });
 
