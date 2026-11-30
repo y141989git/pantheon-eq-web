@@ -1979,3 +1979,10 @@ html[data-theme="dark"] .pmp-daily {background:linear-gradient(135deg,#18283c,#2
 .finance-card .finance-sheet {background:#e5f4e9;border:1px solid #b8d9c1;border-radius:8px;text-decoration:none;}
 .finance-card #finance-refresh {border-radius:50%;font-size:20px;line-height:1;}
 html[data-theme="dark"] .finance-card .finance-sheet {background:#254434;border-color:#426a50;}
+
+/* V0.8.5 — workplace phrases */
+.work-daily {margin:14px 0;padding:16px;border:1px solid #b5d7cc;border-radius:16px;background:linear-gradient(135deg,#e6f3ec,#d4ebe6);color:#244b43;box-shadow:var(--eq-card-shadow);text-align:left;cursor:pointer;}
+.work-daily .daily-heading small {color:#42756a;letter-spacing:.06em;font-size:.7rem;}
+#work-text {font-size:1.12rem;font-weight:600;line-height:1.5;margin:10px 0 4px;color:inherit;}
+html[data-theme="dark"] .work-daily {background:linear-gradient(135deg,#203c35,#254740);border-color:#42675d;color:#d8f1e8;}
+html[data-theme="dark"] .work-daily .daily-heading small {color:#a1d0bf;}
