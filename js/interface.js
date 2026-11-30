@@ -133,7 +133,12 @@ document.querySelectorAll("[data-page]").forEach(button => {
 });
 
 openEqPage("home", false);
-
+document.getElementById("brand-home")?.addEventListener("click",()=>{
+ if(document.getElementById("private-content").hidden)return;
+ openEqPage("home");
+ document.querySelector(".eq-navigation").hidden=true;
+ document.getElementById("compact-menu").setAttribute("aria-expanded","false");
+});
 
 // V0.5.1
 const compact = document.getElementById("compact-menu");
