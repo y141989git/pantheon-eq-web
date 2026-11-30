@@ -113,6 +113,15 @@ function openEqPage(page, scroll = true) {
 
 document.querySelectorAll("[data-page]").forEach(button => {
   button.addEventListener("click", () => {
+    if (button.dataset.page === "projects") {
+      openEqPage("home", false);
+      requestAnimationFrame(() => {
+        document.getElementById("my-projects")?.scrollIntoView({
+          behavior: "smooth", block: "start"
+        });
+      });
+      return;
+    }
     openEqPage(button.dataset.page);
   });
 });
