@@ -1935,3 +1935,10 @@ html[data-theme="dark"] {--eq-card-shadow:0 3px 8px #0003,0 9px 22px #0004;}
 #daily-translation {font-size:1.15rem;font-weight:600;line-height:1.5;color:#193c70;margin:10px 0 0;}
 html[data-theme="dark"] #daily-translation {color:#a9c8ff;}
 html[data-theme="dark"] .chinese-daily::before {opacity:.13;}
+
+/* V0.7.8 compact service footer */
+.bottom-account {display:flex;align-items:center;justify-content:center;gap:8px;margin:4px 0 0!important;padding:4px 0!important;border:0!important;min-height:0!important;background:transparent!important;box-shadow:none!important;}
+.bottom-account small {font-size:11px!important;line-height:1.2;letter-spacing:0;}
+.bottom-account #logout {width:28px;height:28px;min-height:28px;padding:0;font-size:13px;margin:0;}
+.footer-version {opacity:.65;white-space:nowrap;}
+.my-projects {padding-bottom:4px;}
