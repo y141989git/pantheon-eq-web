@@ -2061,3 +2061,6 @@ html:has(:is(textarea,input:not([type]),input[type="text"],input[type="search"],
 #pmp-english{font-size:1.38rem;}
 #pmp-russian{font-size:1.04rem;}
 #phrases-start{scroll-margin-top:90px;}
+
+/* V0.9.16 left-aligned phrase cards */
+.daily-thought,.chinese-daily,.humor-daily,.pmp-daily,.work-daily,#thought-text,#daily-hanzi,#daily-pinyin,#daily-translation,#humor-text,#pmp-english,#pmp-russian,#work-text{text-align:left!important;}
