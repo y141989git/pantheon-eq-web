@@ -1986,3 +1986,11 @@ html[data-theme="dark"] .finance-card .finance-sheet {background:#254434;border-
 #work-text {font-size:1.12rem;font-weight:600;line-height:1.5;margin:10px 0 4px;color:inherit;}
 html[data-theme="dark"] .work-daily {background:linear-gradient(135deg,#203c35,#254740);border-color:#42675d;color:#d8f1e8;}
 html[data-theme="dark"] .work-daily .daily-heading small {color:#a1d0bf;}
+
+/* V0.8.6 finance action alignment */
+.finance-card .finance-actions {display:flex;gap:8px;flex:0 0 auto;align-items:center;}
+.finance-card .finance-actions #finance-refresh,.finance-card .finance-actions .finance-sheet {width:36px;height:36px;min-width:36px;max-width:36px;min-height:36px;flex:0 0 36px;border-radius:8px;padding:0;overflow:hidden;white-space:nowrap;box-sizing:border-box;}
+.finance-card .finance-actions #finance-refresh {font-size:0!important;}
+.finance-card .finance-actions #finance-refresh::before {content:"↻";font-size:22px;line-height:1;display:block;}
+.finance-card .finance-actions #finance-refresh:disabled::before {animation:finance-spin 1s linear infinite;}
+@keyframes finance-spin {to {transform:rotate(360deg);}}
