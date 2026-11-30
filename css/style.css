@@ -1740,3 +1740,38 @@ header .header-actions {
 #situation {
     min-height: 48px;
 }
+
+/* V0.6.4 app shortcuts */
+.quick-apps {
+    padding: 16px 0 24px;
+    margin-top: 16px;
+}
+.quick-app-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 8px;
+    margin-top: 12px;
+}
+.quick-app-grid button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 4px;
+    font-size: .72rem;
+    border-radius: 16px;
+    min-width: 0;
+}
+.app-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+    font-weight: bold;
+}
+.zvuk-icon {background:#73e6c2;color:#112b24;}
+.music-icon {background:#151515;color:#ffdf00;}
+.telegram-icon {background:#249bd7;color:white;}

@@ -482,3 +482,31 @@ document.getElementById("situation")
             button.click();
         }
     });
+
+// V0.6.4 Android app shortcuts
+(() => {
+    const home = document.getElementById("new");
+    const panel = document.getElementById("quick-apps");
+    if (!home || !panel) return;
+    home.append(panel);
+
+    const apps = {
+        zvuk: ["Звук","zvuk.com","https","com.zvooq.openplay"],
+        music: ["Яндекс Музыка","music.yandex.ru","https","ru.yandex.music"],
+        telegram: ["Telegram","resolve?domain=telegram","tg","org.telegram.messenger"]
+    };
+
+    panel.querySelectorAll("[data-app]").forEach(button => {
+        button.addEventListener("click", () => {
+            const [name,path,scheme,pkg] = apps[button.dataset.app];
+            if (!/Android/i.test(navigator.userAgent)) {
+                alert("Эта кнопка предназначена для Android.");
+                return;
+            }
+            if (!confirm("Открыть приложение " + name + "?")) return;
+            location.href = "intent://" + path +
+                "#Intent;scheme=" + scheme +
+                ";package=" + pkg + ";end";
+        });
+    });
+})();
