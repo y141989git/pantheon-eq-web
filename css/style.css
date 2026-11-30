@@ -2051,3 +2051,6 @@ html body{min-height:100vh;background-color:var(--bg);background-image:linear-gr
 
 /* V0.9.12 compact precipitation forecast */
 .weather-rain-summary{display:grid;gap:5px;margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:.85rem;line-height:1.45;}.weather-rain-summary strong{font-size:.9rem;}.weather-rain-summary small{color:var(--muted);}
+
+/* V0.9.13 — hide floating navigation during text entry */
+html:has(:is(textarea,input:not([type]),input[type="text"],input[type="search"],input[type="email"],input[type="password"],input[type="number"],input[type="tel"],input[type="url"],[contenteditable="true"]):focus) :is(#compact-menu,.eq-navigation,.floating-navigation){visibility:hidden!important;pointer-events:none!important;}
