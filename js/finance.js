@@ -76,8 +76,8 @@ async function refreshFinances() {
 
         const header=node("div","","finance-payment finance-table-head");
         header.append(
-            node("span","Сумма"),
             node("span","Банк"),
+            node("span","Взял"),
             node("span","Конец ЛП"),
             node("span","Статус")
         );
@@ -90,8 +90,8 @@ async function refreshFinances() {
             const unpaid=!status || status==="уточнить";
 
             line.append(
-                node("strong",rub(p.amount),"payment-amount"),
                 node("strong",p.bank||"Карта"),
+                node("strong",p.amount==null || p.amount==="" || !Number.isFinite(Number(p.amount)) ? "—" : (Number(p.amount)/1000).toLocaleString("ru-RU",{maximumFractionDigits:3})+" К","payment-amount"),
                 node("span",p.date||"—","payment-date"),
                 node("span",
                     paid ? "Оплатил" :
