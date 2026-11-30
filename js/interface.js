@@ -270,7 +270,7 @@ resizeComment();
 
 
 // V0.5.4
-const eqPalettes = ["lavender","sage","ocean","sand"];
+const eqPalettes = ["lavender","sage","ocean","sand","aurora","pacific","sunset","mist"];
 
 function eqPref(key, fallback) {
     try { return localStorage.getItem(key) || fallback; }
