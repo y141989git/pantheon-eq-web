@@ -62,3 +62,126 @@
 }
 @media(max-width:350px){.dw-surface{padding:9px}.dw-surface .dw-main button{flex-basis:33px;height:38px}.dw-tile>small{font-size:9px}.dw-surface #dw-clock{font-size:27px}}
 @media(prefers-reduced-motion:reduce){.dw-surface .dw-tile{transition:none}}
+
+
+/* 154 — Deep Work 2.0 */
+#deep-work-card {
+  margin: 12px 0;
+  width: 100%;
+  box-sizing: border-box;
+  clear: both;
+}
+.dw-surface {
+  padding: 14px;
+  border-radius: 20px;
+  overflow-wrap: anywhere;
+}
+.dw-surface .dw-categories {
+  gap: 8px;
+  margin: 12px 0;
+}
+.dw-surface .dw-tile {
+  min-height: 65px;
+  border-radius: 15px;
+  touch-action: manipulation;
+}
+.dw-surface .dw-tile > span {
+  font-size: 23px;
+}
+.dw-surface .dw-tile > small {
+  font-size: 11px;
+}
+.dw-surface .dw-main {
+  gap: 10px;
+  margin: 12px 0;
+}
+.dw-surface #dw-start {
+  flex: 0 0 84px;
+  height: 56px;
+  border-radius: 17px;
+  transition: none;
+}
+.dw-surface #dw-reset {
+  flex: 0 0 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+.dw-surface #dw-start:disabled {
+  opacity: .8;
+}
+.dw-surface #dw-reset:disabled {
+  opacity: .4;
+}
+.dw-surface #dw-clock {
+  font-size: clamp(30px,8vw,40px);
+}
+.dw-surface #dw-stats[open] {
+  flex-basis: 100%;
+  padding: 12px 0 5px;
+}
+.dw-stat-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 12px 0;
+}
+.dw-stat-summary > div {
+  display: flex;
+  flex-direction: column;
+  background: var(--soft);
+  border-radius: 14px;
+  padding: 12px;
+  gap: 4px;
+}
+.dw-stat-summary strong {
+  font-size: 27px;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.dw-stat-summary small {
+  font-size: 12px;
+}
+.dw-stat-row {
+  margin: 10px 0;
+}
+.dw-stat-row > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+}
+.dw-stat-track {
+  height: 5px;
+  border-radius: 10px;
+  background: var(--soft);
+  margin-top: 5px;
+  overflow: hidden;
+}
+.dw-stat-track > div {
+  height: 100%;
+  border-radius: 10px;
+  background: var(--accent);
+}
+#new > #my-trends {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 16px;
+}
+#dw-floating {
+  bottom: calc(90px + env(safe-area-inset-bottom,0px));
+}
+html:has(#dw-floating:not([hidden])) #private-content {
+  padding-bottom: 150px;
+}
+@media(max-width:360px) {
+  .dw-surface #dw-start {
+    flex-basis: 65px;
+  }
+  .dw-surface .dw-tile > small {
+    font-size: 9px;
+  }
+}
+@media(min-width:701px) and (pointer:fine) {
+  #dw-floating {
+    bottom: 24px;
+  }
+}

@@ -152,6 +152,11 @@ function openEqPage(page, scroll = true) {
 document.querySelectorAll("[data-page]").forEach(button => {
   button.addEventListener("click", () => {
     if(button.dataset.page==="finance" && root.dataset.financeAccess!=="owner") return;
+    if(button.dataset.page==="timer"){
+      openEqPage("home",false);
+      requestAnimationFrame(()=>window.openDeepWork154?.());
+      return;
+    }
     const targets={trends:"my-trends",phrases:"phrases-start",projects:"my-projects",news:"personal-news",finance:"finance-card",apps:"quick-apps"};
     const target=targets[button.dataset.page];
     if (target) {
