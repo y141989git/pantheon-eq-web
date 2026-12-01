@@ -2297,3 +2297,6 @@ body>header #header-motivation{display:none!important;flex:1 1 auto;min-width:0;
 
 /* 130 navigation groups, independent of active page */
 html body #private-content .eq-navigation button[data-page]{background:transparent!important;box-shadow:none!important;color:var(--text)!important;}html body #private-content .eq-navigation button:is([data-page="history"],[data-page="coffee"],[data-page="favorites"],[data-page="appearance"]){background:color-mix(in srgb,var(--panel) 86%,var(--text))!important;border-radius:8px;}html body #private-content .eq-navigation button.drag-target{background:var(--soft)!important;outline:1px solid var(--accent);} .nav-section-divider{height:1px;background:var(--line);margin:4px 6px;flex:none;}
+
+/* 131 compact emotion controls */
+.simple-emotion span{min-height:78px!important;height:100%;padding:6px 2px!important;gap:3px!important;}.simple-emotion i{font-size:clamp(20px,5.5vw,28px)!important;}
