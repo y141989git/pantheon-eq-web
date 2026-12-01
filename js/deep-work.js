@@ -22,7 +22,16 @@ function transition(s, action, now, options={}) {
 const $=id=>document.getElementById(id);
 const card=$("deep-work-card");
 const home=$("new");
-const categories=["Китайский","PMP","Работа","Программирование","Другое"];
+const categories=["Китайский","PMP","Работа","Программирование"];
+const labelCategory=value=>value==="Программирование"?"Вайбкод":value;
+const tiles=[...document.querySelectorAll(".dw-tile")];
+const controls=$("dw-controls"),floating=$("dw-floating"),floatPanel=$("dw-float-panel"),floatToggle=$("dw-float-toggle");
+let expanded=false;
+function setExpanded(value){expanded=Boolean(value);floatPanel.hidden=!expanded;floatToggle.setAttribute("aria-expanded",String(expanded));floatToggle.setAttribute("aria-label",expanded?"Свернуть управление таймером":"Открыть управление таймером");$("dw-float-chevron").textContent=expanded?"⌄":"⌃";}
+function floatMode(active){if(active){if(controls.parentElement!==floatPanel){floatPanel.append(controls);setExpanded(false);}card.hidden=true;floating.hidden=false;}else{if(controls.parentElement!==card){card.append(controls);setExpanded(false);}floating.hidden=true;card.hidden=false;}}
+floatToggle.addEventListener("click",()=>setExpanded(!expanded));
+document.addEventListener("pointerdown",e=>{if(expanded&&!floating.contains(e.target))setExpanded(false);});
+document.addEventListener("keydown",e=>{if(expanded&&e.key==="Escape"){setExpanded(false);floatToggle.focus();}});
 const fresh=()=>({phase:"idle",endsAt:0,remaining:0,focusMinutes:40,breakMinutes:10,category:categories[0],history:[]});
 let state=fresh(),account=null,mode="loading",revision=0,busy=false,epoch=0,dirty=false,period="day";
 const key=()=> "eq-deep-work-v149:"+account;
@@ -31,18 +40,24 @@ const time=()=>Date.now();
 function local(){try{const x=JSON.parse(localStorage.getItem(key())||"null");return x&&Array.isArray(x.history)?{...fresh(),...x}:fresh();}catch{return fresh();}}
 function persist(){if(account)try{localStorage.setItem(key(),JSON.stringify(state));}catch{}}
 function settings(){return {focusMinutes:clamp($("dw-focus").value,1,180),breakMinutes:clamp($("dw-break").value,1,60),category:categories.includes($("dw-category").value)?$("dw-category").value:categories[0],id:crypto.randomUUID()};}
-function syncInputs(){if(dirty)return;$("dw-focus").value=state.focusMinutes;$("dw-break").value=state.breakMinutes;$("dw-category").value=state.category;}
+function syncInputs(){if(dirty)return;$("dw-focus").value=state.focusMinutes;$("dw-break").value=state.breakMinutes;$("dw-category").value=categories.includes(state.category)?state.category:"Работа";}
 function remaining(){return state.phase==="focus"||state.phase==="break"?Math.max(0,state.endsAt-time()):state.phase.startsWith("paused-")?state.remaining:state.phase==="ready-break"?clamp($("dw-break").value,1,60)*60000:clamp($("dw-focus").value,1,180)*60000;}
 function render(){
   const phase=state.phase,running=phase==="focus"||phase==="break",paused=phase.startsWith("paused-"),sec=Math.ceil(remaining()/1000),total=(running||paused?state.duration:phase==="ready-break"?clamp($("dw-break").value,1,60):clamp($("dw-focus").value,1,180))*60;
   $("dw-clock").textContent=String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0");
   $("dw-progress").value=Math.min(100,Math.max(0,(1-sec/(total||1))*100));
+  floatMode(Boolean(account)&&phase!=="idle");
+  floating.dataset.phase=phase;
+  $("dw-float-clock").textContent=$("dw-clock").textContent;
+  $("dw-float-progress").style.width=$("dw-progress").value+"%";
+  $("dw-float-category").textContent=phase==="break"||phase==="paused-break"?"Перерыв":phase==="ready-break"?"Сессия завершена":phase==="ready-focus"?"Готов к работе":phase==="paused-focus"?"Пауза · "+labelCategory(state.category):labelCategory(state.category);
   $("dw-phase").textContent=({idle:"Концентрация",focus:"Концентрация",break:"Перерыв","paused-focus":"Пауза · работа","paused-break":"Пауза · отдых","ready-break":"Время отдохнуть","ready-focus":"Готов к работе"})[phase]||"Концентрация";
   const blocked=busy||!account||mode==="loading"||mode==="error"||(mode==="cloud"&&!navigator.onLine);
   $("dw-start").disabled=blocked||running;$("dw-pause").disabled=blocked||!running;$("dw-rest").disabled=blocked||running||paused;$("dw-reset").disabled=blocked||phase==="idle";
   $("dw-start").title=paused?"Продолжить":phase==="ready-break"?"Начать перерыв":"Старт";
   $("dw-start").setAttribute("aria-label",$("dw-start").title);
   for(const id of ["dw-focus","dw-break","dw-category","dw-preset"])$(id).disabled=running||paused||blocked;
+  for(const tile of tiles){tile.disabled=running||paused||blocked;tile.setAttribute("aria-pressed",String(tile.dataset.category===(running||paused?state.category:$("dw-category").value)));}
   $("dw-status").textContent=mode==="cloud"?(navigator.onLine?"Облако":"Нет сети · только просмотр"):mode==="local"?"На устройстве · облако не настроено":mode==="error"?"Нет связи с облаком":"Подключение…";
   const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();
   const todays=state.history.filter(x=>x.at>=today);
@@ -50,10 +65,10 @@ function render(){
   if($("dw-stats").open){
     let start=today;if(period==="week"){const d=new Date(today);d.setDate(d.getDate()-((d.getDay()+6)%7));start=d.getTime();}if(period==="month")start=new Date(now.getFullYear(),now.getMonth(),1).getTime();
     const rows=state.history.filter(x=>x.at>=start);
-    $("dw-stats-list").replaceChildren(...categories.map(category=>{const list=rows.filter(x=>x.category===category),el=document.createElement("div");el.textContent=category+" · "+list.length+" сесс. · "+list.reduce((n,x)=>n+x.minutes,0)+" мин";return el;}));
+    $("dw-stats-list").replaceChildren(...[...categories,...(rows.some(x=>x.category==="Другое")?["Другое"]:[])].map(category=>{const list=rows.filter(x=>x.category===category),el=document.createElement("div");el.textContent=labelCategory(category)+" · "+list.length+" сесс. · "+list.reduce((n,x)=>n+x.minutes,0)+" мин";return el;}));
   }
 }
-function adopt(row){state={...fresh(),...row.data};revision=row.revision;mode="cloud";try{localStorage.setItem(key()+":mode","cloud");}catch{}persist();syncInputs();}
+function adopt(row){if(row.revision!==revision&&/^(focus|break|paused-)/.test(row.data.phase))dirty=false;state={...fresh(),...row.data};revision=row.revision;mode="cloud";try{localStorage.setItem(key()+":mode","cloud");}catch{}persist();syncInputs();}
 function missing(e){return ["42P01","PGRST205"].includes(e?.code);}
 async function refresh(){
   if(!account||busy||!navigator.onLine)return;
@@ -97,6 +112,7 @@ db.auth.onAuthStateChange((_,s)=>{setTimeout(()=>accountChanged(s?.user.id||null
 db.auth.getSession().then(({data})=>accountChanged(data.session?.user.id||null)).catch(()=>{});
 for(const [id,action] of [["dw-start","start"],["dw-pause","pause"],["dw-rest","break"],["dw-reset","reset"]])$(id).addEventListener("click",()=>act(action));
 for(const id of ["dw-focus","dw-break","dw-category"])$(id).addEventListener("input",()=>{dirty=true;render();});
+for(const tile of tiles)tile.addEventListener("click",()=>{$("dw-category").value=tile.dataset.category;dirty=true;render();});
 $("dw-preset").addEventListener("change",()=>{if($("dw-preset").value)$("dw-focus").value=$("dw-preset").value;dirty=true;$("dw-settings").open=false;render();});
 $("dw-period").addEventListener("change",()=>{period=$("dw-period").value;render();});
 $("dw-stats").addEventListener("toggle",render);
