@@ -698,3 +698,5 @@ document.getElementById("situation")
 document.addEventListener("keydown",e=>{if(e.code!=="KeyF"||e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.isComposing||e.target.closest?.("input,textarea,select,[contenteditable]:not([contenteditable=false])")||document.documentElement.dataset.eqPage!=="home"||document.getElementById("private-content").hidden)return;e.preventDefault();document.getElementById("compact-menu").click();});
 
 
+
+document.addEventListener("keydown",e=>{if(e.code!=="KeyA"||e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.isComposing||e.target.closest?.("input,textarea,select,[contenteditable]:not([contenteditable=false])")||document.getElementById("private-content").hidden)return;e.preventDefault();navigation.hidden=true;compact.setAttribute("aria-expanded","false");openEqPage("home");});
