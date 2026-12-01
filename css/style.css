@@ -2174,3 +2174,5 @@ html[data-theme="dark"] #site-chinese-card::before{opacity:.18;}
 #diary-tabs button[aria-pressed="true"]{background:var(--accent);color:white;}
 
 #relax-play{border-radius:14px;min-width:38px;min-height:38px;background:linear-gradient(145deg,var(--panel),color-mix(in srgb,var(--accent) 18%,var(--panel)));color:var(--accent);font-size:18px;transition:scale .15s;}#relax-play:active{scale:.93;}#relax-credit{position:relative;font-size:12px;}#relax-credit small{position:absolute;right:0;top:100%;width:220px;padding:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;z-index:100;}#relax-status:empty{display:none;}#relax-status{text-align:center;font-size:12px;}
+
+#relax-next{border-radius:14px;min-width:38px;min-height:38px;background:linear-gradient(145deg,var(--panel),color-mix(in srgb,var(--accent) 18%,var(--panel)));color:var(--accent);font-size:18px;transition:scale .15s;}#relax-next:active{scale:.93;}#relax-credit small{max-height:50vh;overflow:auto;}
