@@ -16,6 +16,7 @@ self.addEventListener("push", event => {
 
   event.waitUntil(self.registration.showNotification(title, {
     body,
+    requireInteraction: payload?.tag === "eq-deep-work" && payload?.running === true,
     tag: typeof payload?.tag === "string" ? payload.tag : "eq-weather"
   }));
 });
