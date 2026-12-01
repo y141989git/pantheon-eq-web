@@ -93,7 +93,7 @@ document.addEventListener("keydown", event => {
 
 const eqPages = {
   home: ["#new"],
-  history: ["#diary-tabs","#history","#calendar","#analytics"], appearance: ["#appearance"], coffee:["#coffee-page"], favorites:["#favorites-page"]
+  history: ["#diary-tabs","#history","#calendar","#analytics"], appearance: ["#appearance"], coffee:["#coffee-page"], favorites:["#favorites-page"], music:["#music-page"]
 };
 
 ["#home",".metrics","#quick","#relationships",
@@ -160,6 +160,7 @@ document.querySelectorAll("[data-page]").forEach(button => {
 });
 
 openEqPage("home", false);
+document.getElementById("relax-music-page").addEventListener("click",e=>{e.stopPropagation();openEqPage("music");document.querySelector(".eq-navigation").hidden=true;document.getElementById("compact-menu").setAttribute("aria-expanded","false");});
 document.getElementById("back-home-float").onclick=()=>openEqPage("home");
 document.getElementById("diary-shortcut")?.addEventListener("click",()=>openEqPage("history"));
 document.getElementById("brand-home")?.addEventListener("click",()=>{
