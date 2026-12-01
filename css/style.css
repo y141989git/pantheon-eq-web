@@ -2318,3 +2318,6 @@ html body #relax-playlist .relax-track{display:grid!important;grid-template-colu
 
 /* 140 desktop menu inset and compact home */
 @media (hover:hover) and (pointer:fine){html body #private-content #compact-menu{inset:auto 20px 20px auto!important;}html body #private-content .eq-navigation{inset:auto 20px 76px auto!important;}}
+
+/* 142 compact credit payments */
+#finance-payments .finance-payment{padding:7px 0!important;min-height:0!important;line-height:1.25!important;}#finance-payments .finance-payment>*{margin:0!important;}
