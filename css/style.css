@@ -2199,3 +2199,5 @@ body>header #relax-play,body>header #header-projects summary,body>header #header
 body>header #relax-play,body>header #theme{width:var(--header-control-height)!important;min-width:var(--header-control-height)!important;padding:0!important;}
 @media(max-width:600px){body>header{--header-control-height:38px;}body>header #header-projects summary{width:38px!important;min-width:38px!important;} .ys-mark{width:68px;}.ys-mark svg{width:64px;height:36px;}}
 @media(prefers-reduced-motion:reduce){.ys-mark:after{animation:none;}}
+
+#relax-playlist{display:grid;gap:6px;margin:10px 0}.relax-track{display:flex;align-items:center;gap:8px}.relax-track button{flex:1;min-width:0;text-align:left;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--text)}.relax-track button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:700}.relax-track a{font-size:.75rem;color:var(--muted)}
