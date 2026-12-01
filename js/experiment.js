@@ -1,19 +1,22 @@
 
 (() => {
   const $ = id => document.getElementById(id);
+  const root = document.documentElement;
   const page = $("experiment-page");
   const grid = $("exp-grid");
+  const home = $("new");
   const view = $("exp-view");
-  const content = $("exp-content");
-  const header = page.querySelector(".exp-header");
-  const root = document.documentElement;
-  let moved = [];
-  let current = null;
+  const edit = $("exp-edit");
+  const back = $("exp-back");
+
+  const pencil = '<svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m14 5 5 5M4 20l5-1L20 8a3.5 3.5 0 0 0-5-5L4 14z"/></svg>';
+  const check = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m5 12 5 5L20 7"/></svg>';
 
   const apps = [
     {
       name:"Фразы", icon:"汉", color:"#8264b9",
-      selector:"#new :is(.daily-thought,.chinese-daily,.pmp-daily,.humor-daily,.work-daily)"
+      selector:"#new :is(.daily-thought,.chinese-daily,.pmp-daily,.humor-daily,.work-daily)",
+      extra:["favorites-page"]
     },
     {
       name:"Новости", icon:"▤", color:"#427bb6",
@@ -21,15 +24,19 @@
     },
     {
       name:"Эмоции", icon:"☺", color:"#be8554",
-      selector:"#new form[action='/add']"
+      selector:"#new form[action='/add']",
+      extra:["history","calendar","analytics"]
     },
     {
       name:"Таймер", icon:"◷", color:"#39846b",
-      selector:"#deep-work-card"
+      selector:"#deep-work-card",
+      details:["dw-stats","dw-settings"]
     },
     {
       name:"Финансы", icon:"₽", color:"#398f91",
-      selector:"#finance-card", owner:true
+      selector:"#finance-card", owner:true,
+      extra:["coffee-page"],
+      details:["finance-payment-section","finance-account-section"]
     },
     {
       name:"Погода", icon:"☀", color:"#597bad",
@@ -37,11 +44,11 @@
     },
     {
       name:"Музыка", icon:"♫", color:"#ad6090",
-      selector:"#music-page"
+      extra:["music-page"]
     },
     {
       name:"Проекты", icon:"▣", color:"#7d8498",
-      selector:"#my-projects"
+      selector:"#my-projects,#quick-apps"
     },
     {
       name:"Тренды", icon:"↗", color:"#9b62aa",
@@ -49,73 +56,181 @@
     }
   ];
 
-  function closeApp() {
-    for(const item of moved) {
-      item.marker.replaceWith(item.node);
-      if(item.restoreHidden) item.node.hidden = true;
+  const key = "eq-workspace-order-v156";
+  let editing = false;
+  let current = null;
+  let drag = null;
+  let selected = [];
+  let restored = [];
+  let details = [];
+  let previousHome = null;
+
+  function orderedApps() {
+    let saved = [];
+    try {
+      saved = JSON.parse(localStorage.getItem(key) || "[]");
+      if (!Array.isArray(saved)) saved = [];
+    } catch {}
+
+    return [...new Set([...saved,...apps.map(a=>a.name)])]
+      .map(name=>apps.find(a=>a.name===name))
+      .filter(Boolean);
+  }
+
+  function saveOrder() {
+    const visible = [...grid.children].map(b=>b.dataset.app);
+    const all = orderedApps().map(a=>a.name);
+    let i = 0;
+    const result = all.map(name=>
+      visible.includes(name) ? visible[i++] : name
+    );
+    try {
+      localStorage.setItem(key,JSON.stringify(result));
+    } catch {}
+  }
+
+  function finishDrag(save=true) {
+    if (!drag) return;
+    const d = drag;
+    drag = null;
+
+    d.node.classList.remove("exp-dragging");
+    d.ghost.remove();
+
+    if (grid.hasPointerCapture(d.id)) {
+      grid.releasePointerCapture(d.id);
     }
-    moved = [];
-    content.replaceChildren();
+
+    if (save) saveOrder();
+  }
+
+  function setEditing(value) {
+    finishDrag();
+    editing = value;
+    page.classList.toggle("exp-editing",editing);
+    edit.innerHTML = editing ? check : pencil;
+    edit.setAttribute("aria-pressed",String(editing));
+    edit.setAttribute("aria-label",
+      editing ? "Сохранить порядок" : "Изменить порядок"
+    );
+    if (!editing) saveOrder();
+  }
+
+  function closeApp() {
+    if (editing) setEditing(false);
+
+    for (const node of selected) {
+      node.classList.remove("exp-selected");
+    }
+
+    for (const item of restored) {
+      item.node.hidden = item.hidden;
+      item.node.classList.remove("exp-extra");
+    }
+
+    for (const item of details) {
+      item.node.open = item.open;
+    }
+
+    if (previousHome !== null) {
+      home.hidden = previousHome;
+    }
+
+    home.classList.remove("exp-host");
+
+    selected = [];
+    restored = [];
+    details = [];
+    previousHome = null;
     current = null;
-    view.hidden = true;
+
+    page.classList.remove("exp-app-open");
     grid.hidden = false;
-    header.hidden = true;
-    $("exp-back").querySelector("span").textContent = "Домой";
-    $("exp-back").setAttribute("aria-label","На главную");
+    view.hidden = true;
+    edit.hidden = false;
+    back.querySelector("span").textContent = "Домой";
+    back.setAttribute("aria-label","На главную");
   }
 
   window.closeEqExperiment = closeApp;
 
   function openApp(app) {
+    if (editing) return;
     closeApp();
 
-    if(app.owner && root.dataset.financeAccess !== "owner") return;
-
-    const nodes = [...document.querySelectorAll(app.selector)];
+    if (app.owner && root.dataset.financeAccess !== "owner") return;
 
     current = app;
-    $("exp-back").querySelector("span").textContent = "Назад";
-    $("exp-back").setAttribute("aria-label","Вернуться к приложениям");
-    $("exp-title").textContent = app.name;
+    page.classList.add("exp-app-open");
     grid.hidden = true;
-    header.hidden = true;
+    edit.hidden = true;
     view.hidden = false;
 
-    if(!nodes.length) {
-      content.textContent = "Раздел пока недоступен.";
+    $("exp-title").textContent = app.name;
+    back.querySelector("span").textContent = "Назад";
+    back.setAttribute("aria-label","К приложениям");
+
+    if (app.selector) {
+      selected = [...document.querySelectorAll(app.selector)];
+
+      for (const node of selected) {
+        node.classList.add("exp-selected");
+      }
+
+      if (selected.some(node=>home.contains(node))) {
+        previousHome = home.hidden;
+        home.hidden = false;
+        home.classList.add("exp-host");
+      }
+
+      // Support sections located outside the main dashboard.
+      for (const node of selected) {
+        if (!home.contains(node)) {
+          restored.push({node,hidden:node.hidden});
+          node.classList.add("exp-extra");
+        }
+      }
     }
 
-    for(const node of nodes) {
-      const marker = document.createComment("exp-original-position");
-      const restoreHidden = node.id === "music-page" && node.hidden;
-      node.before(marker);
-      content.append(node);
-      moved.push({node,marker,restoreHidden});
-      if(node.id === "music-page") node.hidden = false;
+    for (const id of app.extra || []) {
+      const node = $(id);
+      if (!node) continue;
+
+      restored.push({node,hidden:node.hidden});
+      node.hidden = false;
+      node.classList.add("exp-extra");
     }
 
-    if(app.name === "Таймер" && $("deep-work-card")?.hidden) {
-      const message = document.createElement("p");
-      message.textContent = "Таймер запущен. Управление доступно в плавающем окне.";
-      content.append(message);
+    for (const id of app.details || []) {
+      const node = $(id);
+      if (!node) continue;
+
+      details.push({node,open:node.open});
+      node.open = true;
     }
 
     window.scrollTo({top:0,behavior:"instant"});
+
+    if (app.name === "Таймер" && $("deep-work-card").hidden) {
+      requestAnimationFrame(()=>window.openDeepWork154?.());
+    }
   }
 
   function renderGrid() {
+    finishDrag(false);
     grid.replaceChildren();
 
-    for(const app of apps) {
-      if(app.owner && root.dataset.financeAccess !== "owner") continue;
+    for (const app of orderedApps()) {
+      if (app.owner && root.dataset.financeAccess !== "owner") continue;
 
       const button = document.createElement("button");
       button.type = "button";
       button.className = "exp-app";
+      button.dataset.app = app.name;
 
       const icon = document.createElement("span");
       icon.className = "exp-icon";
-      icon.style.setProperty("--app-color", app.color);
+      icon.style.setProperty("--app-color",app.color);
       icon.textContent = app.icon;
 
       const label = document.createElement("span");
@@ -127,32 +242,91 @@
     }
   }
 
-  $("exp-back").addEventListener("click",()=>{
-    if(!current){
+  edit.addEventListener("click",()=>setEditing(!editing));
+
+  back.addEventListener("click",()=>{
+    if (current) {
+      closeApp();
+      window.scrollTo({top:0,behavior:"instant"});
+    } else {
       openEqPage("home");
-      return;
     }
-    closeApp();
-    window.scrollTo({top:0,behavior:"instant"});
+  });
+
+  grid.addEventListener("pointerdown",e=>{
+    if (!editing || drag || e.button!==0) return;
+
+    const node = e.target.closest(".exp-app");
+    if (!node) return;
+
+    e.preventDefault();
+
+    const r = node.getBoundingClientRect();
+    const ghost = node.cloneNode(true);
+    ghost.classList.add("exp-drag-ghost");
+
+    ghost.style.width = r.width+"px";
+    ghost.style.left = r.left+"px";
+    ghost.style.top = r.top+"px";
+
+    document.body.append(ghost);
+    node.classList.add("exp-dragging");
+
+    drag = {
+      node,ghost,id:e.pointerId,
+      dx:e.clientX-r.left,
+      dy:e.clientY-r.top
+    };
+
+    grid.setPointerCapture(e.pointerId);
+  });
+
+  grid.addEventListener("pointermove",e=>{
+    if (!drag || drag.id!==e.pointerId) return;
+
+    drag.ghost.style.left = (e.clientX-drag.dx)+"px";
+    drag.ghost.style.top = (e.clientY-drag.dy)+"px";
+
+    const hit = document.elementFromPoint(
+      e.clientX,e.clientY
+    )?.closest(".exp-app");
+
+    if (!hit || hit===drag.node || hit.parentElement!==grid) return;
+
+    const items = [...grid.children];
+    const from = items.indexOf(drag.node);
+    const to = items.indexOf(hit);
+
+    grid.insertBefore(
+      drag.node,
+      from<to ? hit.nextSibling : hit
+    );
+  });
+
+  grid.addEventListener("pointerup",e=>{
+    if (drag?.id===e.pointerId) finishDrag();
+  });
+
+  grid.addEventListener("pointercancel",()=>{
+    finishDrag(false);
+    renderGrid();
+  });
+
+  grid.addEventListener("lostpointercapture",()=>{
+    finishDrag();
   });
 
   new MutationObserver(()=>{
-    if(current?.owner && root.dataset.financeAccess !== "owner") closeApp();
+    if (current?.owner &&
+        root.dataset.financeAccess!=="owner") closeApp();
     renderGrid();
   }).observe(root,{
     attributes:true,
     attributeFilter:["data-finance-access"]
   });
 
-  // Return live cards before dashboard layout reordering.
-  new MutationObserver(()=>{
-    if(current) closeApp();
-  }).observe(root,{
-    attributes:true,
-    attributeFilter:["data-layout"]
-  });
-
-  header.hidden = true;
+  edit.innerHTML = pencil;
+  page.querySelector(".exp-header").hidden = true;
   renderGrid();
 })();
 
@@ -165,6 +339,8 @@
     touch = null;
 
     if (e.touches.length !== 1) return;
+    if (document.getElementById("experiment-page")
+        .classList.contains("exp-editing")) return;
     if (document.getElementById("private-content").hidden) return;
     if (!["home","experiment"].includes(root.dataset.eqPage)) return;
     if (e.target.closest("input,textarea,select,button,a,details,[contenteditable]")) return;

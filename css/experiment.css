@@ -191,3 +191,165 @@ html[data-eq-page="experiment"] :is(
     height: 48px;
   }
 }
+
+
+/* 156 — Full Workspace Apps */
+
+#experiment-page.exp-app-open {
+  min-height: 0;
+  padding-bottom: 0;
+}
+
+#experiment-page.exp-app-open #exp-content {
+  display: none;
+}
+
+html[data-eq-page="experiment"] #header-nav-toggle {
+  display: none !important;
+}
+
+html[data-eq-page="experiment"] #private-content {
+  padding-bottom: 110px;
+}
+
+#new.exp-host {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+#new.exp-host > :not(.dashboard-layout):not(.exp-selected) {
+  display: none !important;
+}
+
+#new.exp-host .dashboard-layout {
+  display: flex !important;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#new.exp-host .dashboard-layout > :is(.dashboard-left,.dashboard-right) {
+  display: flex !important;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
+
+#new.exp-host .dashboard-layout > :not(:has(> .exp-selected)) {
+  display: none !important;
+}
+
+#new.exp-host .dashboard-layout:not(:has(.exp-selected)) {
+  display: none !important;
+}
+
+#new.exp-host :is(.dashboard-left,.dashboard-right)
+  > :not(.exp-selected) {
+  display: none !important;
+}
+
+#new.exp-host #diary-shortcut {
+  display: none !important;
+}
+
+html[data-eq-page="experiment"] .exp-extra {
+  max-width: 800px;
+  margin: 12px auto;
+  box-sizing: border-box;
+}
+
+#experiment-page #exp-edit {
+  position: fixed;
+  bottom: calc(12px + env(safe-area-inset-bottom,0px));
+  left: 18px;
+  z-index: 1005;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  min-width: 46px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0;
+  margin: 0;
+  background: var(--panel);
+  color: var(--accent);
+  box-shadow: 0 4px 15px #0002;
+  touch-action: manipulation;
+}
+
+#experiment-page #exp-edit[hidden] {
+  display: none !important;
+}
+
+#exp-edit[aria-pressed="true"] {
+  background: var(--accent) !important;
+  color: var(--panel) !important;
+}
+
+#experiment-page.exp-editing #exp-grid {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#experiment-page.exp-editing .exp-app {
+  touch-action: none;
+  cursor: grab;
+}
+
+#experiment-page.exp-editing .exp-icon {
+  animation: exp-wiggle .25s ease-in-out infinite alternate;
+}
+
+#experiment-page.exp-editing .exp-app:nth-child(even) .exp-icon {
+  animation-delay: -.125s;
+}
+
+#exp-grid .exp-dragging {
+  opacity: .2;
+}
+
+.exp-drag-ghost {
+  position: fixed !important;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  z-index: 99999;
+  pointer-events: none !important;
+  background: transparent;
+  border: 0;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 650;
+  padding: 0;
+  margin: 0;
+  transform: scale(1.08);
+}
+
+.exp-drag-ghost .exp-icon {
+  width: clamp(74px,22vw,100px);
+  font-size: 37px;
+  box-shadow: 0 12px 25px #0004;
+}
+
+@keyframes exp-wiggle {
+  from {transform: rotate(-1.5deg);}
+  to {transform: rotate(1.5deg);}
+}
+
+@media(prefers-reduced-motion:reduce) {
+  #experiment-page.exp-editing .exp-icon {
+    animation: none;
+  }
+}
+
+@media(hover:hover) and (pointer:fine) {
+  #experiment-page #exp-edit {
+    bottom: 20px;
+    left: 20px;
+    width: 48px;
+    height: 48px;
+  }
+}
