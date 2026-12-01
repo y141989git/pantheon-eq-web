@@ -130,6 +130,7 @@ async function weather() {
             value(w.temperature_2m,"°");
 
         $("header-weather").title = description;
+        $("header-weather").dataset.sky=!w.is_day?"night":[71,73,75,77,85,86].includes(w.weather_code)?"snow":w.weather_code===0?"sun":w.weather_code<=2?"partly":w.weather_code<=48?"cloud":"rain";
 
         const top=element("div",undefined,"weather-main");
         top.append(
