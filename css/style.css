@@ -2303,3 +2303,6 @@ html body #private-content .eq-navigation button[data-page]{background:transpare
 
 /* 132 independent news links and stable navigation ordering */
 .news-row>.news-text-link{flex:1;min-width:0;color:inherit;text-decoration:none;display:block}.news-row>.news-thumb{color:inherit;text-decoration:none;cursor:pointer}.news-thumb:hover{outline:2px solid var(--accent)}html body #private-content .eq-navigation button[data-page]{order:2!important;}html body #private-content .eq-navigation button:is([data-page="history"],[data-page="coffee"],[data-page="favorites"],[data-page="appearance"]){order:0!important;}.eq-navigation>.nav-section-divider{order:1!important;display:block!important;width:100%;grid-column:1/-1;}
+
+/* 134 shared phrase heading and shuffle anchor */
+#phrases-start>.daily-heading{display:flex!important;align-items:center;justify-content:space-between;margin:0 0 3px!important;min-height:0!important;}#phrases-start>.daily-heading>small{display:block!important;position:static!important;margin:0!important;text-align:left!important;font-size:.72rem!important;font-weight:700!important;letter-spacing:.04em!important;line-height:1.2!important;}#phrase-group-start{display:block;height:0;scroll-margin-top:90px;margin:0;padding:0;}
