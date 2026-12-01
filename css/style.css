@@ -2186,3 +2186,16 @@ header #relax-play,header #relax-next, #header-projects summary{display:inline-f
 #relax-bottom{position:fixed;z-index:1001;display:flex;gap:6px;align-items:center;height:44px;}#relax-bottom[hidden]{display:none!important;}#relax-bottom button{width:42px;height:42px;min-width:42px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--accent);box-shadow:0 3px 10px #0002;font-size:18px;}#relax-bottom button:active{scale:.94;}html:has(#compact-menu:focus-visible) #relax-bottom{outline:none;}
 
 .eq-navigation .menu-version,.floating-navigation .menu-version{display:inline-block;font-size:.72em;font-weight:500;opacity:.72;white-space:nowrap;margin-left:4px;}
+
+/* V0.9.49 — unified header and industrial YS monogram */
+body>header{--header-control-height:44px;align-items:center;flex-wrap:nowrap!important;}
+body>header #brand-home{flex:0 0 auto;display:flex;align-items:center;justify-content:center;height:var(--header-control-height);min-height:var(--header-control-height);margin:0;}
+.ys-mark{position:relative;display:flex;align-items:center;justify-content:center;width:78px;height:100%;box-sizing:border-box;overflow:hidden;border-radius:11px;border:1px solid #77909d;background:linear-gradient(145deg,#263a49,#101c29 55%,#324956);box-shadow:inset 0 1px 0 #ffffff38,0 2px 5px #0002;}
+.ys-mark svg{width:72px;height:40px;display:block;}
+.ys-mark:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,#ffffff24 48%,transparent 64%);transform:translateX(-110%);animation:ys-shine 7s ease-in-out infinite;pointer-events:none;}
+@keyframes ys-shine{0%,65%{transform:translateX(-110%)}85%,100%{transform:translateX(110%)}}
+body>header .header-actions{align-items:center;}
+body>header #relax-play,body>header #header-projects summary,body>header #header-weather,body>header #theme{height:var(--header-control-height)!important;min-height:var(--header-control-height)!important;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border-radius:11px!important;margin:0;}
+body>header #relax-play,body>header #theme{width:var(--header-control-height)!important;min-width:var(--header-control-height)!important;padding:0!important;}
+@media(max-width:600px){body>header{--header-control-height:38px;}body>header #header-projects summary{width:38px!important;min-width:38px!important;} .ys-mark{width:68px;}.ys-mark svg{width:64px;height:36px;}}
+@media(prefers-reduced-motion:reduce){.ys-mark:after{animation:none;}}
