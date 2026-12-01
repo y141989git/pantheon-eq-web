@@ -295,7 +295,7 @@ resizeComment();
 
 
 // V0.5.4
-const eqPalettes = ["lavender","sage","ocean","sand","aurora","pacific","sunset","mist"];
+const eqPalettes = ["lavender","sage","ocean","sand","aurora","pacific","sunset","mist","jade","rose","copper","arctic","indigo","olive","plum","graphite","amber","mint","coral","iris"];
 
 function eqPref(key, fallback) {
     try { return localStorage.getItem(key) || fallback; }
@@ -309,6 +309,9 @@ function eqStore(key, value) {
 
 let eqPalette = eqPref("eq-palette","lavender");
 if (!eqPalettes.includes(eqPalette)) eqPalette = "lavender";
+let eqRandomPalette=eqPref("eq-random-palette","on")==="on";
+if(eqRandomPalette){const options=eqPalettes.filter(p=>p!==eqPalette);eqPalette=options[Math.floor(Math.random()*options.length)];}
+document.querySelectorAll("[data-random-palette]").forEach(b=>{b.onclick=()=>{eqRandomPalette=!eqRandomPalette;eqStore("eq-random-palette",eqRandomPalette?"on":"off");if(eqRandomPalette){const options=eqPalettes.filter(p=>p!==eqPalette);eqPalette=options[Math.floor(Math.random()*options.length)];}applyAppearance();};});
 
 let eqFont = Number(eqPref("eq-font","18"));
 if (!Number.isFinite(eqFont)) eqFont = 18;
@@ -316,6 +319,7 @@ eqFont = Math.max(14, Math.min(26, eqFont));
 
 function applyAppearance() {
     root.dataset.palette = eqPalette;
+    document.querySelectorAll("[data-random-palette]").forEach(b=>{b.setAttribute("aria-pressed",String(eqRandomPalette));b.textContent="🎲 Случайный цвет: "+(eqRandomPalette?"вкл.":"выкл.");});
     root.style.setProperty("--eq-font", eqFont + "px");
     root.style.fontSize = eqFont + "px";
 
