@@ -46,6 +46,14 @@ function dateKey(value) {
   ].join("-");
 }
 
+function diaryDate(value) {
+  const d=new Date(value),h=d.getHours();
+  const period=h>=5&&h<11?"🌅 Утро":h>=11&&h<14?"☀️ Обед":h>=14&&h<18?"🌤️ После обеда":h>=18&&h<22?"🌆 Вечер":"🌙 На ночь";
+  const date=d.toLocaleDateString("ru-RU",{day:"numeric",month:"long",...(d.getFullYear()!==new Date().getFullYear()?{year:"numeric"}:{})});
+  const row=node("div","","history-date");
+  row.append(node("strong",date,"history-day"),node("span",period,"history-period"));
+  return row;
+}
 function dateLabel(value) {
   return new Date(value).toLocaleString("ru-RU");
 }
@@ -264,7 +272,7 @@ function renderHistory() {
     heading.append(node("strong",(emotions[e.emotion]||"")+" "+e.emotion),edit);
     article.append(
       heading,
-      node("p",dateLabel(e.created_at),"muted history-date"),
+      diaryDate(e.created_at),
       node("p",e.situation || "Без комментария","history-text")
     );
 
