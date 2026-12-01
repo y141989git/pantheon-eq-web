@@ -163,7 +163,7 @@ document.getElementById("back-home-float").onclick=()=>openEqPage("home");
 document.getElementById("diary-shortcut")?.addEventListener("click",()=>openEqPage("history"));
 document.getElementById("brand-home")?.addEventListener("click",()=>{
  if(document.getElementById("private-content").hidden)return;
- openEqPage("home");
+ if(!document.getElementById("new").hidden){const choices=eqPalettes.filter(p=>p!==eqPalette);eqPalette=choices[Math.floor(Math.random()*choices.length)];applyAppearance();}else openEqPage("home");
  document.querySelector(".eq-navigation").hidden=true;
  document.getElementById("compact-menu").setAttribute("aria-expanded","false");
 });
