@@ -93,7 +93,7 @@ document.addEventListener("keydown", event => {
 
 const eqPages = {
   home: ["#new"],
-  history: ["#diary-tabs","#history","#calendar","#analytics"], appearance: ["#appearance"]
+  history: ["#diary-tabs","#history","#calendar","#analytics"], appearance: ["#appearance"], coffee:["#coffee-page"]
 };
 
 ["#home",".metrics","#quick","#relationships",
@@ -115,6 +115,7 @@ function selectDiaryTab(tab){
   document.querySelectorAll("[data-diary-tab]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.diaryTab===tab)));
 }
 document.querySelectorAll("[data-diary-tab]").forEach(b=>b.addEventListener("click",()=>selectDiaryTab(b.dataset.diaryTab)));
+let backHomeTimer;
 function openEqPage(page, scroll = true) {
   const diaryTab = page === "calendar" || page === "statistics" ? "statistics" : "history";
   if (page === "calendar" || page === "statistics") page = "history";
@@ -135,6 +136,7 @@ function openEqPage(page, scroll = true) {
     button.setAttribute("aria-pressed", String(active));
   });
 
+  const back=document.getElementById("back-home-float");clearTimeout(backHomeTimer);back.hidden=page==="home";if(page!=="home")backHomeTimer=setTimeout(()=>{back.hidden=true;},10000);
   if (scroll) window.scrollTo({top:0, behavior:"instant"});
 }
 
@@ -157,6 +159,7 @@ document.querySelectorAll("[data-page]").forEach(button => {
 });
 
 openEqPage("home", false);
+document.getElementById("back-home-float").onclick=()=>openEqPage("home");
 document.getElementById("diary-shortcut")?.addEventListener("click",()=>openEqPage("history"));
 document.getElementById("brand-home")?.addEventListener("click",()=>{
  if(document.getElementById("private-content").hidden)return;
@@ -682,3 +685,5 @@ document.getElementById("situation")
    if(e.key==="Escape" && gesture) finish({pointerId:gesture.id},true);
  });
 })();
+
+(()=>{const el=id=>document.getElementById(id),key="eq-coffee-v1";let state={price:100,entries:[]};try{const saved=JSON.parse(localStorage.getItem(key)||"null");if(saved&&Number.isFinite(saved.price)&&Array.isArray(saved.entries))state=saved;}catch{}const rub=n=>n.toLocaleString("ru-RU")+" ₽";function render(){const now=new Date(),month=state.entries.filter(e=>{const d=new Date(e.at);return d.getFullYear()===now.getFullYear()&&d.getMonth()===now.getMonth();});el("coffee-month").textContent=rub(month.reduce((s,e)=>s+e.price,0));el("coffee-count").textContent="Чашек за месяц: "+month.length;el("coffee-all").textContent="За всё время: "+rub(state.entries.reduce((s,e)=>s+e.price,0));el("coffee-price").textContent=rub(state.price);el("coffee-minus").disabled=state.price<=10;el("coffee-undo").disabled=!state.entries.length;const h=el("coffee-history");h.replaceChildren();for(const e of state.entries.slice().reverse()){const row=document.createElement("div");row.className="coffee-row";const d=document.createElement("span");d.textContent=new Date(e.at).toLocaleString("ru-RU");const p=document.createElement("strong");p.textContent=rub(e.price);row.append(d,p);h.append(row);}if(!state.entries.length)h.textContent="Покупок пока нет.";}function save(){try{localStorage.setItem(key,JSON.stringify(state));el("coffee-status").textContent="";}catch{el("coffee-status").textContent="Не удалось сохранить данные на устройстве.";}render();}el("coffee-minus").onclick=()=>{state.price=Math.max(10,state.price-10);save();};el("coffee-plus").onclick=()=>{state.price+=10;save();};el("coffee-add").onclick=()=>{state.entries.push({price:state.price,at:new Date().toISOString()});save();};el("coffee-undo").onclick=()=>{state.entries.pop();save();};window.addEventListener("storage",e=>{if(e.key===key){try{state=JSON.parse(e.newValue)||{price:100,entries:[]};render();}catch{}}});render();})();
