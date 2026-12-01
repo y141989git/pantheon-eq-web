@@ -819,7 +819,7 @@ db.auth.onAuthStateChange((event,newSession)=>{
     return;
   }
 
-  showSession(true);
+  if ($("#private-content").hidden || previousUser !== session.user.id) showSession(true);
 
   if (previousUser !== session.user.id || event==="INITIAL_SESSION") {
     setTimeout(()=>{
@@ -887,7 +887,7 @@ let coffeeUser=null,coffeeLocal=null,coffeeBusy=false,coffeeAgain=false;
 function coffeeNormalize(s){return {...s,entries:(s?.entries||[]).map(e=>({...e,id:e.id||e.at+":"+e.price})),deleted:s?.deleted||[],price:s?.price??100,changedAt:s?.changedAt||0};}
 function coffeeMerge(a,b){a=coffeeNormalize(a);b=coffeeNormalize(b);const deleted=[...new Set([...a.deleted,...b.deleted])].sort();const map=new Map();for(const e of [...a.entries,...b.entries]){if(!map.has(e.id)||(e.updatedAt||0)>(map.get(e.id).updatedAt||0))map.set(e.id,e);}const entries=[...map.values()].filter(e=>!deleted.includes(e.id)).sort((x,y)=>x.at.localeCompare(y.at)||x.id.localeCompare(y.id));return {price:a.changedAt>=b.changedAt?a.price:b.price,changedAt:Math.max(a.changedAt,b.changedAt),entries,deleted};}
 async function syncCoffee(){if(!session||!navigator.onLine||!coffeeLocal)return;if(coffeeBusy){coffeeAgain=true;return;}coffeeBusy=true;const id=session.user.id;try{const {data,error}=await db.auth.getUser();if(error)throw error;if(session?.user.id!==id||coffeeUser!==id)return;const remote=coffeeNormalize(data.user.user_metadata?.eq_coffee);const merged=coffeeMerge(coffeeLocal,remote);coffeeLocal=merged;window.eqCoffeeApply?.(merged);if(JSON.stringify(merged)!==JSON.stringify(coffeeMerge(remote,remote))){const {error}=await db.auth.updateUser({data:{eq_coffee:merged}});if(error)throw error;}$("#coffee-status").textContent="Синхронизировано";}catch(e){$("#coffee-status").textContent="Синхронизация ожидается";}finally{coffeeBusy=false;if(coffeeAgain){coffeeAgain=false;syncCoffee();}}}
-window.addEventListener("eq-coffee-changed",e=>{if(!session||coffeeUser!==session.user.id)return;const next=coffeeNormalize(e.detail);const ids=new Set(next.entries.map(x=>x.id));next.deleted=[...new Set([...(coffeeLocal?.deleted||[]),...(coffeeLocal?.entries||[]).filter(x=>!ids.has(x.id)).map(x=>x.id)])];coffeeLocal=next;window.eqCoffeeApply?.(next);syncCoffee();});
+window.addEventListener("eq-coffee-changed",e=>{if(!session||coffeeUser!==session.user.id)return;const next=coffeeNormalize(e.detail);const ids=new Set(next.entries.map(x=>x.id));next.deleted=[...new Set([...(next.deleted||[]),...(coffeeLocal?.deleted||[]),...(coffeeLocal?.entries||[]).filter(x=>!ids.has(x.id)).map(x=>x.id)])];coffeeLocal=next;window.eqCoffeeApply?.(next);syncCoffee();});
 db.auth.onAuthStateChange((event,s)=>{if(!s){coffeeUser=null;coffeeLocal=null;return;}if(coffeeUser!==s.user.id){coffeeUser=s.user.id;coffeeLocal=coffeeNormalize(window.eqCoffeeAccount?.(coffeeUser));setTimeout(syncCoffee,0);}});window.addEventListener("online",syncCoffee);window.addEventListener("focus",syncCoffee);setInterval(()=>{if(!document.hidden)syncCoffee();},15000);
 
 // Account favorites, per-item last-write-wins with deletion markers.
