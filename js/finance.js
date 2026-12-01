@@ -4,6 +4,7 @@ import {db, getSession} from "./database.js";
 const card = document.getElementById("finance-card");
 const summary = document.getElementById("finance-summary");
 const payments = document.getElementById("finance-payments");
+const accounts = document.getElementById("finance-accounts");
 const updated = document.getElementById("finance-updated");
 
 let requestId = 0;
@@ -31,6 +32,8 @@ async function refreshFinances() {
     card.hidden=true;
     summary.replaceChildren();
     payments.replaceChildren();
+    accounts.replaceChildren();
+    updated.textContent = "";
 
     try {
         const session=await getSession();
@@ -103,6 +106,19 @@ async function refreshFinances() {
             payments.append(line);
         }
 
+        if (Array.isArray(f.accounts) && f.accounts_total != null) {
+            for (const item of f.accounts) {
+                const line=node("div","","finance-subtotal");
+                line.append(node("span",item.bank),node("strong",rub(item.amount)));
+                accounts.append(line);
+            }
+            const total=node("div","","finance-subtotal finance-accounts-total");
+            total.append(node("strong","Итого"),node("strong",rub(f.accounts_total)));
+            accounts.append(total);
+        } else {
+            accounts.append(node("p","Остатки пока недоступны. После обновления серверной синхронизации нажми ↻."));
+        }
+
         updated.textContent="Обновлено: "+
             new Date(data.updated_at).toLocaleString("ru-RU");
         card.hidden=false;
@@ -120,8 +136,12 @@ db.auth.onAuthStateChange((event,session)=>{
     if(!session) {
         ++requestId;
         card.hidden=true;
+        document.getElementById("finance-payment-section").open=false;
+        document.getElementById("finance-account-section").open=false;
         summary.replaceChildren();
         payments.replaceChildren();
+    accounts.replaceChildren();
+    updated.textContent = "";
     } else {
         setTimeout(refreshFinances,0);
     }
