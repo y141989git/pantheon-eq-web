@@ -479,176 +479,6 @@ body:has(#private-content:not([hidden])) > header {
 }
 
 
-/* 158 — Designer Clock Collection */
-
-#exp-clock-widget {
-  width: 100%;
-  min-height: 170px;
-  box-sizing: border-box;
-  margin: 0;
-  padding: 12px 8px;
-  border: 0;
-  border-radius: 22px;
-  background: transparent;
-  box-shadow: none;
-  color: var(--text);
-  cursor: pointer;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-}
-
-#exp-clock-widget:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-
-#exp-clock-time {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-#exp-clock-time > span {
-  display: inline-block;
-}
-
-#exp-clock-dots {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  margin-top: 12px;
-}
-
-#exp-clock-dots i {
-  width: 5px;
-  height: 5px;
-  background: currentColor;
-  opacity: .2;
-  border-radius: 50%;
-  transition: opacity .2s;
-}
-
-#exp-clock-dots i.active {
-  opacity: .9;
-}
-
-#exp-analog-clock {
-  display: none;
-  width: 138px;
-  height: 138px;
-  margin: 4px auto;
-}
-
-/* 1. Minimal */
-#exp-clock-widget[data-clock-style="minimal"]
-#exp-clock-time {
-  font-weight: 300;
-  font-size: clamp(66px,19vw,100px);
-}
-
-/* 2. Flip */
-#exp-clock-widget[data-clock-style="flip"]
-#exp-clock-time {
-  gap: 7px;
-  font-size: clamp(53px,15vw,78px);
-  font-weight: 650;
-  letter-spacing: -.035em;
-}
-
-#exp-clock-widget[data-clock-style="flip"]
-:is(#exp-clock-hours,#exp-clock-minutes) {
-  background: linear-gradient(
-    to bottom,
-    #353942 0%,
-    #353942 49%,
-    #13151a 49%,
-    #13151a 51%,
-    #272b33 51%,
-    #272b33 100%
-  );
-  border: 1px solid #444853;
-  border-radius: 13px;
-  color: #f2f3f5;
-  min-width: 1.65em;
-  padding: 0 9px;
-  box-shadow: 0 5px 15px #0002;
-}
-
-#exp-clock-widget[data-clock-style="flip"]
-:is(.exp-clock-colon,#exp-clock-seconds) {
-  display: none;
-}
-
-#exp-clock-widget[data-clock-style="flip"]
-.exp-clock-line {
-  margin-top: 8px;
-}
-
-/* 3. Neon */
-#exp-clock-widget[data-clock-style="neon"] {
-  background:
-    radial-gradient(
-      ellipse at top right,
-      #37365c,
-      transparent 60%
-    ),
-    linear-gradient(135deg,#101c2d,#172f36);
-  color: #e0f1f6;
-}
-
-#exp-clock-widget[data-clock-style="neon"]
-#exp-clock-date {
-  color: #a7bacd;
-  letter-spacing: .09em;
-}
-
-#exp-clock-widget[data-clock-style="neon"]
-#exp-clock-time {
-  font-family: ui-monospace,monospace;
-  font-size: clamp(50px,15vw,80px);
-  font-weight: 650;
-  letter-spacing: -.06em;
-  color: #9be6de;
-}
-
-#exp-clock-widget[data-clock-style="neon"]
-#exp-clock-time > span {
-  background: linear-gradient(
-    130deg,#69e5d0,#c6a3ff
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-#exp-clock-widget[data-clock-style="neon"]
-#exp-clock-seconds {
-  color: #c6a3ff;
-}
-
-/* 4. Analog */
-#exp-clock-widget[data-clock-style="analog"] {
-  gap: 0;
-  min-height: 190px;
-}
-
-#exp-clock-widget[data-clock-style="analog"]
-.exp-clock-line {
-  display: none;
-}
-
-#exp-clock-widget[data-clock-style="analog"]
-#exp-analog-clock {
-  display: block;
-  order: -1;
-}
-
-#exp-clock-widget[data-clock-style="analog"]
-#exp-clock-dots {
-  margin-top: 7px;
-}
-
 /* Fixed controls: no transformed parent. */
 
 html:not([data-eq-page="experiment"])
@@ -698,5 +528,186 @@ body > #exp-edit {
   body > #exp-back,
   body > #exp-edit {
     animation: none !important;
+  }
+}
+
+
+/* 159 — Typography Clock Collection */
+
+#exp-clock-widget {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 158px;
+  padding: 10px 0 14px;
+  margin: 0;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0;
+  color: var(--text);
+  cursor: pointer;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#exp-clock-widget[hidden] {
+  display: none !important;
+}
+
+#exp-clock-time {
+  display: block;
+  font-size: clamp(64px,21vw,104px);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.055em;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+#exp-clock-widget[data-clock-style="minimal"]
+#exp-clock-time {
+  font-family: -apple-system,BlinkMacSystemFont,
+    "Segoe UI",sans-serif;
+  font-weight: 200;
+}
+
+#exp-clock-widget[data-clock-style="classic"]
+#exp-clock-time {
+  font-family: Georgia,"Times New Roman",serif;
+  font-weight: 400;
+  letter-spacing: -.045em;
+}
+
+#exp-clock-widget[data-clock-style="bold"]
+#exp-clock-time {
+  font-family: system-ui,sans-serif;
+  font-weight: 800;
+  letter-spacing: -.065em;
+}
+
+#exp-clock-widget[data-clock-style="digital"]
+#exp-clock-time {
+  font-family: "Courier New",ui-monospace,monospace;
+  font-weight: 500;
+  font-size: clamp(58px,19vw,94px);
+  letter-spacing: -.07em;
+}
+
+#exp-clock-widget[data-clock-style="editorial"]
+#exp-clock-time {
+  font-family: Georgia,"Times New Roman",serif;
+  font-style: italic;
+  font-weight: 600;
+}
+
+#exp-clock-dots {
+  display: flex;
+  gap: 6px;
+  margin-top: 7px;
+}
+
+#exp-clock-dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--muted);
+  opacity: .25;
+}
+
+#exp-clock-dots i.active {
+  background: var(--accent);
+  opacity: 1;
+}
+
+/* Edit button in normal scrolling flow. */
+
+#new.exp-launcher > #exp-footer {
+  display: flex !important;
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 5px 18px;
+  margin: 8px 0 0;
+}
+
+#exp-footer[hidden] {
+  display: none !important;
+}
+
+#exp-footer #exp-edit {
+  position: static !important;
+  inset: auto !important;
+  transform: none !important;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  padding: 0;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--accent);
+  box-shadow: none;
+  touch-action: manipulation;
+}
+
+#exp-footer #exp-edit[hidden] {
+  display: none !important;
+}
+
+#exp-footer #exp-edit[aria-pressed="true"] {
+  background: var(--accent) !important;
+  color: var(--panel) !important;
+}
+
+/* Compact fixed home/back button. */
+
+html[data-eq-page="experiment"] body > #exp-back {
+  position: fixed !important;
+  left: auto !important;
+  top: auto !important;
+  right: 16px !important;
+  bottom: calc(12px + env(safe-area-inset-bottom,0px)) !important;
+  transform: none !important;
+  width: 44px !important;
+  min-width: 44px !important;
+  max-width: 44px;
+  height: 44px;
+  padding: 0 !important;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+}
+
+#exp-back span {
+  display: none;
+}
+
+#exp-back svg {
+  width: 21px;
+  height: 21px;
+}
+
+#exp-grid .exp-app {
+  touch-action: pan-y;
+}
+
+html.exp-workspace-editing #exp-grid,
+html.exp-workspace-editing #exp-grid .exp-app {
+  touch-action: none;
+}
+
+@media(hover:hover) and (pointer:fine) {
+  html[data-eq-page="experiment"] body > #exp-back {
+    right: 20px !important;
+    bottom: 20px !important;
+    width: 48px !important;
+    max-width: 48px;
+    height: 48px;
   }
 }

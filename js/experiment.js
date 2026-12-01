@@ -65,17 +65,21 @@
   let details = [];
   let previousHome = null;
 
+
   const clockWidget = $("exp-clock-widget");
   const clockTime = $("exp-clock-time");
   const clockDate = $("exp-clock-date");
-  const clockSeconds = $("exp-clock-seconds");
-  const clockHours = $("exp-clock-hours");
-  const clockMinutes = $("exp-clock-minutes");
+  const footer = $("exp-footer");
 
-  const clockStyles = ["minimal","flip","neon","analog"];
-  const clockNames = ["Minimal","Flip","Neon","Analog"];
+  const clockStyles = [
+    "minimal","classic","bold","digital","editorial"
+  ];
+
+  const clockNames = [
+    "Minimal","Classic","Bold","Digital","Editorial"
+  ];
+
   const clockKey = "eq-workspace-clock-style";
-
   let clockStyle = 0;
 
   try {
@@ -103,10 +107,10 @@
     clockStyle = (clockStyle+1)%clockStyles.length;
     applyClockStyle();
 
-    if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
+    if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
       clockWidget.animate(
-        [{opacity:.35},{opacity:1}],
-        {duration:220,easing:"ease-out"}
+        [{opacity:.45},{opacity:1}],
+        {duration:200,easing:"ease-out"}
       );
     }
   });
@@ -118,45 +122,20 @@
   let launcherMounted = false;
   let launcherHomeHidden = true;
 
+
   function updateClock() {
-    if (clockWidget.hidden) return;
+    if(clockWidget.hidden) return;
 
     const now = new Date();
 
     const hours = String(now.getHours()).padStart(2,"0");
     const minutes = String(now.getMinutes()).padStart(2,"0");
-    const seconds = String(now.getSeconds()).padStart(2,"0");
+    const value = hours+":"+minutes;
 
-    clockHours.textContent = hours;
-    clockMinutes.textContent = minutes;
-
-    const hh = now.getHours()%12;
-    const mm = now.getMinutes();
-    const ss = now.getSeconds();
-
-    $("exp-hour-hand").setAttribute(
-      "transform",
-      `rotate(${hh*30+mm*.5} 80 80)`
-    );
-
-    $("exp-minute-hand").setAttribute(
-      "transform",
-      `rotate(${mm*6+ss*.1} 80 80)`
-    );
-
-    $("exp-second-hand").setAttribute(
-      "transform",
-      `rotate(${ss*6} 80 80)`
-    );
-
-    clockWidget.setAttribute(
-      "aria-label",
-      hours+":"+minutes+
-      ". Стиль "+clockNames[clockStyle]+
-      ". Нажмите для смены дизайна"
-    );
-    clockTime.dateTime = hours + ":" + minutes;
-    clockSeconds.textContent = seconds;
+    if(clockTime.textContent!==value) {
+      clockTime.textContent = value;
+      clockTime.dateTime = value;
+    }
 
     const date = now.toLocaleDateString("ru-RU",{
       weekday:"long",
@@ -164,15 +143,25 @@
       month:"long"
     });
 
-    clockDate.textContent =
-      date.charAt(0).toUpperCase() + date.slice(1);
+    const formatted =
+      date.charAt(0).toUpperCase()+date.slice(1);
+
+    if(clockDate.textContent!==formatted){
+      clockDate.textContent = formatted;
+    }
+
+    clockWidget.setAttribute(
+      "aria-label",
+      value+". Стиль "+clockNames[clockStyle]+
+      ". Нажмите для смены дизайна"
+    );
   }
 
   applyClockStyle();
   setInterval(updateClock,1000);
 
   document.addEventListener("visibilitychange",()=>{
-    if (!document.hidden) updateClock();
+    if(!document.hidden) updateClock();
   });
 
   function showLauncher() {
@@ -191,7 +180,9 @@
     grid.classList.add("exp-selected");
 
     // Move only app icons, not the live emotion form.
-    home.append(grid);
+    footer.classList.add("exp-selected");
+    home.append(grid,footer);
+    footer.hidden = false;
 
     grid.hidden = false;
     clockWidget.hidden = false;
@@ -205,6 +196,10 @@
     launcherMounted = false;
 
     gridAnchor.after(grid);
+
+    footer.hidden = true;
+    footer.classList.remove("exp-selected");
+    grid.after(footer);
 
     grid.classList.remove("exp-selected");
     moodForm.classList.remove("exp-selected");
@@ -306,6 +301,9 @@
     edit.hidden = false;
     back.querySelector("span").textContent = "Домой";
     back.setAttribute("aria-label","На главную");
+    back.querySelector("path").setAttribute(
+      "d","M3 10l9-7 9 7v11h-6v-7H9v7H3z"
+    );
   }
 
   window.closeEqExperiment = closeApp;
@@ -324,6 +322,9 @@
     $("exp-title").textContent = app.name;
     back.querySelector("span").textContent = "Назад";
     back.setAttribute("aria-label","К приложениям");
+    back.querySelector("path").setAttribute(
+      "d","M19 12H5m7-7-7 7 7 7"
+    );
 
     if (app.selector) {
       selected = [...document.querySelectorAll(app.selector)];
@@ -485,6 +486,9 @@
   });
 
   edit.innerHTML = pencil;
+  back.querySelector("path").setAttribute(
+    "d","M3 10l9-7 9 7v11h-6v-7H9v7H3z"
+  );
   page.querySelector(".exp-header").hidden = true;
   renderGrid();
   showLauncher();
@@ -503,11 +507,19 @@
         .classList.contains("exp-editing")) return;
     if (document.getElementById("private-content").hidden) return;
     if (!["home","experiment"].includes(root.dataset.eqPage)) return;
-    if (e.target.closest("input,textarea,select,button,a,details,[contenteditable]")) return;
+    const launcher = root.dataset.eqPage==="experiment" &&
+      document.getElementById("experiment-page")
+        .classList.contains("exp-launcher");
+
+    const swipeSurface = launcher &&
+      e.target.closest("#exp-grid,#exp-clock-widget");
+
+    if (!swipeSurface &&
+        e.target.closest("input,textarea,select,button,a,details,[contenteditable],label")) return;
     if (document.getElementById("new").classList.contains("eq-order-edit")) return;
 
     const t = e.touches[0];
-    if (t.clientX < 25 || t.clientX > innerWidth - 25) return;
+    if (t.clientX < 12 || t.clientX > innerWidth - 12) return;
 
     touch = {
       x: t.clientX,
@@ -534,13 +546,15 @@
     if (Math.abs(dx) < Math.abs(dy) * 2) return;
 
     if (root.dataset.eqPage === "home" && dx > 0) {
+      if(e.cancelable) e.preventDefault();
       openEqPage("experiment");
       animatePage("experiment-page", -24);
     } else if (root.dataset.eqPage === "experiment" && dx < 0) {
+      if(e.cancelable) e.preventDefault();
       openEqPage("home");
       animatePage("new", 24);
     }
-  }, {passive:true});
+  }, {passive:false});
 
   function animatePage(id, x) {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
