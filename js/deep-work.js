@@ -126,4 +126,4 @@ document.addEventListener("touchcancel",closeReach,{passive:true});
 home.addEventListener("change",e=>{if(e.target.matches('input[name="emotion"]'))closeReach();});
 window.addEventListener("scroll",()=>{if(scrollY>30&&!touch&&offset)closeReach();},{passive:true});
 phone.addEventListener("change",closeReach);
-new MutationObserver(()=>{if(!home.getClientRects().length)closeReach();}).observe(home,{attributes:true,attributeFilter:["hidden","style"]});
+new MutationObserver(()=>{if(offset&&!home.getClientRects().length)closeReach();}).observe(home,{attributes:true,attributeFilter:["hidden"]});
