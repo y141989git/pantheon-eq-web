@@ -10,9 +10,9 @@
  all.onclick=()=>{if(!current.length)return;const intro="Изучи все новости ниже, проверь актуальную информацию в интернете. Начни ответ с краткой общей сводки для прослушивания голосом: ровно два связных абзаца, охвати все новости по порядку, выделяя каждой примерно два коротких предложения (что произошло и почему это важно). Пиши естественным разговорным русским языком, без таблиц, ссылок, длинных перечислений и технических обозначений в этой вступительной сводке. Затем перейди к подробному разбору. По каждой дай два коротких содержательных абзаца на русском языке: суть, ключевые факты и цифры, причины и последствия. Отдели факты от прогнозов, укажи источники. Для лайфхака дай практические шаги. Сохрани нумерацию. Под каждой новостью добавь отдельное интерактивное продолжение «Обсудить подробнее №N», которое отправляет следующий запрос именно по этой новости, если интерфейс поддерживает такие действия. Иначе напиши «Обсудить подробнее №N» как короткую команду, которую я могу отправить следующим сообщением. Не выдумывай сведения.";
  const details=current.map((item,i)=>[String(i+1)+". "+(labels[item.category]||"Новости"),"Заголовок: "+item.title,"Источник: "+(item.source||""),"Дата: "+(item.published||""),"Ссылка: "+item.url,item.excerpt?"Анонс: "+item.excerpt:""].filter(Boolean).join("\n")).join("\n\n");
  copyPrompt(intro+"\n\n"+details);};
- let busy=false;
+ let busy=false,lastLoaded=0;const interval=3*60*60*1000;
  async function load(){
- if(busy)return;busy=true;button.disabled=true;
+ if(busy)return;busy=true;button.disabled=true;status.textContent="Обновление подборки…";
  try{
  const r=await fetch("news.json?t="+Date.now(),{cache:"no-store",signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error();
  const d=await r.json();if(!Array.isArray(d.items)||!d.items.length)throw Error();
@@ -32,9 +32,9 @@
  
  a.append(body,thumb);frag.append(a);
  }
- list.replaceChildren(frag);current=next;all.disabled=!current.length;status.textContent="Подборка: "+new Date(d.updated).toLocaleString("ru-RU");
+ list.replaceChildren(frag);current=next;all.disabled=!current.length;lastLoaded=Date.now();status.textContent="Подборка: "+new Date(d.updated).toLocaleString("ru-RU");
  }catch{status.textContent="Подборка пока недоступна. Попробуй позже.";}finally{busy=false;button.disabled=false;}
  }
- button.onclick=load;load();setInterval(load,6*60*60*1000);
- document.addEventListener("visibilitychange",()=>{if(!document.hidden)load();});
+ button.onclick=()=>load();load();setInterval(()=>{if(Date.now()-lastLoaded>=interval)load();},60000);
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-lastLoaded>=interval)load();});
 })();
