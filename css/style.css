@@ -2283,3 +2283,5 @@ body>header #brand-home{position:relative;overflow:visible;margin-right:19px;}#b
 
 /* 122 adaptive motivation, independent of pointer type */
 body>header #header-motivation{display:none!important;flex:1 1 auto;min-width:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:0;background:transparent;color:var(--accent);font-size:14px;font-weight:650;padding:0 8px;margin:0;cursor:pointer;}body>header #header-motivation.fits{display:block!important;}body>header .header-actions{flex-shrink:0!important;}
+
+.news-ai-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.news-ai-actions .news-discuss-all{width:100%;min-width:0;margin:0;font-size:clamp(11px,2.5vw,14px);white-space:normal}.news-google::before{content:"G";font-weight:800;color:#4285f4;margin-right:6px}
