@@ -53,6 +53,10 @@
     {
       name:"Тренды", icon:"↗", color:"#9b62aa",
       selector:"#my-trends"
+    },
+    {
+      name:"Поиск", icon:"⌕", color:"#4275b6",
+      selector:"#google-search-module"
     }
   ];
 
@@ -70,6 +74,14 @@
   const clockTime = $("exp-clock-time");
   const clockDate = $("exp-clock-date");
   const footer = $("exp-footer");
+  const sharedSearch = $("google-search-module");
+  const sharedMusic = $("music-mini-module");
+
+  const searchAnchor = document.createComment("search-module-home");
+  const musicAnchor = document.createComment("music-module-home");
+
+  sharedSearch.before(searchAnchor);
+  sharedMusic.before(musicAnchor);
 
   const clockStyles = [
     "minimal","classic","bold","digital","editorial"
@@ -181,7 +193,15 @@
 
     // Move only app icons, not the live emotion form.
     footer.classList.add("exp-selected");
-    home.append(grid,footer);
+    sharedSearch.classList.add("exp-selected");
+    sharedMusic.classList.add("exp-selected");
+
+    home.append(
+      grid,
+      sharedSearch,
+      sharedMusic,
+      footer
+    );
     footer.hidden = false;
 
     grid.hidden = false;
@@ -196,6 +216,12 @@
     launcherMounted = false;
 
     gridAnchor.after(grid);
+
+    sharedSearch.classList.remove("exp-selected");
+    sharedMusic.classList.remove("exp-selected");
+
+    searchAnchor.after(sharedSearch);
+    musicAnchor.after(sharedMusic);
 
     footer.hidden = true;
     footer.classList.remove("exp-selected");
@@ -307,6 +333,38 @@
   }
 
   window.closeEqExperiment = closeApp;
+
+  window.returnEqWorkspace160 = () => {
+    if(!current)return false;
+
+    closeApp();
+    showLauncher();
+
+    window.scrollTo({
+      top:0,
+      behavior:"instant"
+    });
+
+    return true;
+  };
+
+  window.openEqWorkspaceDiary160 = () => {
+    if(root.dataset.eqPage!=="experiment")return false;
+    if(editing)return true;
+
+    if(current?.name!=="Эмоции"){
+      openApp(apps.find(a=>a.name==="Эмоции"));
+    }
+
+    requestAnimationFrame(()=>{
+      $("history").scrollIntoView({
+        behavior:"smooth",
+        block:"start"
+      });
+    });
+
+    return true;
+  };
 
   function openApp(app) {
     if (editing) return;
@@ -551,8 +609,12 @@
       animatePage("experiment-page", -24);
     } else if (root.dataset.eqPage === "experiment" && dx < 0) {
       if(e.cancelable) e.preventDefault();
-      openEqPage("home");
-      animatePage("new", 24);
+      if(window.returnEqWorkspace160?.()){
+        animatePage("experiment-page",24);
+      }else{
+        openEqPage("home");
+        animatePage("new",24);
+      }
     }
   }, {passive:false});
 

@@ -6,15 +6,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pantheon EQ</title>
 <link rel="stylesheet"
- href="css/style.css?v=159">
-<link rel="stylesheet" href="css/deep-work.css?v=159">
-<link rel="manifest" href="manifest.webmanifest?v=159">
-<link rel="stylesheet" href="css/experiment.css?v=159">
+ href="css/style.css?v=160">
+<link rel="stylesheet" href="css/deep-work.css?v=160">
+<link rel="manifest" href="manifest.webmanifest?v=160">
+<link rel="stylesheet" href="css/experiment.css?v=160">
 </head>
 <body>
 <header>
   <button type="button" class="brand" id="brand-home" aria-label="Сменить оформление или вернуться на главную" title="Сменить цвет оформления">
-    <span class="ys-mark" aria-label="YS"><svg viewBox="0 0 88 48" aria-hidden="true"><path d="M12 9L28 26L44 9M28 26V39M74 12C68 6 51 7 51 18C51 29 75 20 75 32C75 43 56 43 49 36" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-version" aria-label="Версия 159">159</span>
+    <span class="ys-mark" aria-label="YS"><svg viewBox="0 0 88 48" aria-hidden="true"><path d="M12 9L28 26L44 9M28 26V39M74 12C68 6 51 7 51 18C51 29 75 20 75 32C75 43 56 43 49 36" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-version" aria-label="Версия 160">160</span>
   </button>
 
 <button type="button" id="header-motivation" title="Следующая мотивационная фраза" aria-label="Следующая мотивационная фраза"></button><div class="header-actions">
@@ -102,7 +102,7 @@
 <button type="button" data-page="history">▤<span>Дневник</span></button>
 <button type="button" data-page="coffee">☕<span>Кофе</span></button>
 <button type="button" data-page="favorites">★<span>Избранное</span></button>
-<button type="button" data-page="appearance">◈<span>Настройки <small class="menu-version">159</small></span></button>
+<button type="button" data-page="appearance">◈<span>Настройки <small class="menu-version">160</small></span></button>
 <span class="nav-section-divider" aria-hidden="true"></span>
 <button type="button" data-page="timer">◷<span>Таймер</span></button><button type="button" data-page="experiment">▦<span>Рабочий стол</span></button><button type="button" data-page="home">⌂<span>Главная</span></button>
 <button type="button" data-page="projects">▣<span>Проекты</span></button>
@@ -861,7 +861,7 @@
     </div>
   </div>
 </section>
-<section id="personal-news"><div class="daily-heading"><form id="news-google-search" action="https://www.google.com/search" method="get" target="_blank" rel="noopener"><input type="search" name="q" placeholder="Поиск в Google" aria-label="Поиск в Google" enterkeyhint="search" autocomplete="off" required></form><button type="button" id="news-refresh" aria-label="Загрузить последнюю подборку">↻</button></div><div id="news-items"></div><small id="news-status">Загрузка…</small></section>
+<section id="personal-news"><div class="daily-heading"><strong>Новости</strong><button type="button" id="news-refresh" aria-label="Загрузить последнюю подборку">↻</button></div><div id="news-items"></div><small id="news-status">Загрузка…</small></section>
 <section id="finance-card" class="finance-card" hidden>
   <div class="daily-heading">
     <strong>💰 Мои финансы</strong>
@@ -885,6 +885,63 @@
 
 </div>
 </div>
+
+<section id="google-search-module" class="shared-module">
+  <form id="eq-google-search"
+        action="https://www.google.com/search"
+        method="get" target="_blank" rel="noopener">
+
+    <button type="submit" class="google-search-icon"
+            aria-label="Искать в Google">
+      <svg viewBox="0 0 24 24" width="21" height="21"
+           fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round">
+        <circle cx="10.5" cy="10.5" r="6.5"/>
+        <path d="m16 16 5 5"/>
+      </svg>
+    </button>
+
+    <input id="eq-google-query"
+           type="search" name="q"
+           placeholder="Поиск в Google"
+           aria-label="Поиск в Google"
+           enterkeyhint="search"
+           autocomplete="off" required>
+
+    <button type="button" id="google-paste"
+            aria-label="Вставить из буфера обмена"
+            title="Вставить из буфера обмена">
+      <svg viewBox="0 0 24 24" width="21" height="21"
+           fill="none" stroke="currentColor"
+           stroke-width="1.8" stroke-linecap="round"
+           stroke-linejoin="round">
+        <rect x="5" y="5" width="14" height="16" rx="2"/>
+        <rect x="9" y="3" width="6" height="4" rx="1"
+              fill="var(--panel)"/>
+        <path d="M9 12h6M9 16h6"/>
+      </svg>
+    </button>
+
+  </form>
+
+  <small id="google-search-status" role="status"
+         hidden></small>
+</section>
+
+<section id="music-mini-module" class="shared-module">
+  <div class="music-mini-cover" aria-hidden="true">♫</div>
+
+  <div class="music-mini-info">
+    <strong id="music-mini-title">Музыка</strong>
+    <small id="music-mini-state">Готов к запуску</small>
+  </div>
+
+  <button id="music-mini-play" type="button"
+          aria-label="Воспроизвести">▶</button>
+
+  <button id="music-mini-next" type="button"
+          aria-label="Следующий трек">⏭</button>
+</section>
 </section>
 
 
@@ -971,7 +1028,7 @@
 </section>
 
 <div class="account-bar bottom-account">
-  <small id="sync-status">Подключение...</small><small class="footer-version">159</small>
+  <small id="sync-status">Подключение...</small><small class="footer-version">160</small>
   <button id="logout" class="theme">↪</button>
 </div>
 
@@ -1046,19 +1103,20 @@
     aria-label="Меню" aria-expanded="false">☰</button>
 </div>
 
-<script src="js/interface.js?v=159"></script><script type="module" id="auth-module" src="js/cloud.js?v=159"></script>
-<script defer src="js/daily.js?v=159"></script>
-<script defer src="js/site-chinese.js?v=159"></script>
-<script type="module" src="js/finance.js?v=159"></script>
-<script defer src="js/news.js?v=159"></script>
-<script defer src="js/relax.js?v=159"></script>
-<script defer src="js/trends.js?v=159"></script>
-<script defer src="js/facts.js?v=159"></script>
-<script defer src="js/dashboard-order.js?v=159"></script>
-<script defer src="js/release-history.js?v=159"></script>
-<script type="module" src="js/weather-push.js?v=159"></script>
-<script type="module" src="js/deep-work.js?v=159"></script>
-<script defer src="js/experiment.js?v=159"></script>
+<script src="js/interface.js?v=160"></script><script type="module" id="auth-module" src="js/cloud.js?v=160"></script>
+<script defer src="js/daily.js?v=160"></script>
+<script defer src="js/site-chinese.js?v=160"></script>
+<script type="module" src="js/finance.js?v=160"></script>
+<script defer src="js/news.js?v=160"></script>
+<script defer src="js/google-search.js?v=160"></script>
+<script defer src="js/relax.js?v=160"></script>
+<script defer src="js/trends.js?v=160"></script>
+<script defer src="js/facts.js?v=160"></script>
+<script defer src="js/dashboard-order.js?v=160"></script>
+<script defer src="js/release-history.js?v=160"></script>
+<script type="module" src="js/weather-push.js?v=160"></script>
+<script type="module" src="js/deep-work.js?v=160"></script>
+<script defer src="js/experiment.js?v=160"></script>
 
 <button id="exp-back" type="button" aria-label="На главную">
       <svg viewBox="0 0 24 24" width="24" height="24"

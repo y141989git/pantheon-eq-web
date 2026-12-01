@@ -179,7 +179,10 @@ document.querySelectorAll("[data-page]").forEach(button => {
 openEqPage("home", false);
 document.getElementById("relax-music-page").addEventListener("click",e=>{e.stopPropagation();openEqPage("music");document.querySelector(".eq-navigation").hidden=true;document.getElementById("compact-menu").setAttribute("aria-expanded","false");});
 document.getElementById("back-home-float").onclick=()=>openEqPage("home");
-document.getElementById("diary-shortcut")?.addEventListener("click",()=>openEqPage("history"));
+document.getElementById("diary-shortcut")?.addEventListener("click",()=>{
+  if(window.openEqWorkspaceDiary160?.())return;
+  openEqPage("history");
+});
 document.getElementById("brand-home")?.addEventListener("click",()=>{
  if(document.getElementById("private-content").hidden)return;
  if(!document.getElementById("new").hidden){const choices=eqPalettes.filter(p=>p!==eqPalette);eqPalette=choices[Math.floor(Math.random()*choices.length)];applyAppearance();}else openEqPage("home");

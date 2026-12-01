@@ -29,7 +29,7 @@
  meta.textContent=[labels[item.category],item.source,item.published?new Date(item.published).toLocaleString("ru-RU",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):""].filter(Boolean).join(" · ");
  title.textContent=item.title;body.append(meta,title);thumb.className="news-thumb";thumb.textContent=icons[item.category]||"📰";
  if(/^https:\/\//.test(item.image||"")){const img=document.createElement("img");img.src=item.image;img.alt="";img.loading="lazy";img.referrerPolicy="no-referrer";img.onload=()=>thumb.replaceChildren(img);}
- 
+
  a.append(body,thumb);frag.append(a);
  }
  const changed=next.some(x=>previous.get(x.category)!==x.title);list.replaceChildren(frag);current=next;all.disabled=google.disabled=!current.length;lastLoaded=Date.now();status.textContent=(manual?(changed?"Другие материалы из RSS · ":"Новых материалов нет · "):"Подборка: ")+new Date(d.updated).toLocaleString("ru-RU");
@@ -38,5 +38,3 @@
  button.onclick=()=>load(true);load();setInterval(()=>{if(Date.now()-lastLoaded>=interval)load();},60000);
  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-lastLoaded>=interval)load();});
 })();
-
-(()=>{const form=document.getElementById("news-google-search"),input=form?.querySelector("input");if(!input)return;try{input.value=sessionStorage.getItem("eq-google-query")||"";}catch{}let fresh=true;const select=()=>{if(fresh&&input.value){input.select();fresh=false;}};input.addEventListener("focus",()=>{requestAnimationFrame(select);});input.addEventListener("click",()=>{if(fresh)select();});input.addEventListener("blur",()=>{fresh=true;});input.addEventListener("input",()=>{fresh=false;});form.addEventListener("submit",e=>{const q=input.value.trim();if(!q){e.preventDefault();return;}input.value=q;try{sessionStorage.setItem("eq-google-query",q);}catch{}fresh=true;input.blur();});})();
