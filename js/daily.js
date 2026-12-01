@@ -75,7 +75,7 @@ function position() {
 
 function value(n,suffix="",digits=0) {
     return Number.isFinite(n)
-        ? n.toFixed(digits)+suffix : "—";
+        ? (digits===0?String(Math.sign(n)*Math.round(Math.abs(n))):n.toFixed(digits))+suffix : "—";
 }
 
 let loading=false;
