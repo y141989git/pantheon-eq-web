@@ -5,6 +5,7 @@ try:
 except ImportError:
     gnewsdecoder = None
 import time
+from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 
 class ExcerptParser(HTMLParser):
@@ -38,7 +39,10 @@ def fetch(q):
             if attempt == 2: return []
             time.sleep(2**attempt)
     out=[]
-    for item in root.findall("./channel/item"):
+    def stamp(item):
+        try: return parsedate_to_datetime(item.findtext("pubDate","")).timestamp()
+        except Exception: return 0
+    for item in sorted(root.findall("./channel/item"),key=stamp,reverse=True):
         title=item.findtext("title","")
         link=item.findtext("link","")
         source=item.find("source")
@@ -56,7 +60,7 @@ def fetch(q):
                 u=child.get("url","")
                 if u.startswith("https://"): image=u;break
         out.append(dict(category=cat,title=title,url=link,source=source.text if source is not None else "",published=item.findtext("pubDate",""),image=image,excerpt=excerpt(item,title,source)))
-        if len(out)>=count:break
+        if len(out)>=8:break
     return out
 with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
     groups=list(pool.map(fetch,queries))
@@ -66,9 +70,13 @@ try:
     old = {x["category"]:x for x in json.loads(pathlib.Path("news.json").read_text(encoding="utf-8"))["items"]}
 except Exception:
     pass
-fresh = {x["category"]:x for x in items}
+candidates = {}
+for x in items:
+    group = candidates.setdefault(x["category"], [])
+    if not any(y["title"] == x["title"] for y in group): group.append(x)
+fresh = {k:v[0] for k,v in candidates.items()}
 if not fresh: raise RuntimeError("No fresh feeds; preserving previous snapshot")
 items = [fresh.get(q[0],old.get(q[0])) for q in queries]
 items = [x for x in items if x]
 print("Fresh categories:", len(fresh), "Total:", len(items), flush=True)
-pathlib.Path("news.json").write_text(json.dumps(dict(updated=datetime.datetime.now(datetime.timezone.utc).isoformat(),items=items),ensure_ascii=False),encoding="utf-8")
+pathlib.Path("news.json").write_text(json.dumps(dict(updated=datetime.datetime.now(datetime.timezone.utc).isoformat(),items=items,candidates=candidates),ensure_ascii=False),encoding="utf-8")
