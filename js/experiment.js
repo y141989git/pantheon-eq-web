@@ -65,6 +65,91 @@
   let details = [];
   let previousHome = null;
 
+  const clockWidget = $("exp-clock-widget");
+  const clockTime = $("exp-clock-time");
+  const clockDate = $("exp-clock-date");
+  const clockSeconds = $("exp-clock-seconds");
+
+  const moodForm = home.querySelector("form[action='/add']");
+  const gridAnchor = document.createComment("workspace-grid");
+  grid.before(gridAnchor);
+
+  let launcherMounted = false;
+  let launcherHomeHidden = true;
+
+  function updateClock() {
+    if (clockWidget.hidden) return;
+
+    const now = new Date();
+
+    const hours = String(now.getHours()).padStart(2,"0");
+    const minutes = String(now.getMinutes()).padStart(2,"0");
+    const seconds = String(now.getSeconds()).padStart(2,"0");
+
+    clockTime.textContent = hours + ":" + minutes;
+    clockTime.dateTime = hours + ":" + minutes;
+    clockSeconds.textContent = seconds;
+
+    const date = now.toLocaleDateString("ru-RU",{
+      weekday:"long",
+      day:"numeric",
+      month:"long"
+    });
+
+    clockDate.textContent =
+      date.charAt(0).toUpperCase() + date.slice(1);
+  }
+
+  setInterval(updateClock,1000);
+
+  document.addEventListener("visibilitychange",()=>{
+    if (!document.hidden) updateClock();
+  });
+
+  function showLauncher() {
+    if (current || launcherMounted) return;
+    if (root.dataset.eqPage !== "experiment") return;
+
+    launcherMounted = true;
+    launcherHomeHidden = home.hidden;
+
+    page.classList.add("exp-launcher");
+    home.classList.add("exp-host","exp-launcher");
+
+    home.hidden = false;
+
+    moodForm.classList.add("exp-selected");
+    grid.classList.add("exp-selected");
+
+    // Move only app icons, not the live emotion form.
+    home.append(grid);
+
+    grid.hidden = false;
+    clockWidget.hidden = false;
+
+    updateClock();
+  }
+
+  function hideLauncher() {
+    if (!launcherMounted) return;
+
+    launcherMounted = false;
+
+    gridAnchor.after(grid);
+
+    grid.classList.remove("exp-selected");
+    moodForm.classList.remove("exp-selected");
+
+    home.classList.remove("exp-host","exp-launcher");
+    page.classList.remove("exp-launcher");
+
+    home.hidden = launcherHomeHidden;
+    clockWidget.hidden = true;
+  }
+
+  window.showEqWorkspaceLauncher = showLauncher;
+
+
   function orderedApps() {
     let saved = [];
     try {
@@ -108,6 +193,7 @@
     finishDrag();
     editing = value;
     page.classList.toggle("exp-editing",editing);
+    root.classList.toggle("exp-workspace-editing",editing);
     edit.innerHTML = editing ? check : pencil;
     edit.setAttribute("aria-pressed",String(editing));
     edit.setAttribute("aria-label",
@@ -118,6 +204,7 @@
 
   function closeApp() {
     if (editing) setEditing(false);
+    hideLauncher();
 
     for (const node of selected) {
       node.classList.remove("exp-selected");
@@ -156,9 +243,8 @@
 
   function openApp(app) {
     if (editing) return;
-    closeApp();
-
     if (app.owner && root.dataset.financeAccess !== "owner") return;
+    closeApp();
 
     current = app;
     page.classList.add("exp-app-open");
@@ -247,6 +333,7 @@
   back.addEventListener("click",()=>{
     if (current) {
       closeApp();
+      showLauncher();
       window.scrollTo({top:0,behavior:"instant"});
     } else {
       openEqPage("home");
@@ -318,7 +405,10 @@
 
   new MutationObserver(()=>{
     if (current?.owner &&
-        root.dataset.financeAccess!=="owner") closeApp();
+        root.dataset.financeAccess!=="owner") {
+      closeApp();
+      showLauncher();
+    }
     renderGrid();
   }).observe(root,{
     attributes:true,
@@ -328,6 +418,7 @@
   edit.innerHTML = pencil;
   page.querySelector(".exp-header").hidden = true;
   renderGrid();
+  showLauncher();
 })();
 
 // WORKSPACE_SWIPE_153

@@ -6,15 +6,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pantheon EQ</title>
 <link rel="stylesheet"
- href="css/style.css?v=156">
-<link rel="stylesheet" href="css/deep-work.css?v=156">
-<link rel="manifest" href="manifest.webmanifest?v=156">
-<link rel="stylesheet" href="css/experiment.css?v=156">
+ href="css/style.css?v=157">
+<link rel="stylesheet" href="css/deep-work.css?v=157">
+<link rel="manifest" href="manifest.webmanifest?v=157">
+<link rel="stylesheet" href="css/experiment.css?v=157">
 </head>
 <body>
 <header>
   <button type="button" class="brand" id="brand-home" aria-label="Сменить оформление или вернуться на главную" title="Сменить цвет оформления">
-    <span class="ys-mark" aria-label="YS"><svg viewBox="0 0 88 48" aria-hidden="true"><path d="M12 9L28 26L44 9M28 26V39M74 12C68 6 51 7 51 18C51 29 75 20 75 32C75 43 56 43 49 36" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-version" aria-label="Версия 156">156</span>
+    <span class="ys-mark" aria-label="YS"><svg viewBox="0 0 88 48" aria-hidden="true"><path d="M12 9L28 26L44 9M28 26V39M74 12C68 6 51 7 51 18C51 29 75 20 75 32C75 43 56 43 49 36" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-version" aria-label="Версия 157">157</span>
   </button>
 
 <button type="button" id="header-motivation" title="Следующая мотивационная фраза" aria-label="Следующая мотивационная фраза"></button><div class="header-actions">
@@ -102,7 +102,7 @@
 <button type="button" data-page="history">▤<span>Дневник</span></button>
 <button type="button" data-page="coffee">☕<span>Кофе</span></button>
 <button type="button" data-page="favorites">★<span>Избранное</span></button>
-<button type="button" data-page="appearance">◈<span>Настройки <small class="menu-version">156</small></span></button>
+<button type="button" data-page="appearance">◈<span>Настройки <small class="menu-version">157</small></span></button>
 <span class="nav-section-divider" aria-hidden="true"></span>
 <button type="button" data-page="timer">◷<span>Таймер</span></button><button type="button" data-page="experiment">▦<span>Рабочий стол</span></button><button type="button" data-page="home">⌂<span>Главная</span></button>
 <button type="button" data-page="projects">▣<span>Проекты</span></button>
@@ -705,6 +705,13 @@
     <button id="exp-edit" type="button"
         aria-label="Изменить порядок"
         aria-pressed="false"></button>
+    <div id="exp-clock-widget" hidden>
+      <div id="exp-clock-date"></div>
+      <div class="exp-clock-line">
+        <time id="exp-clock-time">--:--</time>
+        <span id="exp-clock-seconds">--</span>
+      </div>
+    </div>
     <div id="exp-grid"></div>
   <div id="exp-view" hidden>
     <h2 id="exp-title"></h2>
@@ -959,7 +966,7 @@
 </section>
 
 <div class="account-bar bottom-account">
-  <small id="sync-status">Подключение...</small><small class="footer-version">156</small>
+  <small id="sync-status">Подключение...</small><small class="footer-version">157</small>
   <button id="logout" class="theme">↪</button>
 </div>
 
@@ -1034,18 +1041,18 @@
     aria-label="Меню" aria-expanded="false">☰</button>
 </div>
 
-<script src="js/interface.js?v=156"></script><script type="module" id="auth-module" src="js/cloud.js?v=156"></script>
-<script defer src="js/daily.js?v=156"></script>
-<script defer src="js/site-chinese.js?v=156"></script>
-<script type="module" src="js/finance.js?v=156"></script>
-<script defer src="js/news.js?v=156"></script>
-<script defer src="js/relax.js?v=156"></script>
-<script defer src="js/trends.js?v=156"></script>
-<script defer src="js/facts.js?v=156"></script>
-<script defer src="js/dashboard-order.js?v=156"></script>
-<script defer src="js/release-history.js?v=156"></script>
-<script type="module" src="js/weather-push.js?v=156"></script>
-<script type="module" src="js/deep-work.js?v=156"></script>
-<script defer src="js/experiment.js?v=156"></script>
+<script src="js/interface.js?v=157"></script><script type="module" id="auth-module" src="js/cloud.js?v=157"></script>
+<script defer src="js/daily.js?v=157"></script>
+<script defer src="js/site-chinese.js?v=157"></script>
+<script type="module" src="js/finance.js?v=157"></script>
+<script defer src="js/news.js?v=157"></script>
+<script defer src="js/relax.js?v=157"></script>
+<script defer src="js/trends.js?v=157"></script>
+<script defer src="js/facts.js?v=157"></script>
+<script defer src="js/dashboard-order.js?v=157"></script>
+<script defer src="js/release-history.js?v=157"></script>
+<script type="module" src="js/weather-push.js?v=157"></script>
+<script type="module" src="js/deep-work.js?v=157"></script>
+<script defer src="js/experiment.js?v=157"></script>
 </body>
 </html>

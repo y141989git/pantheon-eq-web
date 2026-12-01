@@ -127,7 +127,7 @@ function openEqPage(page, scroll = true) {
   const diaryTab = page === "calendar" || page === "statistics" ? "statistics" : "history";
   if (page === "calendar" || page === "statistics") page = "history";
   if (!eqPages[page]) page = "home";
-  if(page!=="experiment") window.closeEqExperiment?.();
+  window.closeEqExperiment?.();
   root.dataset.eqPage=page;
 
   Object.values(eqPages).flat().forEach(selector => {
@@ -137,6 +137,10 @@ function openEqPage(page, scroll = true) {
   eqPages[page].forEach(selector => {
     document.querySelector(selector).hidden = false;
   });
+
+  if(page==="experiment") {
+    window.showEqWorkspaceLauncher?.();
+  }
 
   if(page==="history") selectDiaryTab(diaryTab);
   document.querySelectorAll("[data-page]").forEach(button => {

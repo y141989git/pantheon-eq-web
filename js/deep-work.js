@@ -210,7 +210,8 @@ let touch=null,offset=0;
 function move(px){offset=Math.max(0,Math.min(innerHeight*.38,px));home.style.setProperty("--eq-reach",offset+"px");home.classList.toggle("eq-reach-active",offset>0);}
 function closeReach(){touch=null;move(0);}
 document.addEventListener("touchstart",e=>{
-  touch=null;if(!phone.matches||!home.getClientRects().length||home.classList.contains("eq-order-edit")||e.touches.length!==1||scrollY>3||!home.contains(e.target)||e.target.closest("textarea,select,button,input,a,details"))return;
+  touch=null;if(document.documentElement.dataset.eqPage!=="home")return;
+  if(!phone.matches||!home.getClientRects().length||home.classList.contains("eq-order-edit")||e.touches.length!==1||scrollY>3||!home.contains(e.target)||e.target.closest("textarea,select,button,input,a,details"))return;
   const t=e.touches[0];touch={x:t.clientX,y:t.clientY,from:offset,drag:false};
 },{passive:true});
 document.addEventListener("touchmove",e=>{
