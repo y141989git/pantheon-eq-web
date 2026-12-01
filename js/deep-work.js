@@ -1,0 +1,129 @@
+import {db} from "./database.js?v=148";
+function transition(s, action, now, options={}) {
+  const phase=s.phase, running=phase==="focus"||phase==="break";
+  const remaining=running?Math.max(0,s.endsAt-now):s.remaining||0;
+  if(running&&remaining===0){
+    const history=phase==="focus"&&!s.history.some(x=>x.id===s.id)?[...s.history,{id:s.id,category:s.category,minutes:s.duration,at:s.endsAt}]:s.history;
+    return {...s,phase:phase==="focus"?"ready-break":"ready-focus",endsAt:0,remaining:0,history};
+  }
+  if(action==="tick")return s;
+  if(action==="pause"&&running)return {...s,phase:"paused-"+phase,endsAt:0,remaining};
+  if(action==="start"&&phase.startsWith("paused-"))return {...s,phase:phase.slice(7),endsAt:now+remaining,remaining:0};
+  if(action==="reset")return {...s,phase:"idle",endsAt:0,remaining:0,id:null};
+  if(action==="start"&&!running&&phase!=="ready-break"){
+    return {...s,...options,phase:"focus",duration:options.focusMinutes||s.focusMinutes,id:options.id,endsAt:now+(options.focusMinutes||s.focusMinutes)*60000,remaining:0};
+  }
+  if((action==="break"||action==="start"&&phase==="ready-break")&&!running&&!phase.startsWith("paused-")){
+    return {...s,breakMinutes:options.breakMinutes||s.breakMinutes,phase:"break",duration:options.breakMinutes||s.breakMinutes,endsAt:now+(options.breakMinutes||s.breakMinutes)*60000,remaining:0};
+  }
+  return s;
+}
+
+const $=id=>document.getElementById(id);
+const card=$("deep-work-card");
+const home=$("new");
+const categories=["Китайский","PMP","Работа","Программирование","Другое"];
+const fresh=()=>({phase:"idle",endsAt:0,remaining:0,focusMinutes:40,breakMinutes:10,category:categories[0],history:[]});
+let state=fresh(),account=null,mode="loading",revision=0,busy=false,epoch=0,dirty=false,period="day";
+const key=()=> "eq-deep-work-v149:"+account;
+const clamp=(v,min,max)=>Math.min(max,Math.max(min,Math.round(Number(v)||min)));
+const time=()=>Date.now();
+function local(){try{const x=JSON.parse(localStorage.getItem(key())||"null");return x&&Array.isArray(x.history)?{...fresh(),...x}:fresh();}catch{return fresh();}}
+function persist(){if(account)try{localStorage.setItem(key(),JSON.stringify(state));}catch{}}
+function settings(){return {focusMinutes:clamp($("dw-focus").value,1,180),breakMinutes:clamp($("dw-break").value,1,60),category:categories.includes($("dw-category").value)?$("dw-category").value:categories[0],id:crypto.randomUUID()};}
+function syncInputs(){if(dirty)return;$("dw-focus").value=state.focusMinutes;$("dw-break").value=state.breakMinutes;$("dw-category").value=state.category;}
+function remaining(){return state.phase==="focus"||state.phase==="break"?Math.max(0,state.endsAt-time()):state.phase.startsWith("paused-")?state.remaining:state.phase==="ready-break"?clamp($("dw-break").value,1,60)*60000:clamp($("dw-focus").value,1,180)*60000;}
+function render(){
+  const phase=state.phase,running=phase==="focus"||phase==="break",paused=phase.startsWith("paused-"),sec=Math.ceil(remaining()/1000),total=(running||paused?state.duration:phase==="ready-break"?clamp($("dw-break").value,1,60):clamp($("dw-focus").value,1,180))*60;
+  $("dw-clock").textContent=String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0");
+  $("dw-progress").value=Math.min(100,Math.max(0,(1-sec/(total||1))*100));
+  $("dw-phase").textContent=({idle:"Концентрация",focus:"Концентрация",break:"Перерыв","paused-focus":"Пауза · работа","paused-break":"Пауза · отдых","ready-break":"Время отдохнуть","ready-focus":"Готов к работе"})[phase]||"Концентрация";
+  const blocked=busy||!account||mode==="loading"||mode==="error"||(mode==="cloud"&&!navigator.onLine);
+  $("dw-start").disabled=blocked||running;$("dw-pause").disabled=blocked||!running;$("dw-rest").disabled=blocked||running||paused;$("dw-reset").disabled=blocked||phase==="idle";
+  $("dw-start").title=paused?"Продолжить":phase==="ready-break"?"Начать перерыв":"Старт";
+  $("dw-start").setAttribute("aria-label",$("dw-start").title);
+  for(const id of ["dw-focus","dw-break","dw-category","dw-preset"])$(id).disabled=running||paused||blocked;
+  $("dw-status").textContent=mode==="cloud"?(navigator.onLine?"Облако":"Нет сети · только просмотр"):mode==="local"?"На устройстве · облако не настроено":mode==="error"?"Нет связи с облаком":"Подключение…";
+  const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime();
+  const todays=state.history.filter(x=>x.at>=today);
+  $("dw-today").textContent=todays.length+" сесс. · "+todays.reduce((n,x)=>n+x.minutes,0)+" мин";
+  if($("dw-stats").open){
+    let start=today;if(period==="week"){const d=new Date(today);d.setDate(d.getDate()-((d.getDay()+6)%7));start=d.getTime();}if(period==="month")start=new Date(now.getFullYear(),now.getMonth(),1).getTime();
+    const rows=state.history.filter(x=>x.at>=start);
+    $("dw-stats-list").replaceChildren(...categories.map(category=>{const list=rows.filter(x=>x.category===category),el=document.createElement("div");el.textContent=category+" · "+list.length+" сесс. · "+list.reduce((n,x)=>n+x.minutes,0)+" мин";return el;}));
+  }
+}
+function adopt(row){state={...fresh(),...row.data};revision=row.revision;mode="cloud";persist();syncInputs();}
+function missing(e){return ["42P01","PGRST205"].includes(e?.code);}
+async function refresh(){
+  if(!account||busy||!navigator.onLine)return;
+  const id=account,token=epoch;busy=true;
+  try{
+    let {data,error}=await db.from("deep_work_state").select("data,revision").eq("user_id",id).maybeSingle();
+    if(token!==epoch)return;
+    if(error){if(missing(error)){mode="local";state=local();syncInputs();return;}throw error;}
+    if(!data){
+      const insert=await db.from("deep_work_state").insert({user_id:id,data:state,revision:0}).select("data,revision").single();
+      if(token!==epoch)return;
+      if(insert.error){if(insert.error.code==="23505"){mode="loading";return;}throw insert.error;}data=insert.data;
+    }
+    adopt(data);
+  }catch{if(token===epoch&&mode!=="cloud"&&mode!=="local")mode="error";}
+  finally{if(token===epoch){busy=false;render();}}
+}
+async function notifyLocal(next){
+  if(!("Notification" in window)||Notification.permission!=="granted"||!("serviceWorker" in navigator))return;
+  try{const reg=await navigator.serviceWorker.getRegistration();if(!reg)return;const phase=next.phase;const body=phase==="focus"?next.category+" · до "+new Date(next.endsAt).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"}):phase==="break"?"Перерыв · до "+new Date(next.endsAt).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"}):phase==="ready-break"?"Концентрация завершена":phase==="ready-focus"?"Перерыв завершён":phase.startsWith("paused-")?"Таймер на паузе":"Таймер остановлен";await reg.showNotification("EQ Yura · Deep Work",{body,tag:"eq-deep-work",requireInteraction:phase==="focus"||phase==="break"});}catch{}
+}
+async function act(action){
+  if(busy||!account||mode==="loading"||mode==="error")return;
+  if(mode==="cloud"&&!navigator.onLine)return;
+  const token=epoch,id=account;
+  const next=transition(state,action,time(),action==="start"||action==="break"?settings():{});
+  if(next===state)return;
+  if(mode==="local"){state=next;dirty=false;persist();syncInputs();render();notifyLocal(next);return;}
+  busy=true;render();
+  try{
+    const {data,error}=await db.from("deep_work_state").update({data:next,revision:revision+1}).eq("user_id",id).eq("revision",revision).select("data,revision").maybeSingle();
+    if(token!==epoch)return;if(error)throw error;
+    if(data){dirty=false;adopt(data);db.functions.invoke("weather-push",{body:{action:"deep-work-notify"}}).catch(()=>{});}
+  }catch{if(token===epoch)$("dw-status").textContent="Не удалось сохранить";}
+  finally{if(token===epoch){busy=false;render();refresh();}}
+}
+function accountChanged(id){
+  if(id===account)return;epoch++;account=id;busy=false;dirty=false;revision=0;mode=id?"loading":"error";state=id?local():fresh();syncInputs();render();if(id)refresh();
+}
+db.auth.onAuthStateChange((_,s)=>{setTimeout(()=>accountChanged(s?.user.id||null),0);});
+db.auth.getSession().then(({data})=>accountChanged(data.session?.user.id||null)).catch(()=>{});
+for(const [id,action] of [["dw-start","start"],["dw-pause","pause"],["dw-rest","break"],["dw-reset","reset"]])$(id).addEventListener("click",()=>act(action));
+for(const id of ["dw-focus","dw-break","dw-category"])$(id).addEventListener("input",()=>{dirty=true;render();});
+$("dw-preset").addEventListener("change",()=>{if($("dw-preset").value)$("dw-focus").value=$("dw-preset").value;dirty=true;render();});
+$("dw-period").addEventListener("change",()=>{period=$("dw-period").value;render();});
+$("dw-stats").addEventListener("toggle",render);
+window.addEventListener("storage",e=>{if(account&&mode==="local"&&e.key===key()){state=local();syncInputs();render();}});
+window.addEventListener("online",refresh);window.addEventListener("focus",refresh);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){refresh();render();}});
+setInterval(()=>{render();if((state.phase==="focus"||state.phase==="break")&&state.endsAt<=time())act("tick");},250);
+setInterval(()=>{if(!document.hidden)refresh();},4000);
+syncInputs();render();
+// Reachability: only the home screen and coarse-pointer phones, with a threshold.
+const phone=matchMedia("(max-width:700px) and (pointer:coarse)");
+let touch=null,offset=0;
+function move(px){offset=Math.max(0,Math.min(innerHeight*.38,px));home.style.setProperty("--eq-reach",offset+"px");home.classList.toggle("eq-reach-active",offset>0);}
+function closeReach(){touch=null;move(0);}
+document.addEventListener("touchstart",e=>{
+  touch=null;if(!phone.matches||!home.getClientRects().length||home.classList.contains("eq-order-edit")||e.touches.length!==1||scrollY>3||!home.contains(e.target)||e.target.closest("textarea,select,button,input,a,details"))return;
+  const t=e.touches[0];touch={x:t.clientX,y:t.clientY,from:offset,drag:false};
+},{passive:true});
+document.addEventListener("touchmove",e=>{
+  if(!touch||e.touches.length!==1)return;
+  const t=e.touches[0],dx=t.clientX-touch.x,dy=t.clientY-touch.y;
+  if(!touch.drag){if(Math.abs(dx)>Math.abs(dy)||dy<0&&!offset){touch=null;return;}if(Math.abs(dy)<14)return;touch.drag=true;}
+  if(e.cancelable)e.preventDefault();move(touch.from+dy*.85);
+},{passive:false});
+document.addEventListener("touchend",()=>{if(touch?.drag)move(offset>60?innerHeight*.32:0);touch=null;},{passive:true});
+document.addEventListener("touchcancel",closeReach,{passive:true});
+home.addEventListener("change",e=>{if(e.target.matches('input[name="emotion"]'))closeReach();});
+window.addEventListener("scroll",()=>{if(scrollY>30&&!touch&&offset)closeReach();},{passive:true});
+phone.addEventListener("change",closeReach);
+new MutationObserver(()=>{if(!home.getClientRects().length)closeReach();}).observe(home,{attributes:true,attributeFilter:["hidden","style"]});
