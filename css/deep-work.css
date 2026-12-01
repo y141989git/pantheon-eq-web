@@ -24,3 +24,10 @@
  #deep-work-card .dw-main button{flex-basis:36px;height:36px}
 }
 @media(max-width:370px){#deep-work-card #dw-phase{display:none}#deep-work-card #dw-clock{margin-right:auto}}
+
+#deep-work-card #dw-settings{position:relative;flex:0 0 auto}
+#deep-work-card #dw-settings>summary{list-style:none;padding:4px 8px;border:1px solid var(--line);border-radius:7px;background:var(--soft);font-size:15px;line-height:1.2}
+#deep-work-card #dw-settings>summary::-webkit-details-marker{display:none}
+#deep-work-card .dw-settings-content{position:absolute;right:0;top:calc(100% + 5px);z-index:20;display:grid;gap:8px;min-width:170px;padding:10px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 5px 16px #0002}
+#deep-work-card .dw-settings-content label{justify-content:space-between}
+#deep-work-card #dw-reset{font-size:12px}
