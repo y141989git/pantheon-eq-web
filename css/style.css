@@ -2167,3 +2167,8 @@ html[data-theme="dark"] #site-chinese-card::before{opacity:.18;}
 :is(.daily-thought,.chinese-daily,.humor-daily,.pmp-daily,.work-daily) p{margin-block:5px;}
 :is(#daily-hanzi,#daily-pinyin,#daily-translation,#site-hanzi,#site-pinyin,#site-translation,#thought-text,#humor-text,#pmp-english,#pmp-russian,#work-text,#interesting-text){margin-block:5px!important;}
 :is(.daily-thought,.chinese-daily,.humor-daily,.pmp-daily,.work-daily) p:last-child{margin-bottom:0!important;}
+
+/* V0.9.38 diary tabs */
+#diary-tabs:not([hidden]){display:flex;gap:6px;padding:5px;background:var(--panel);border:1px solid var(--line);border-radius:16px;margin:12px 0;}
+#diary-tabs button{flex:1;border-radius:12px;padding:10px;font-weight:600;}
+#diary-tabs button[aria-pressed="true"]{background:var(--accent);color:white;}
