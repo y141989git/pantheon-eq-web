@@ -2324,3 +2324,6 @@ html body #relax-playlist .relax-track{display:grid!important;grid-template-colu
 
 /* 144 temporary home icon beside floating controls */
 #back-home-float{position:fixed;right:auto;bottom:auto;width:42px;height:42px;min-width:42px;padding:0!important;display:grid;place-items:center;border-radius:50%;z-index:1002;}#back-home-float[hidden]{display:none!important;}
+
+/* 145 compact Google search in news heading */
+#personal-news .daily-heading #news-google-search{flex:1;min-width:0;margin:0;padding:0;display:flex;}#news-google-search input{box-sizing:border-box;width:100%;min-width:0;height:34px;padding:5px 10px;margin:0;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text);font-size:16px;line-height:1.2;}#news-google-search input::placeholder{color:var(--muted);}#personal-news #news-refresh{flex-shrink:0;}
