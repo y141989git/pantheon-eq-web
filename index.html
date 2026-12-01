@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pantheon EQ</title>
 <link rel="stylesheet"
- href="css/style.css?v=0937">
+ href="css/style.css?v=0938">
 <link rel="manifest" href="manifest.webmanifest">
 </head>
 <body>
@@ -85,8 +85,8 @@
 <button id="compact-menu" type="button" aria-label="Меню" aria-expanded="false">☰</button><div hidden class="eq-navigation" role="group"
      aria-label="Разделы сайта">
   <button type="button" data-page="home">⌂<span>Главная</span></button>
-  <button type="button" data-page="history">▤<span>Записи</span></button>
-  <button type="button" data-page="statistics">▥<span>Статистика</span></button>
+  <button type="button" data-page="history">▤<span>Дневник</span></button>
+
 <button type="button" data-page="projects">▣<span>Проекты</span></button>
 <button type="button" data-page="phrases">💬<span>Фразы</span></button>
 <button type="button" data-page="trends">📊<span>Тренды</span></button>
@@ -175,6 +175,7 @@
 
 </section>
 
+<div id="diary-tabs" hidden aria-label="Разделы дневника"><button type="button" data-diary-tab="history" aria-pressed="true">Записи</button><button type="button" data-diary-tab="statistics" aria-pressed="false">Статистика</button></div>
 <section class="panel" id="calendar">
   <span class="eyebrow">КАЛЕНДАРЬ</span>
   <h2>📅 Эмоции · 11.2026</h2>
@@ -881,7 +882,7 @@
 </section>
 
 <div class="account-bar bottom-account">
-  <small id="sync-status">Подключение...</small><small class="footer-version">V0.9.37</small>
+  <small id="sync-status">Подключение...</small><small class="footer-version">V0.9.38</small>
   <button id="logout" class="theme">↪</button>
 </div>
 
@@ -949,15 +950,15 @@
     aria-label="Меню" aria-expanded="false">☰</button>
 </div>
 
-<script src="js/interface.js?v=0937"></script><script type="module" src="js/cloud.js?v=0937"></script>
-<script defer src="js/daily.js?v=0937"></script>
-<script defer src="js/site-chinese.js?v=0937"></script>
-<script type="module" src="js/finance.js?v=0937"></script>
-<script defer src="js/news.js?v=0937"></script>
-<script defer src="js/trends.js?v=0937"></script>
-<script defer src="js/facts.js?v=0937"></script>
-<script defer src="js/dashboard-order.js?v=0937"></script>
-<script defer src="js/release-history.js?v=0937"></script>
-<script type="module" src="js/weather-push.js?v=0937"></script>
+<script src="js/interface.js?v=0938"></script><script type="module" src="js/cloud.js?v=0938"></script>
+<script defer src="js/daily.js?v=0938"></script>
+<script defer src="js/site-chinese.js?v=0938"></script>
+<script type="module" src="js/finance.js?v=0938"></script>
+<script defer src="js/news.js?v=0938"></script>
+<script defer src="js/trends.js?v=0938"></script>
+<script defer src="js/facts.js?v=0938"></script>
+<script defer src="js/dashboard-order.js?v=0938"></script>
+<script defer src="js/release-history.js?v=0938"></script>
+<script type="module" src="js/weather-push.js?v=0938"></script>
 </body>
 </html>
