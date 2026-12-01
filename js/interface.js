@@ -642,7 +642,7 @@ document.getElementById("situation")
    return b && navigation.contains(b) && !navigation.hidden ? b : null;
  };
  compact.addEventListener("pointerdown", e => {
-   if (e.pointerType === "mouse" || !e.isPrimary || gesture) return;
+   if (!e.isPrimary || gesture || e.button !== 0) return;
    gesture = {id:e.pointerId,x:e.clientX,y:e.clientY,wasOpen:!navigation.hidden,moved:false,target:null};
    compact.setPointerCapture(e.pointerId);
    setOpen(true);
