@@ -6,14 +6,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pantheon EQ</title>
 <link rel="stylesheet"
- href="css/style.css?v=149">
-<link rel="stylesheet" href="css/deep-work.css?v=149">
-<link rel="manifest" href="manifest.webmanifest?v=149">
+ href="css/style.css?v=150">
+<link rel="stylesheet" href="css/deep-work.css?v=150">
+<link rel="manifest" href="manifest.webmanifest?v=150">
 </head>
 <body>
 <header>
   <button type="button" class="brand" id="brand-home" aria-label="Сменить оформление или вернуться на главную" title="Сменить цвет оформления">
-    <span class="ys-mark" aria-label="YS"><svg viewBox="0 0 88 48" aria-hidden="true"><path d="M12 9L28 26L44 9M28 26V39M74 12C68 6 51 7 51 18C51 29 75 20 75 32C75 43 56 43 49 36" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-version" aria-label="Версия 149">149</span>
+    <span class="ys-mark" aria-label="YS"><svg viewBox="0 0 88 48" aria-hidden="true"><path d="M12 9L28 26L44 9M28 26V39M74 12C68 6 51 7 51 18C51 29 75 20 75 32C75 43 56 43 49 36" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-version" aria-label="Версия 150">150</span>
   </button>
 
 <button type="button" id="header-motivation" title="Следующая мотивационная фраза" aria-label="Следующая мотивационная фраза"></button><div class="header-actions">
@@ -101,7 +101,7 @@
 <button type="button" data-page="history">▤<span>Дневник</span></button>
 <button type="button" data-page="coffee">☕<span>Кофе</span></button>
 <button type="button" data-page="favorites">★<span>Избранное</span></button>
-<button type="button" data-page="appearance">◈<span>Настройки <small class="menu-version">149</small></span></button>
+<button type="button" data-page="appearance">◈<span>Настройки <small class="menu-version">150</small></span></button>
 <span class="nav-section-divider" aria-hidden="true"></span>
 <button type="button" data-page="home">⌂<span>Главная</span></button>
 <button type="button" data-page="projects">▣<span>Проекты</span></button>
@@ -798,16 +798,30 @@
  </div>
 </section>
 
-<section id="deep-work-card" aria-label="Deep Work">
-  <div class="dw-line dw-head"><strong>◷ DEEP WORK</strong><span id="dw-today">0 сесс. · 0 мин</span></div>
-  <div class="dw-line dw-main"><output id="dw-clock" aria-label="Осталось времени">40:00</output><span id="dw-phase">Концентрация</span>
-    <button id="dw-start" type="button" aria-label="Старт" title="Старт">▶</button><button id="dw-pause" type="button" aria-label="Пауза" title="Пауза">Ⅱ</button><button id="dw-rest" type="button" aria-label="Перерыв" title="Перерыв">☕</button>
+<section id="deep-work-card" class="dw-surface" aria-label="Deep Work">
+  <div id="dw-controls">
+    <div class="dw-line dw-head"><strong>◷ DEEP WORK</strong><span id="dw-today">0 сесс. · 0 мин</span></div>
+    <div class="dw-categories" role="group" aria-label="Направление концентрации">
+      <button type="button" class="dw-tile" data-category="Китайский" aria-pressed="true"><span aria-hidden="true">汉</span><small>Китайский</small></button>
+      <button type="button" class="dw-tile" data-category="PMP" aria-pressed="false"><span aria-hidden="true">▣</span><small>PMP</small></button>
+      <button type="button" class="dw-tile" data-category="Работа" aria-pressed="false"><span aria-hidden="true">▤</span><small>Работа</small></button>
+      <button type="button" class="dw-tile" data-category="Программирование" aria-pressed="false"><span aria-hidden="true">&lt;/&gt;</span><small>Вайбкод</small></button>
+    </div>
+    <input id="dw-category" type="hidden" value="Китайский">
+    <div class="dw-line dw-main">
+      <div class="dw-time"><output id="dw-clock" aria-label="Осталось времени">40:00</output><span id="dw-phase">Концентрация</span></div>
+      <button id="dw-start" type="button" aria-label="Старт" title="Старт">▶</button>
+      <button id="dw-pause" type="button" aria-label="Пауза" title="Пауза">Ⅱ</button>
+      <button id="dw-rest" type="button" aria-label="Перерыв" title="Перерыв">☕</button>
+      <button id="dw-reset" type="button" aria-label="Сбросить таймер" title="Сбросить таймер">↺</button>
+    </div>
+    <progress id="dw-progress" max="100" value="0" aria-label="Прогресс"></progress>
+    <div class="dw-line dw-foot">
+      <span id="dw-status">Подключение…</span>
+      <details id="dw-stats"><summary>Статистика</summary><select id="dw-period" aria-label="Период статистики"><option value="day">День</option><option value="week">Неделя</option><option value="month">Месяц</option></select><div id="dw-stats-list"></div></details>
+      <details id="dw-settings"><summary aria-label="Настройки таймера" title="Настройки таймера">⚙</summary><div class="dw-settings-content"><label>Интервал <select id="dw-preset" aria-label="Готовые интервалы"><option value="">Выбрать</option><option value="25">25 мин</option><option value="40">40 мин</option><option value="50">50 мин</option><option value="90">90 мин</option></select></label><label>Работа, мин <input id="dw-focus" type="number" min="1" max="180" inputmode="numeric" value="40" aria-label="Минуты концентрации"></label><label>Отдых, мин <input id="dw-break" type="number" min="1" max="60" inputmode="numeric" value="10" aria-label="Минуты отдыха"></label></div></details>
+    </div>
   </div>
-  <div class="dw-line dw-options"><select id="dw-category" aria-label="Направление"><option>Китайский</option><option>PMP</option><option>Работа</option><option>Программирование</option><option>Другое</option></select>
-    <select id="dw-preset" aria-label="Готовые интервалы"><option value="">Интервал</option><option value="25">25 мин</option><option value="40">40 мин</option><option value="50">50 мин</option><option value="90">90 мин</option></select>
-    <details id="dw-settings"><summary aria-label="Настройки таймера" title="Настройки таймера">⚙</summary><div class="dw-settings-content"><label>Работа, мин <input id="dw-focus" type="number" min="1" max="180" inputmode="numeric" value="40" aria-label="Минуты концентрации"></label><label>Отдых, мин <input id="dw-break" type="number" min="1" max="60" inputmode="numeric" value="10" aria-label="Минуты отдыха"></label><button id="dw-reset" type="button">■ Сбросить таймер</button></div></details></div>
-  <progress id="dw-progress" max="100" value="0" aria-label="Прогресс"></progress>
-  <div class="dw-line dw-foot"><span id="dw-status">Подключение…</span><details id="dw-stats"><summary>Статистика</summary><select id="dw-period" aria-label="Период статистики"><option value="day">День</option><option value="week">Неделя</option><option value="month">Месяц</option></select><div id="dw-stats-list"></div></details></div>
 </section>
 <section id="personal-news"><div class="daily-heading"><form id="news-google-search" action="https://www.google.com/search" method="get" target="_blank" rel="noopener"><input type="search" name="q" placeholder="Поиск в Google" aria-label="Поиск в Google" enterkeyhint="search" autocomplete="off" required></form><button type="button" id="news-refresh" aria-label="Загрузить последнюю подборку">↻</button></div><div id="news-items"></div><small id="news-status">Загрузка…</small></section>
 <section id="finance-card" class="finance-card" hidden>
@@ -919,7 +933,7 @@
 </section>
 
 <div class="account-bar bottom-account">
-  <small id="sync-status">Подключение...</small><small class="footer-version">149</small>
+  <small id="sync-status">Подключение...</small><small class="footer-version">150</small>
   <button id="logout" class="theme">↪</button>
 </div>
 
@@ -968,6 +982,13 @@
         <span class="project-arrow">↗</span>
     </a>
 </section>
+<div id="dw-floating" hidden>
+  <div id="dw-float-panel" class="dw-surface" hidden role="region" aria-label="Управление Deep Work"></div>
+  <button id="dw-float-toggle" type="button" aria-controls="dw-float-panel" aria-expanded="false" aria-label="Открыть управление таймером">
+    <span class="dw-float-dot" aria-hidden="true"></span><span id="dw-float-category">Китайский</span><span id="dw-float-clock">40:00</span><span id="dw-float-chevron" aria-hidden="true">⌃</span>
+    <span id="dw-float-progress" aria-hidden="true"></span>
+  </button>
+</div>
 </main>
 
 
@@ -987,17 +1008,17 @@
     aria-label="Меню" aria-expanded="false">☰</button>
 </div>
 
-<script src="js/interface.js?v=149"></script><script type="module" id="auth-module" src="js/cloud.js?v=149"></script>
-<script defer src="js/daily.js?v=149"></script>
-<script defer src="js/site-chinese.js?v=149"></script>
-<script type="module" src="js/finance.js?v=149"></script>
-<script defer src="js/news.js?v=149"></script>
-<script defer src="js/relax.js?v=149"></script>
-<script defer src="js/trends.js?v=149"></script>
-<script defer src="js/facts.js?v=149"></script>
-<script defer src="js/dashboard-order.js?v=149"></script>
-<script defer src="js/release-history.js?v=149"></script>
-<script type="module" src="js/weather-push.js?v=149"></script>
-<script type="module" src="js/deep-work.js?v=149"></script>
+<script src="js/interface.js?v=150"></script><script type="module" id="auth-module" src="js/cloud.js?v=150"></script>
+<script defer src="js/daily.js?v=150"></script>
+<script defer src="js/site-chinese.js?v=150"></script>
+<script type="module" src="js/finance.js?v=150"></script>
+<script defer src="js/news.js?v=150"></script>
+<script defer src="js/relax.js?v=150"></script>
+<script defer src="js/trends.js?v=150"></script>
+<script defer src="js/facts.js?v=150"></script>
+<script defer src="js/dashboard-order.js?v=150"></script>
+<script defer src="js/release-history.js?v=150"></script>
+<script type="module" src="js/weather-push.js?v=150"></script>
+<script type="module" src="js/deep-work.js?v=150"></script>
 </body>
 </html>
