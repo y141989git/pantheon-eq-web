@@ -1,6 +1,10 @@
 import json, urllib.request, urllib.parse, xml.etree.ElementTree as ET, datetime, pathlib, concurrent.futures
 queries=[("lng","international LNG market when:3d","en-US","US","US:en",1),("oilgas","international oil gas industry when:3d","en-US","US","US:en",1),("china-russia","Россия Китай сотрудничество when:3d","ru","RU","RU:ru",1),("china-kazakhstan","Казахстан Китай сотрудничество when:3d","ru","RU","RU:ru",1),("ai","AI models releases research OpenAI Anthropic Google when:3d","en-US","US","US:en",1),("gadgets","smartphones laptops tablets new devices when:3d","en-US","US","US:en",1),("tips","ChatGPT AI productivity tips OR macOS Windows Android how to when:7d","en-US","US","US:en",1)]
-from googlenewsdecoder import gnewsdecoder
+try:
+    from googlenewsdecoder import gnewsdecoder
+except ImportError:
+    gnewsdecoder = None
+import time
 from html.parser import HTMLParser
 
 class ExcerptParser(HTMLParser):
@@ -25,7 +29,14 @@ def fetch(q):
     cat,term,hl,gl,ceid,count=q
     url="https://news.google.com/rss/search?"+urllib.parse.urlencode(dict(q=term,hl=hl,gl=gl,ceid=ceid))
     req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0"})
-    with urllib.request.urlopen(req,timeout=20) as r: root=ET.fromstring(r.read())
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req,timeout=20) as r: root=ET.fromstring(r.read())
+            break
+        except Exception as e:
+            print(cat, str(e), flush=True)
+            if attempt == 2: return []
+            time.sleep(2**attempt)
     out=[]
     for item in root.findall("./channel/item"):
         title=item.findtext("title","")
@@ -33,7 +44,7 @@ def fetch(q):
         source=item.find("source")
         if not title or not link.startswith("https://"): continue
         try:
-            decoded=gnewsdecoder(link, interval=0)
+            decoded=gnewsdecoder(link, interval=0) if gnewsdecoder else {}
             direct=decoded.get("decoded_url","") if decoded.get("status") else ""
             if direct.startswith("https://") and urllib.parse.urlparse(direct).hostname not in ("news.google.com","www.google.com","google.com"):
                 link=direct
@@ -50,5 +61,14 @@ def fetch(q):
 with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
     groups=list(pool.map(fetch,queries))
 items=[x for group in groups for x in group]
-if len(items)!=7: raise RuntimeError("Incomplete feed; preserving previous snapshot")
+old = {}
+try:
+    old = {x["category"]:x for x in json.loads(pathlib.Path("news.json").read_text(encoding="utf-8"))["items"]}
+except Exception:
+    pass
+fresh = {x["category"]:x for x in items}
+if not fresh: raise RuntimeError("No fresh feeds; preserving previous snapshot")
+items = [fresh.get(q[0],old.get(q[0])) for q in queries]
+items = [x for x in items if x]
+print("Fresh categories:", len(fresh), "Total:", len(items), flush=True)
 pathlib.Path("news.json").write_text(json.dumps(dict(updated=datetime.datetime.now(datetime.timezone.utc).isoformat(),items=items),ensure_ascii=False),encoding="utf-8")
