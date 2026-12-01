@@ -2245,3 +2245,6 @@ html[data-palette="iris"][data-theme="dark"]{--bg:hsl(265 38% 12%);--gradient-en
 html[data-theme="light"]{--bg-glow:color-mix(in srgb,var(--bg) 55%,white);--bg-mid:color-mix(in srgb,var(--bg) 83%,var(--accent));--bg-shade:color-mix(in srgb,var(--bg) 66%,var(--accent));}
 html[data-theme="dark"]{--bg-glow:color-mix(in srgb,var(--bg) 77%,var(--accent));--bg-mid:color-mix(in srgb,var(--bg) 92%,var(--accent));--bg-shade:color-mix(in srgb,var(--bg) 70%,black);}
 html:not([data-flash]) body,html[data-flash=""] body{background-color:var(--bg);background-image:radial-gradient(ellipse at 12% 8%,var(--bg-glow) 0%,transparent 58%),radial-gradient(ellipse at 90% 72%,var(--bg-shade) 0%,transparent 62%),linear-gradient(145deg,var(--bg-glow),var(--bg-mid) 48%,var(--bg-shade));background-attachment:fixed;background-repeat:no-repeat;background-size:cover;}
+
+/* v9.63 compact phrase cards */
+.daily-thought,.chinese-daily,.humor-daily,.pmp-daily,.work-daily{padding-block:8px!important;margin-block:6px!important;}.daily-heading{ } :is(.daily-thought,.chinese-daily,.humor-daily,.pmp-daily,.work-daily) .daily-heading{margin-bottom:3px;} :is(#daily-hanzi,#daily-pinyin,#daily-translation,#site-hanzi,#site-pinyin,#site-translation,#thought-text,#humor-text,#pmp-english,#pmp-russian,#work-text,#interesting-text){line-height:1.25!important;margin-block:3px!important;}
