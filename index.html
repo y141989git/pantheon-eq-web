@@ -6,13 +6,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pantheon EQ</title>
 <link rel="stylesheet"
- href="css/style.css?v=117">
+ href="css/style.css?v=118">
 <link rel="manifest" href="manifest.webmanifest">
 </head>
 <body>
 <header>
   <button type="button" class="brand" id="brand-home" aria-label="На главную страницу">
-    <span class="ys-mark" aria-label="YS"><svg viewBox="0 0 88 48" aria-hidden="true"><path d="M12 9L28 26L44 9M28 26V39M74 12C68 6 51 7 51 18C51 29 75 20 75 32C75 43 56 43 49 36" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-version" aria-label="Версия 117">117</span>
+    <span class="ys-mark" aria-label="YS"><svg viewBox="0 0 88 48" aria-hidden="true"><path d="M12 9L28 26L44 9M28 26V39M74 12C68 6 51 7 51 18C51 29 75 20 75 32C75 43 56 43 49 36" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-version" aria-label="Версия 118">118</span>
   </button>
 
 <div class="header-actions">
@@ -105,7 +105,7 @@
 <button type="button" data-page="news">📰<span>Новости</span></button>
 <button type="button" data-page="finance" hidden>💰<span>Финансы</span></button>
 <button type="button" data-page="apps">▦<span>Приложения</span></button>
-<button type="button" data-page="favorites">★<span>Избранное</span></button><button type="button" data-page="coffee">☕<span>Кофе</span></button><button type="button" data-page="appearance">◈<span>Настройки <small class="menu-version">117</small></span></button>
+<button type="button" data-page="favorites">★<span>Избранное</span></button><button type="button" data-page="coffee">☕<span>Кофе</span></button><button type="button" data-page="appearance">◈<span>Настройки <small class="menu-version">118</small></span></button>
 
 </div>
 
@@ -843,7 +843,7 @@
 
 
 
-<button type="button" id="back-home-float" hidden aria-label="Вернуться на главную">← <span>На главную</span></button><section class="panel" id="favorites-page" hidden><h2>★ Избранные фразы</h2><div id="favorites-list"></div></section><section class="panel" id="coffee-page" hidden><h2>☕ Расходы на кофе</h2><div class="coffee-summary"><small>Потрачено за месяц</small><strong id="coffee-month">0 ₽</strong><span id="coffee-count"></span><small id="coffee-all"></small></div><p>Стоимость чашки</p><output id="coffee-price">100 ₽</output><div class="coffee-price"><div class="coffee-step"><button id="coffee-minus100" aria-label="Минус 100 рублей">−</button><strong>100</strong><button id="coffee-plus100" aria-label="Плюс 100 рублей">+</button></div><div class="coffee-step"><button id="coffee-minus" aria-label="Минус 10 рублей">−</button><strong>10</strong><button id="coffee-plus" aria-label="Плюс 10 рублей">+</button></div></div><button type="button" id="coffee-add">☕ Добавить покупку</button><button type="button" id="coffee-undo">Отменить последнюю покупку</button><h3>История покупок</h3><div id="coffee-history"></div><h3>Расходы по дням за месяц</h3><div id="coffee-chart" class="coffee-chart"></div><small id="coffee-status" role="status"></small></section><section class="panel" id="appearance" hidden><details class="release-history" id="relax-credit"><summary>🎵 Список музыкальных треков <span id="relax-count"></span></summary><p class="muted">Звуки природы. Нажмите на запись для воспроизведения.</p><div id="relax-playlist"></div><p class="muted" id="relax-list-status" role="status"></p></details>
+<button type="button" id="back-home-float" hidden aria-label="Вернуться на главную">← <span>На главную</span></button><section class="panel" id="favorites-page" hidden><h2>★ Избранные фразы</h2><small id="favorites-status" role="status"></small><div id="favorites-list"></div></section><section class="panel" id="coffee-page" hidden><h2>☕ Расходы на кофе</h2><div class="coffee-summary"><small>Потрачено за месяц</small><strong id="coffee-month">0 ₽</strong><span id="coffee-count"></span><small id="coffee-all"></small></div><p>Стоимость чашки</p><output id="coffee-price">100 ₽</output><div class="coffee-price"><div class="coffee-step"><button id="coffee-minus100" aria-label="Минус 100 рублей">−</button><strong>100</strong><button id="coffee-plus100" aria-label="Плюс 100 рублей">+</button></div><div class="coffee-step"><button id="coffee-minus" aria-label="Минус 10 рублей">−</button><strong>10</strong><button id="coffee-plus" aria-label="Плюс 10 рублей">+</button></div></div><button type="button" id="coffee-add">☕ Добавить покупку</button><button type="button" id="coffee-undo">Отменить последнюю покупку</button><h3>История покупок</h3><div id="coffee-history"></div><h3>Расходы по дням за месяц</h3><div id="coffee-chart" class="coffee-chart"></div><small id="coffee-status" role="status"></small></section><section class="panel" id="appearance" hidden><details class="release-history" id="relax-credit"><summary>🎵 Список музыкальных треков <span id="relax-count"></span></summary><p class="muted">Звуки природы. Нажмите на запись для воспроизведения.</p><div id="relax-playlist"></div><p class="muted" id="relax-list-status" role="status"></p></details>
   <h2>Настройки</h2>
   <h3>Цветовая гамма</h3>
   <div class="palette-grid">
@@ -907,7 +907,7 @@
 </section>
 
 <div class="account-bar bottom-account">
-  <small id="sync-status">Подключение...</small><small class="footer-version">117</small>
+  <small id="sync-status">Подключение...</small><small class="footer-version">118</small>
   <button id="logout" class="theme">↪</button>
 </div>
 
@@ -975,16 +975,16 @@
     aria-label="Меню" aria-expanded="false">☰</button>
 </div>
 
-<script src="js/interface.js?v=117"></script><script type="module" src="js/cloud.js?v=117"></script>
-<script defer src="js/daily.js?v=117"></script>
-<script defer src="js/site-chinese.js?v=117"></script>
-<script type="module" src="js/finance.js?v=117"></script>
-<script defer src="js/news.js?v=117"></script>
-<script defer src="js/relax.js?v=117"></script>
-<script defer src="js/trends.js?v=117"></script>
-<script defer src="js/facts.js?v=117"></script>
-<script defer src="js/dashboard-order.js?v=117"></script>
-<script defer src="js/release-history.js?v=117"></script>
-<script type="module" src="js/weather-push.js?v=117"></script>
+<script src="js/interface.js?v=118"></script><script type="module" src="js/cloud.js?v=118"></script>
+<script defer src="js/daily.js?v=118"></script>
+<script defer src="js/site-chinese.js?v=118"></script>
+<script type="module" src="js/finance.js?v=118"></script>
+<script defer src="js/news.js?v=118"></script>
+<script defer src="js/relax.js?v=118"></script>
+<script defer src="js/trends.js?v=118"></script>
+<script defer src="js/facts.js?v=118"></script>
+<script defer src="js/dashboard-order.js?v=118"></script>
+<script defer src="js/release-history.js?v=118"></script>
+<script type="module" src="js/weather-push.js?v=118"></script>
 </body>
 </html>
