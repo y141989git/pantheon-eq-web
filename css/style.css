@@ -2273,3 +2273,6 @@ body>header #brand-home{position:relative;overflow:visible;margin-right:19px;}#b
 
 /* 117 version visible inside header logo footprint */
 #brand-home{position:relative!important;overflow:visible!important;gap:0!important;margin-right:0!important;}#brand-home > .brand-version{display:block!important;visibility:visible!important;opacity:1!important;position:absolute!important;left:auto!important;right:0!important;top:auto!important;bottom:0!important;transform:none!important;z-index:5!important;background:var(--panel)!important;color:var(--text)!important;border:1px solid var(--line)!important;border-radius:5px;padding:1px 3px!important;font-size:9px!important;font-weight:700!important;line-height:1.15!important;letter-spacing:0!important;white-space:nowrap!important;pointer-events:none;}
+
+/* 118 version beside logo, in normal layout */
+#brand-home{display:flex!important;align-items:flex-end!important;gap:2px!important;flex-shrink:0!important;width:auto!important;}#brand-home > .brand-version{position:static!important;display:block!important;flex:none!important;align-self:flex-end!important;margin:0 0 2px 0!important;background:transparent!important;border:0!important;padding:0!important;font-size:10px!important;color:var(--text)!important;}
