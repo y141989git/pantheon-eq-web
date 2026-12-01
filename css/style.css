@@ -2135,3 +2135,12 @@ html[data-theme="dark"] .finance-bank-colored{color:color-mix(in srgb,var(--bank
 #finance-accounts>p,#finance-accounts>small{grid-column:1/-1;text-align:left;}
 @media(max-width:480px){#finance-accounts{padding:0 8px 8px;column-gap:8px;}#finance-accounts .finance-account-row{font-size:min(.82rem,3.8vw);padding:8px 0;}#finance-accounts .finance-account-head{font-size:min(.7rem,3.4vw);}}
 @supports not (grid-template-columns:subgrid){#finance-accounts{display:block;}#finance-accounts .finance-account-row{grid-template-columns:minmax(0,1fr) minmax(0,25%) minmax(0,43%);}}
+
+/* V0.9.31 — Chinese on site */
+#site-chinese-card{cursor:pointer;border-color:color-mix(in srgb,var(--accent) 45%,var(--line));}
+#site-chinese-card .daily-heading small{white-space:normal;line-height:1.45;min-width:0;}
+#site-chinese-card .daily-heading button{flex:none;}
+#site-hanzi{font-size:1.85rem;font-weight:600;line-height:1.55;margin:10px 0;overflow-wrap:anywhere;text-align:left;}
+#site-pinyin{font-size:1.08rem;line-height:1.55;margin:8px 0;overflow-wrap:anywhere;color:var(--accent);text-align:left;}
+#site-translation{font-size:1.15rem;font-weight:600;line-height:1.5;color:#193c70;margin:10px 0 0;text-align:left;}
+html[data-theme="dark"] #site-translation{color:#a9c8ff;}
