@@ -157,6 +157,7 @@ document.querySelectorAll("[data-page]").forEach(button => {
 });
 
 openEqPage("home", false);
+document.getElementById("diary-shortcut")?.addEventListener("click",()=>openEqPage("history"));
 document.getElementById("brand-home")?.addEventListener("click",()=>{
  if(document.getElementById("private-content").hidden)return;
  openEqPage("home");
