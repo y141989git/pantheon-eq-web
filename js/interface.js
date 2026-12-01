@@ -5,8 +5,8 @@ let themeMode = "auto";
 try { themeMode = localStorage.getItem("eq-theme-mode") || "auto"; } catch {}
 if (!["auto","light","dark"].includes(themeMode)) themeMode = "auto";
 function updateThemeIcon() {
-    theme.textContent = themeMode === "auto" ? "◐" : root.dataset.theme === "dark" ? "☀" : "☾";
-    theme.title = "Тема: " + ({auto:"системная",light:"светлая",dark:"тёмная"}[themeMode]);
+    theme.textContent = themeMode === "auto" ? "◐" : root.dataset.theme === "dark" ? "☾" : "☀";
+    theme.title = "Выбрать оформление · тема: " + ({auto:"системная",light:"светлая",dark:"тёмная"}[themeMode]);
     theme.setAttribute("aria-label",theme.title);
 }
 function applyThemeMode(mode) {
@@ -17,7 +17,21 @@ function applyThemeMode(mode) {
     updateThemeIcon();
     document.querySelectorAll("[data-eq-theme]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.eqTheme===mode)));
 }
-theme.addEventListener("click",()=>applyThemeMode(themeMode==="auto"?(systemTheme.matches?"light":"dark"):themeMode==="light"?"dark":"auto"));
+const themeOptions = document.getElementById("header-theme-options");
+function setThemeMenu(open) {
+    themeOptions.hidden = !open;
+    theme.setAttribute("aria-expanded", String(open));
+}
+theme.addEventListener("click",()=>setThemeMenu(themeOptions.hidden));
+themeOptions.addEventListener("click",event=>{
+    if(event.target.closest("button")) setThemeMenu(false);
+});
+document.addEventListener("click",event=>{
+    if(!event.target.closest("#header-theme-picker")) setThemeMenu(false);
+});
+document.addEventListener("keydown",event=>{
+    if(event.key==="Escape" && !themeOptions.hidden) {setThemeMenu(false);theme.focus();}
+});
 const onSystemTheme = ()=>{if(themeMode==="auto")applyThemeMode("auto");};
 if(systemTheme.addEventListener)systemTheme.addEventListener("change",onSystemTheme);
 else systemTheme.addListener(onSystemTheme);
@@ -328,7 +342,7 @@ document.querySelectorAll("[data-eq-theme]").forEach(b => {
     };
 });
 
-theme.addEventListener("click",applyAppearance);
+// Header and settings share the same appearance controls.
 
 document.getElementById("font-minus").onclick = () => {
     eqFont = Math.max(14,eqFont-2);
