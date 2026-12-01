@@ -53,7 +53,7 @@ function render(){
     $("dw-stats-list").replaceChildren(...categories.map(category=>{const list=rows.filter(x=>x.category===category),el=document.createElement("div");el.textContent=category+" · "+list.length+" сесс. · "+list.reduce((n,x)=>n+x.minutes,0)+" мин";return el;}));
   }
 }
-function adopt(row){state={...fresh(),...row.data};revision=row.revision;mode="cloud";persist();syncInputs();}
+function adopt(row){state={...fresh(),...row.data};revision=row.revision;mode="cloud";try{localStorage.setItem(key()+":mode","cloud");}catch{}persist();syncInputs();}
 function missing(e){return ["42P01","PGRST205"].includes(e?.code);}
 async function refresh(){
   if(!account||busy||!navigator.onLine)return;
@@ -61,7 +61,7 @@ async function refresh(){
   try{
     let {data,error}=await db.from("deep_work_state").select("data,revision").eq("user_id",id).maybeSingle();
     if(token!==epoch)return;
-    if(error){if(missing(error)){mode="local";state=local();syncInputs();return;}throw error;}
+    if(error){if(missing(error)){mode="local";try{localStorage.setItem(key()+":mode","local");}catch{}state=local();syncInputs();return;}throw error;}
     if(!data){
       const insert=await db.from("deep_work_state").insert({user_id:id,data:state,revision:0}).select("data,revision").single();
       if(token!==epoch)return;
@@ -91,13 +91,13 @@ async function act(action){
   finally{if(token===epoch){busy=false;render();refresh();}}
 }
 function accountChanged(id){
-  if(id===account)return;epoch++;account=id;busy=false;dirty=false;revision=0;mode=id?"loading":"error";state=id?local():fresh();syncInputs();render();if(id)refresh();
+  if(id===account)return;epoch++;account=id;busy=false;dirty=false;revision=0;mode=id?"loading":"error";if(id){try{if(localStorage.getItem(key()+":mode")==="local")mode="local";}catch{}}state=id?local():fresh();syncInputs();render();if(id)refresh();
 }
 db.auth.onAuthStateChange((_,s)=>{setTimeout(()=>accountChanged(s?.user.id||null),0);});
 db.auth.getSession().then(({data})=>accountChanged(data.session?.user.id||null)).catch(()=>{});
 for(const [id,action] of [["dw-start","start"],["dw-pause","pause"],["dw-rest","break"],["dw-reset","reset"]])$(id).addEventListener("click",()=>act(action));
 for(const id of ["dw-focus","dw-break","dw-category"])$(id).addEventListener("input",()=>{dirty=true;render();});
-$("dw-preset").addEventListener("change",()=>{if($("dw-preset").value)$("dw-focus").value=$("dw-preset").value;dirty=true;render();});
+$("dw-preset").addEventListener("change",()=>{if($("dw-preset").value)$("dw-focus").value=$("dw-preset").value;dirty=true;$("dw-settings").open=false;render();});
 $("dw-period").addEventListener("change",()=>{period=$("dw-period").value;render();});
 $("dw-stats").addEventListener("toggle",render);
 window.addEventListener("storage",e=>{if(account&&mode==="local"&&e.key===key()){state=local();syncInputs();render();}});
