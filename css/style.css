@@ -2315,3 +2315,6 @@ html body #relax-playlist .relax-track{display:grid!important;grid-template-colu
 
 /* 138 music page */
 #music-page .music-controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;}#music-page .music-controls button{flex:1;min-width:120px;}#music-page #relax-count{font-size:.8em;color:var(--muted);}#relax-bottom #relax-music-page{font-size:22px;}
+
+/* 140 desktop menu inset and compact home */
+@media (hover:hover) and (pointer:fine){html body #private-content #compact-menu{inset:auto 20px 20px auto!important;}html body #private-content .eq-navigation{inset:auto 20px 76px auto!important;}}
