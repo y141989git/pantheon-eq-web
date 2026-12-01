@@ -6,7 +6,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pantheon EQ</title>
 <link rel="stylesheet"
- href="css/style.css?v=0922">
+ href="css/style.css?v=0923">
+<link rel="manifest" href="manifest.webmanifest">
 </head>
 <body>
 <header>
@@ -830,11 +831,12 @@
 <p class="muted">Перемещай разделы вверх и вниз.</p>
 <div id="menu-order-list"></div>
 <button id="appearance-reset" type="button">Сбросить оформление</button>
+<details class="release-history"><summary>🔔 Уведомления</summary><div style="padding:14px"><label>Город прогноза<input id="push-city" placeholder="Например, Самара" maxlength="100"></label><label>Время<input id="push-time" type="time" value="07:50"></label><div class="appearance-row"><button type="button" id="push-enable">Включить / сохранить</button><button type="button" id="push-test">Проверить</button><button type="button" id="push-disable">Отключить</button></div><p id="push-status" role="status">Требуется подключение сервиса уведомлений.</p></div></details>
 <details class="release-history"><summary>📋 История изменений <small id="release-count"></small></summary><div class="release-table-wrap"><table><thead><tr><th>Версия</th><th>Дата</th><th>Изменение</th></tr></thead><tbody id="release-history-body"></tbody></table></div></details>
 </section>
 
 <div class="account-bar bottom-account">
-  <small id="sync-status">Подключение...</small><small class="footer-version">V0.9.22</small>
+  <small id="sync-status">Подключение...</small><small class="footer-version">V0.9.23</small>
   <button id="logout" class="theme">↪</button>
 </div>
 
@@ -902,13 +904,14 @@
     aria-label="Меню" aria-expanded="false">☰</button>
 </div>
 
-<script src="js/interface.js?v=0922"></script><script type="module" src="js/cloud.js?v=0922"></script>
-<script defer src="js/daily.js?v=0922"></script>
-<script type="module" src="js/finance.js?v=0922"></script>
-<script defer src="js/news.js?v=0922"></script>
-<script defer src="js/trends.js?v=0922"></script>
-<script defer src="js/facts.js?v=0922"></script>
-<script defer src="js/dashboard-order.js?v=0922"></script>
-<script defer src="js/release-history.js?v=0922"></script>
+<script src="js/interface.js?v=0923"></script><script type="module" src="js/cloud.js?v=0923"></script>
+<script defer src="js/daily.js?v=0923"></script>
+<script type="module" src="js/finance.js?v=0923"></script>
+<script defer src="js/news.js?v=0923"></script>
+<script defer src="js/trends.js?v=0923"></script>
+<script defer src="js/facts.js?v=0923"></script>
+<script defer src="js/dashboard-order.js?v=0923"></script>
+<script defer src="js/release-history.js?v=0923"></script>
+<script type="module" src="js/weather-push.js?v=0923"></script>
 </body>
 </html>
