@@ -647,7 +647,7 @@ document.getElementById("situation")
  };
  compact.addEventListener("pointerdown", e => {
    if (!e.isPrimary || gesture || e.button !== 0) return;
-   gesture = {id:e.pointerId,x:e.clientX,y:e.clientY,wasOpen:!navigation.hidden,moved:false,target:null};
+   gesture = {id:e.pointerId,x:e.clientX,y:e.clientY,wasOpen:!navigation.hidden,moved:false,target:null,started:performance.now()};
    compact.setPointerCapture(e.pointerId);
    setOpen(true);
  });
@@ -666,6 +666,7 @@ document.getElementById("situation")
    if (compact.hasPointerCapture(e.pointerId)) compact.releasePointerCapture(e.pointerId);
    if (cancelled) {setOpen(false);return;}
    if (target && g.moved) {setOpen(false);target.click();return;}
+   if (!g.moved && Math.hypot(e.clientX-g.x,e.clientY-g.y)<=8 && performance.now()-g.started>=650) {setOpen(false);openEqPage("home");window.scrollTo({top:0,behavior:"instant"});return;}
    setOpen(g.moved?false:!g.wasOpen);
  }
  compact.addEventListener("pointerup",e=>finish(e,false));
