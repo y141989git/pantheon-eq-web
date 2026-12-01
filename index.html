@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pantheon EQ</title>
 <link rel="stylesheet"
- href="css/style.css?v=0925">
+ href="css/style.css?v=0926">
 <link rel="manifest" href="manifest.webmanifest">
 </head>
 <body>
@@ -31,7 +31,34 @@
     </button>
     <button id="layout-toggle" type="button" hidden
        style="display:none"></button>
-<button id="theme" class="theme" type="button">☾</button>
+<div id="header-theme-picker">
+<button id="theme" class="theme" type="button" aria-expanded="false" aria-controls="header-theme-options">◐</button>
+<div id="header-theme-options" hidden aria-label="Оформление">
+<strong>Тема</strong>
+<div class="header-theme-grid">
+<button type="button" data-eq-theme="auto">◐ Автоматическая</button>
+<button type="button" data-eq-theme="light">☀ Дневная</button>
+<button type="button" data-eq-theme="dark">☾ Чёрная</button>
+</div>
+<strong>Цветовая гамма</strong>
+<div class="header-theme-grid header-palette-grid">
+<button data-palette="lavender" type="button">
+      <i style="background:#7865bf"></i>Лаванда
+    </button>
+<button data-palette="sage" type="button">
+      <i style="background:#638452"></i>Шалфей
+    </button>
+<button data-palette="ocean" type="button">
+      <i style="background:#427ca8"></i>Океан
+    </button>
+<button data-palette="sand" type="button">
+      <i style="background:#a98755"></i>Песок
+    </button>
+<button data-palette="aurora" type="button"><i style="background:linear-gradient(135deg,#e3dff5,#357e83)"></i>Северное сияние</button>
+<button data-palette="pacific" type="button"><i style="background:linear-gradient(135deg,#c4e1e8,#346c9a)"></i>Тихий океан</button>
+<button data-palette="sunset" type="button"><i style="background:linear-gradient(135deg,#efd4c2,#a66b48)"></i>Тёплый песок</button>
+<button data-palette="mist" type="button"><i style="background:linear-gradient(135deg,#e4d5ed,#8060a8)"></i>Лавандовый туман</button>
+</div></div></div>
 </div>
 </header>
 
@@ -755,8 +782,14 @@
     </div>
   </div>
   <div id="finance-summary"></div>
-  <h3>Платежи по кредитным картам</h3>
-  <div id="finance-payments"></div>
+  <details class="finance-section" id="finance-payment-section">
+    <summary>Платежи по кредитным картам</summary>
+    <div id="finance-payments"></div>
+  </details>
+  <details class="finance-section" id="finance-account-section">
+    <summary>Деньги на счетах</summary>
+    <div id="finance-accounts"></div>
+  </details>
   <small id="finance-updated"></small>
 </section>
 
@@ -836,7 +869,7 @@
 </section>
 
 <div class="account-bar bottom-account">
-  <small id="sync-status">Подключение...</small><small class="footer-version">V0.9.25</small>
+  <small id="sync-status">Подключение...</small><small class="footer-version">V0.9.26</small>
   <button id="logout" class="theme">↪</button>
 </div>
 
@@ -904,14 +937,14 @@
     aria-label="Меню" aria-expanded="false">☰</button>
 </div>
 
-<script src="js/interface.js?v=0925"></script><script type="module" src="js/cloud.js?v=0925"></script>
-<script defer src="js/daily.js?v=0925"></script>
-<script type="module" src="js/finance.js?v=0925"></script>
-<script defer src="js/news.js?v=0925"></script>
-<script defer src="js/trends.js?v=0925"></script>
-<script defer src="js/facts.js?v=0925"></script>
-<script defer src="js/dashboard-order.js?v=0925"></script>
-<script defer src="js/release-history.js?v=0925"></script>
-<script type="module" src="js/weather-push.js?v=0925"></script>
+<script src="js/interface.js?v=0926"></script><script type="module" src="js/cloud.js?v=0926"></script>
+<script defer src="js/daily.js?v=0926"></script>
+<script type="module" src="js/finance.js?v=0926"></script>
+<script defer src="js/news.js?v=0926"></script>
+<script defer src="js/trends.js?v=0926"></script>
+<script defer src="js/facts.js?v=0926"></script>
+<script defer src="js/dashboard-order.js?v=0926"></script>
+<script defer src="js/release-history.js?v=0926"></script>
+<script type="module" src="js/weather-push.js?v=0926"></script>
 </body>
 </html>
