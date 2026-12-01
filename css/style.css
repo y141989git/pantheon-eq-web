@@ -2160,3 +2160,10 @@ html[data-theme="dark"] #site-chinese-card::before{opacity:.18;}
 #compact-menu:active,#menu-toggle:active{scale:.94;background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 75%,black),var(--accent));box-shadow:inset 0 3px 7px #00000030,0 1px 3px #00000015;}
 #compact-menu:focus-visible,#menu-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:4px;}
 @media(prefers-reduced-motion:reduce){#compact-menu,#menu-toggle{transition:none;}}
+
+/* V0.9.35 — compact phrase cards, unchanged typography */
+.daily-thought,.chinese-daily,.humor-daily,.pmp-daily,.work-daily{padding-block:10px!important;margin-block:7px!important;min-height:0;}
+:is(.daily-thought,.chinese-daily,.humor-daily,.pmp-daily,.work-daily) .daily-heading{margin-bottom:5px;min-height:0;}
+:is(.daily-thought,.chinese-daily,.humor-daily,.pmp-daily,.work-daily) p{margin-block:5px;}
+:is(#daily-hanzi,#daily-pinyin,#daily-translation,#site-hanzi,#site-pinyin,#site-translation,#thought-text,#humor-text,#pmp-english,#pmp-russian,#work-text,#interesting-text){margin-block:5px!important;}
+:is(.daily-thought,.chinese-daily,.humor-daily,.pmp-daily,.work-daily) p:last-child{margin-bottom:0!important;}
