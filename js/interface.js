@@ -133,6 +133,7 @@ function openEqPage(page, scroll = true) {
 
 document.querySelectorAll("[data-page]").forEach(button => {
   button.addEventListener("click", () => {
+    if(button.dataset.page==="finance" && root.dataset.financeAccess!=="owner") return;
     const targets={trends:"my-trends",phrases:"phrases-start",projects:"my-projects",news:"personal-news",finance:"finance-card",apps:"quick-apps"};
     const target=targets[button.dataset.page];
     if (target) {
@@ -399,10 +400,14 @@ function renderMenuOrder(changed=false) {
     const list = document.getElementById("menu-order-list");
     list.replaceChildren();
 
-    menuOrder.forEach((key,index)=>{
-        const original = menuButtons.find(b=>b.dataset.page===key);
+    const visibleOrder=menuOrder.filter(key=>key!=="finance" || root.dataset.financeAccess==="owner");
+    menuOrder.forEach(key=>{
+        const original=menuButtons.find(b=>b.dataset.page===key);
         navigation.append(original);
-
+        original.hidden=key==="finance" && root.dataset.financeAccess!=="owner";
+    });
+    visibleOrder.forEach((key,index)=>{
+        const original = menuButtons.find(b=>b.dataset.page===key);
         const row = document.createElement("div");
         row.className = "menu-order-row";
 
@@ -417,11 +422,11 @@ function renderMenuOrder(changed=false) {
             button.setAttribute("aria-label",
                 direction===-1?"Переместить вверх":"Переместить вниз");
             const next = index+direction;
-            button.disabled = next<0 || next>=menuOrder.length;
+            button.disabled = next<0 || next>=visibleOrder.length;
 
             button.onclick = ()=>{
-                [menuOrder[index],menuOrder[next]] =
-                    [menuOrder[next],menuOrder[index]];
+                const a=menuOrder.indexOf(key), b=menuOrder.indexOf(visibleOrder[next]);
+                [menuOrder[a],menuOrder[b]]=[menuOrder[b],menuOrder[a]];
                 renderMenuOrder(true);
             };
             row.append(button);
@@ -446,6 +451,7 @@ window.eqApplyMenuOrder = order => {
  defaultMenuOrder.forEach(x=>{if(!menuOrder.includes(x))menuOrder.push(x);});
  renderMenuOrder();
 };
+window.addEventListener("eq-finance-access",()=>renderMenuOrder());
 renderMenuOrder();
 
 // V0.5.8 — responsive desktop / mobile mode
