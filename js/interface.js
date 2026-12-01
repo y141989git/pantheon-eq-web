@@ -99,7 +99,7 @@ document.addEventListener("keydown", event => {
 // V0.4.2 — переключение страниц
 
 const eqPages = {
-  home: ["#new"],
+  home: ["#new"], experiment: ["#experiment-page"],
   history: ["#diary-tabs","#history","#calendar","#analytics"], appearance: ["#appearance"], coffee:["#coffee-page"], favorites:["#favorites-page"], music:["#music-page"]
 };
 
@@ -127,6 +127,7 @@ function openEqPage(page, scroll = true) {
   const diaryTab = page === "calendar" || page === "statistics" ? "statistics" : "history";
   if (page === "calendar" || page === "statistics") page = "history";
   if (!eqPages[page]) page = "home";
+  if(page!=="experiment") window.closeEqExperiment?.();
   root.dataset.eqPage=page;
 
   Object.values(eqPages).flat().forEach(selector => {
