@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pantheon EQ</title>
 <link rel="stylesheet"
- href="css/style.css?v=0930">
+ href="css/style.css?v=0931">
 <link rel="manifest" href="manifest.webmanifest">
 </head>
 <body>
@@ -731,6 +731,18 @@
   <p id="daily-pinyin"></p>
   <p id="daily-translation"></p>
 </div>
+<div class="chinese-daily" id="site-chinese-card">
+  <div class="daily-heading">
+    <small>🇨🇳 РАБОЧАЯ ПЛОЩАДКА · HSK 5–6</small>
+    <button type="button" id="next-site-chinese" aria-label="Следующая рабочая фраза" title="Следующая рабочая фраза">↻</button>
+    <a class="phrase-project-link" href="https://y141989git.github.io/my-chinese-app/" target="_blank" rel="noopener noreferrer" aria-label="Открыть Мой китайский" title="Открыть Мой китайский">↗</a>
+  </div>
+  <div aria-live="polite">
+    <p id="site-hanzi" lang="zh-CN"></p>
+    <p id="site-pinyin"></p>
+    <p id="site-translation"></p>
+  </div>
+</div>
 <div class="pmp-daily phrase-tap" id="pmp-card">
   <div class="daily-heading"><small>▣ PMP · PROJECT MANAGEMENT INSIGHT</small><button hidden type="button" aria-label="Следующая фраза PMP">↻</button><a class="phrase-project-link" href="https://y141989git.github.io/pantheon-pmp/" target="_blank" rel="noopener noreferrer" aria-label="Открыть PMP &amp; English" title="Открыть PMP &amp; English">↗</a></div>
   <div aria-live="polite"><p id="pmp-english" lang="en"></p><p id="pmp-russian"></p></div>
@@ -869,7 +881,7 @@
 </section>
 
 <div class="account-bar bottom-account">
-  <small id="sync-status">Подключение...</small><small class="footer-version">V0.9.30</small>
+  <small id="sync-status">Подключение...</small><small class="footer-version">V0.9.31</small>
   <button id="logout" class="theme">↪</button>
 </div>
 
@@ -937,14 +949,15 @@
     aria-label="Меню" aria-expanded="false">☰</button>
 </div>
 
-<script src="js/interface.js?v=0930"></script><script type="module" src="js/cloud.js?v=0930"></script>
-<script defer src="js/daily.js?v=0930"></script>
-<script type="module" src="js/finance.js?v=0930"></script>
-<script defer src="js/news.js?v=0930"></script>
-<script defer src="js/trends.js?v=0930"></script>
-<script defer src="js/facts.js?v=0930"></script>
-<script defer src="js/dashboard-order.js?v=0930"></script>
-<script defer src="js/release-history.js?v=0930"></script>
-<script type="module" src="js/weather-push.js?v=0930"></script>
+<script src="js/interface.js?v=0931"></script><script type="module" src="js/cloud.js?v=0931"></script>
+<script defer src="js/daily.js?v=0931"></script>
+<script defer src="js/site-chinese.js?v=0931"></script>
+<script type="module" src="js/finance.js?v=0931"></script>
+<script defer src="js/news.js?v=0931"></script>
+<script defer src="js/trends.js?v=0931"></script>
+<script defer src="js/facts.js?v=0931"></script>
+<script defer src="js/dashboard-order.js?v=0931"></script>
+<script defer src="js/release-history.js?v=0931"></script>
+<script type="module" src="js/weather-push.js?v=0931"></script>
 </body>
 </html>
