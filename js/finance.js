@@ -1,5 +1,5 @@
 
-import {db, getSession} from "./database.js";
+import {db, getSession} from "./database.js?v=148";
 
 const card = document.getElementById("finance-card");
 const summary = document.getElementById("finance-summary");
@@ -8,11 +8,14 @@ const accounts = document.getElementById("finance-accounts");
 const updated = document.getElementById("finance-updated");
 
 let requestId = 0;
+let ownerActive = false;
+let lastReadAt = 0;
 const financeOwner = "800eedda-c5d0-4ca3-9e54-4eaad1521cd2";
 const financeButton = document.getElementById("finance-refresh");
 financeButton.textContent = "↻";
 function setFinanceAccess(session) {
     const allowed=session?.user?.id===financeOwner;
+    ownerActive = allowed;
     const root=document.documentElement;
     const access=allowed?"owner":"denied";
     if(root.dataset.financeAccess!==access) {
@@ -21,6 +24,7 @@ function setFinanceAccess(session) {
     }
     if(!allowed) {
         ++requestId;
+        lastReadAt = 0;
         card.hidden=true;
         summary.replaceChildren();
         payments.replaceChildren();
@@ -48,6 +52,8 @@ function rub(value) {
 }
 
 async function refreshFinances() {
+    if (!ownerActive) return;
+    lastReadAt = Date.now();
     const request=++requestId;
     card.hidden=true;
     summary.replaceChildren();
@@ -169,28 +175,31 @@ async function refreshFinances() {
     }
 }
 
-db.auth.onAuthStateChange((event,session)=>{
-    if(setFinanceAccess(session)) setTimeout(refreshFinances,0);
+db.auth.onAuthStateChange((_,session)=>{
+    const wasOwner = ownerActive;
+    if (setFinanceAccess(session) && !wasOwner) setTimeout(refreshFinances,0);
 });
 
 
 financeButton.addEventListener("click", async () => {
-    const session = await getSession();
-    if(session?.user?.id !== financeOwner) return;
+    if (!ownerActive || financeButton.disabled) return;
     financeButton.disabled = true;
     financeButton.textContent = "↻";
     try {
-        const {error} = await db.functions.invoke("finance-sync", {
+        const session = await getSession();
+        if (session?.user?.id !== financeOwner) return;
+        const {data,error} = await db.functions.invoke("finance-sync", {
             body: {},
             headers: {
                 Authorization: "Bearer " + session.access_token
             }
         });
-        if(error) throw error;
+        if (error) throw error;
+        if (!data?.ok) throw new Error("Синхронизация не подтверждена");
         await refreshFinances();
     } catch(error) {
         console.warn("Finance sync failed", error.message);
-        alert("Ошибка обновления финансов: " + error.message);
+        if (ownerActive) alert("Ошибка обновления финансов: " + error.message);
     } finally {
         financeButton.disabled = false;
         financeButton.textContent = "↻";
@@ -199,7 +208,5 @@ financeButton.addEventListener("click", async () => {
 
 
 document.addEventListener("visibilitychange",()=>{
-    if(!document.hidden) refreshFinances();
+    if (!document.hidden && Date.now() - lastReadAt >= 30000) refreshFinances();
 });
-
-refreshFinances();

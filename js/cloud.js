@@ -1,7 +1,7 @@
 import {
   db, login, logout, getSession,
   getRecords, addRecord, editRecord, deleteRecord
-} from "./database.js";
+} from "./database.js?v=148";
 
 const $ = s => document.querySelector(s);
 
@@ -29,6 +29,10 @@ let entries = [];
 let relations = [];
 let session = null;
 let busy = false;
+let accountRevision = 0;
+let latestRefresh = 0;
+let lastRefreshStarted = 0;
+let lastRecords = null;
 
 function node(tag, text = "", cls = "") {
   const el = document.createElement(tag);
@@ -127,6 +131,7 @@ function formValues(form) {
 async function mutate(action, after) {
   if (busy || !session) return;
 
+  const revision = accountRevision;
   const active = document.activeElement;
   const button = active?.closest("button") ||
     active?.closest("form")?.querySelector(
@@ -157,6 +162,7 @@ async function mutate(action, after) {
 
   try {
     await action();
+    if (revision !== accountRevision) return;
 
     if (button) {
       button.classList.remove("save-pending");
@@ -172,10 +178,11 @@ async function mutate(action, after) {
     try {
       await refresh();
     } catch(e) {
-      status("Записано. Ошибка обновления данных.");
+      if (revision === accountRevision) status("Записано. Ошибка обновления данных.");
     }
 
   } catch(e) {
+    if (revision !== accountRevision) return;
     if (button) {
       button.classList.remove("save-pending");
       button.classList.add("save-error");
@@ -245,6 +252,7 @@ function renderHistory() {
       document.body.append(toast);
       setTimeout(()=>toast.remove(),3000);
     } catch {
+      if (!copy.isConnected) return;
       const field = node("textarea");
       field.value = text;
       field.readOnly = true;
@@ -639,9 +647,16 @@ function renderCalendar() {
 
   for(let i=0;i<offset;i++) grid.append(node("div"));
 
+  const byDay = new Map();
+  for (const entry of entries) {
+    const key = dateKey(entry.created_at);
+    if (!byDay.has(key)) byDay.set(key, []);
+    byDay.get(key).push(entry);
+  }
+
   for(let day=1;day<=total;day++) {
     const key = dateKey(new Date(year,month,day));
-    const rows = entries.filter(e=>dateKey(e.created_at)===key);
+    const rows = byDay.get(key) || [];
     const b = node("button",String(day),"calendar-day");
 
     if(rows.some(e=>e.emotion==="Гнев")) b.classList.add("anger");
@@ -670,13 +685,19 @@ async function refresh() {
   const activeUser = session?.user.id;
   if (!activeUser) return;
 
+  const request = ++latestRefresh;
+  lastRefreshStarted = Date.now();
   const result = await Promise.all([
     getRecords("episodes"),
     getRecords("relationships")
   ]);
 
-  if (session?.user.id !== activeUser) return;
+  if (request !== latestRefresh || session?.user.id !== activeUser) return;
 
+  const snapshot = JSON.stringify(result);
+  status("Обновлено · "+new Date().toLocaleTimeString("ru-RU"));
+  if (snapshot === lastRecords) return;
+  lastRecords = snapshot;
   [entries,relations] = result;
 
   renderMetrics();
@@ -685,11 +706,11 @@ async function refresh() {
   renderAnalytics();
   renderPatterns();
   renderCalendar();
-
-  status("Обновлено · "+new Date().toLocaleTimeString("ru-RU"));
 }
 
-$("#login-form").onsubmit = async event => {
+const loginForm = $("#login-form");
+
+loginForm.onsubmit = async event => {
   event.preventDefault();
   const form = event.currentTarget;
   const button = form.querySelector("button");
@@ -803,45 +824,68 @@ $("#relationships form").onsubmit = event => {
   );
 };
 
+function refreshWithFeedback() {
+  const request = latestRefresh + 1;
+  refresh().catch(error => {
+    if (request === latestRefresh) status(errorMessage(error));
+  });
+}
+
+function clearAccountView() {
+  ++accountRevision;
+  ++latestRefresh;
+  lastRefreshStarted = 0;
+  lastRecords = null;
+  entries = [];
+  relations = [];
+  statsPeriod = "7";
+  calendarMonth = new Date();
+  calendarMonth.setDate(1);
+  $("#new form").reset();
+  $("#relationships form").reset();
+  $(".eq-toast")?.remove();
+  removeAfter($("#history h2"));
+  removeAfter($("#relationships form"));
+  removeAfter($("#analytics h2"));
+  removeAfter($("#patterns h2"));
+  $(".calendar-grid").replaceChildren();
+  $("#day-details").replaceChildren();
+  renderMetrics();
+  status("Подключение…");
+  openEqPage("home", false);
+}
+
 db.auth.onAuthStateChange((event,newSession)=>{
   const previousUser = session?.user.id;
   session = newSession;
+  const changed = previousUser !== session?.user.id;
 
-  if (!session) {
-    entries = [];
-    relations = [];
-    showSession(false);
-
-    ["cloud-history","cloud-relations","day-details","cloud-analytics","cloud-patterns"].forEach(id=>{
-      document.getElementById(id)?.replaceChildren();
-    });
-
-    return;
-  }
-
-  if ($("#private-content").hidden || previousUser !== session.user.id) showSession(true);
-
-  if (previousUser !== session.user.id || event==="INITIAL_SESSION") {
-    setTimeout(()=>{
-      refresh().catch(e=>status(errorMessage(e)));
-    },0);
+  if (changed) clearAccountView();
+  if (changed || event === "INITIAL_SESSION") showSession(Boolean(session));
+  if (session && (changed || event === "INITIAL_SESSION")) {
+    setTimeout(refreshWithFeedback, 0);
   }
 });
 
-window.addEventListener("focus",()=>{
-  if(session && !busy) refresh().catch(e=>status(errorMessage(e)));
-});
-
-document.addEventListener("visibilitychange",()=>{
-  if(!document.hidden && session && !busy) {
-    refresh().catch(e=>status(errorMessage(e)));
+function refreshWhenVisible() {
+  if (session && !busy && !document.hidden &&
+      Date.now() - lastRefreshStarted >= 15000 &&
+      !$(".history-editor:not([hidden])")) {
+    refreshWithFeedback();
   }
-});
+}
+
+window.addEventListener("focus", refreshWhenVisible);
+document.addEventListener("visibilitychange", refreshWhenVisible);
 
 showSession(false);
 
-getSession().catch(e=>{
+getSession().then(() => {
+  $("#auth-message").textContent = "";
+}).catch(e => {
   $("#auth-message").textContent = errorMessage(e);
+}).finally(() => {
+  for (const control of loginForm.elements) control.disabled = false;
 });
 
  // V0.9.15 — account menu preferences
@@ -882,16 +926,101 @@ getSession().catch(e=>{
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)syncMenuOrder();});
  setInterval(()=>{if(!document.hidden)syncMenuOrder();},30000);
 
-// Coffee account sync: merge purchase IDs and deletion tombstones.
-let coffeeUser=null,coffeeLocal=null,coffeeBusy=false,coffeeAgain=false;
-function coffeeNormalize(s){return {...s,entries:(s?.entries||[]).map(e=>({...e,id:e.id||e.at+":"+e.price})),deleted:s?.deleted||[],price:s?.price??100,changedAt:s?.changedAt||0};}
-function coffeeMerge(a,b){a=coffeeNormalize(a);b=coffeeNormalize(b);const deleted=[...new Set([...a.deleted,...b.deleted])].sort();const map=new Map();for(const e of [...a.entries,...b.entries]){if(!map.has(e.id)||(e.updatedAt||0)>(map.get(e.id).updatedAt||0))map.set(e.id,e);}const entries=[...map.values()].filter(e=>!deleted.includes(e.id)).sort((x,y)=>x.at.localeCompare(y.at)||x.id.localeCompare(y.id));return {price:a.changedAt>=b.changedAt?a.price:b.price,changedAt:Math.max(a.changedAt,b.changedAt),entries,deleted};}
-async function syncCoffee(){if(!session||!navigator.onLine||!coffeeLocal)return;if(coffeeBusy){coffeeAgain=true;return;}coffeeBusy=true;const id=session.user.id;try{const {data,error}=await db.auth.getUser();if(error)throw error;if(session?.user.id!==id||coffeeUser!==id)return;const remote=coffeeNormalize(data.user.user_metadata?.eq_coffee);const merged=coffeeMerge(coffeeLocal,remote);coffeeLocal=merged;window.eqCoffeeApply?.(merged);if(JSON.stringify(merged)!==JSON.stringify(coffeeMerge(remote,remote))){const {error}=await db.auth.updateUser({data:{eq_coffee:merged}});if(error)throw error;}$("#coffee-status").textContent="Синхронизировано";}catch(e){$("#coffee-status").textContent="Синхронизация ожидается";}finally{coffeeBusy=false;if(coffeeAgain){coffeeAgain=false;syncCoffee();}}}
-window.addEventListener("eq-coffee-changed",e=>{if(!session||coffeeUser!==session.user.id)return;const next=coffeeNormalize(e.detail);const ids=new Set(next.entries.map(x=>x.id));next.deleted=[...new Set([...(next.deleted||[]),...(coffeeLocal?.deleted||[]),...(coffeeLocal?.entries||[]).filter(x=>!ids.has(x.id)).map(x=>x.id)])];coffeeLocal=next;window.eqCoffeeApply?.(next);syncCoffee();});
-db.auth.onAuthStateChange((event,s)=>{if(!s){coffeeUser=null;coffeeLocal=null;return;}if(coffeeUser!==s.user.id){coffeeUser=s.user.id;coffeeLocal=coffeeNormalize(window.eqCoffeeAccount?.(coffeeUser));setTimeout(syncCoffee,0);}});window.addEventListener("online",syncCoffee);window.addEventListener("focus",syncCoffee);setInterval(()=>{if(!document.hidden)syncCoffee();},15000);
+// Merge purchases by ID and keep explicit deletion markers across devices.
+let coffeeUser = null;
+let coffeeLocal = null;
+let coffeeBusy = false;
+let coffeeAgain = false;
+
+function coffeeNormalize(value) {
+  return {
+    entries: (Array.isArray(value?.entries) ? value.entries : [])
+      .map(entry => ({...entry,id:entry.id || entry.at + ":" + entry.price})),
+    deleted: Array.isArray(value?.deleted) ? value.deleted : [],
+    price: Number.isFinite(value?.price) ? value.price : 100,
+    changedAt: value?.changedAt || 0
+  };
+}
+
+function coffeeMerge(a, b) {
+  a = coffeeNormalize(a);
+  b = coffeeNormalize(b);
+  const removed = new Set([...a.deleted,...b.deleted]);
+  const purchases = new Map();
+  for (const entry of [...a.entries,...b.entries]) {
+    const previous = purchases.get(entry.id);
+    if (!removed.has(entry.id) && (!previous || (entry.updatedAt || 0) > (previous.updatedAt || 0))) {
+      purchases.set(entry.id,entry);
+    }
+  }
+  return {
+    price:a.changedAt >= b.changedAt ? a.price : b.price,
+    changedAt:Math.max(a.changedAt,b.changedAt),
+    entries:[...purchases.values()].sort((x,y)=>x.at.localeCompare(y.at)||x.id.localeCompare(y.id)),
+    deleted:[...removed].sort()
+  };
+}
+
+async function syncCoffee() {
+  if (!coffeeUser || !navigator.onLine || !coffeeLocal) return;
+  if (coffeeBusy) {
+    coffeeAgain = true;
+    return;
+  }
+  coffeeBusy = true;
+  const id = coffeeUser;
+  const revision = accountRevision;
+  try {
+    const {data,error} = await db.auth.getUser();
+    if (error) throw error;
+    if (revision !== accountRevision || coffeeUser !== id || data.user?.id !== id) return;
+    const remote = coffeeNormalize(data.user.user_metadata?.eq_coffee);
+    const merged = coffeeMerge(coffeeLocal,remote);
+    coffeeLocal = merged;
+    window.eqCoffeeApply?.(merged);
+    if (JSON.stringify(merged) !== JSON.stringify(coffeeMerge(remote,remote))) {
+      const {error} = await db.auth.updateUser({data:{eq_coffee:merged}});
+      if (error) throw error;
+    }
+    if (revision === accountRevision) $("#coffee-status").textContent = "Синхронизировано";
+  } catch {
+    if (revision === accountRevision) $("#coffee-status").textContent = "Синхронизация ожидается";
+  } finally {
+    coffeeBusy = false;
+    if (coffeeAgain) {
+      coffeeAgain = false;
+      syncCoffee();
+    }
+  }
+}
+
+window.addEventListener("eq-coffee-changed", event => {
+  if (!coffeeUser || coffeeUser !== session?.user.id) return;
+  const next = coffeeMerge(event.detail,coffeeLocal);
+  if (JSON.stringify(next) === JSON.stringify(coffeeLocal)) return;
+  coffeeLocal = next;
+  window.eqCoffeeApply?.(next);
+  syncCoffee();
+});
+db.auth.onAuthStateChange((_, current) => {
+  const id = current?.user.id ?? null;
+  if (id === coffeeUser) return;
+  coffeeUser = id;
+  $("#coffee-status").textContent = "";
+  if (id) {
+    coffeeLocal = coffeeNormalize(window.eqCoffeeAccount?.(id));
+    setTimeout(syncCoffee,0);
+  } else {
+    coffeeLocal = null;
+    window.eqCoffeeLogout?.();
+  }
+});
+window.addEventListener("online",syncCoffee);
+window.addEventListener("focus",syncCoffee);
+setInterval(()=>{if(!document.hidden)syncCoffee();},15000);
 
 // Account favorites, per-item last-write-wins with deletion markers.
 let favUser=null,favLocal=[],favBusy=false,favAgain=false;
 function favMerge(a,b){const map=new Map();for(const x of [...(a||[]),...(b||[])]){const old=map.get(x.id);if(!old||x.updatedAt>old.updatedAt||(x.updatedAt===old.updatedAt&&x.deleted&&!old.deleted))map.set(x.id,x);}return [...map.values()].sort((x,y)=>x.id.localeCompare(y.id));}
-async function syncFavorites(){if(!session||!favUser||!navigator.onLine)return;if(favBusy){favAgain=true;return;}favBusy=true;const id=favUser;try{const {data,error}=await db.auth.getUser();if(error)throw error;if(favUser!==id||session?.user.id!==id)return;const remote=data.user.user_metadata?.eq_favorites||[];const merged=favMerge(favLocal,remote);favLocal=merged;window.eqFavoritesApply?.(merged);if(JSON.stringify(merged)!==JSON.stringify(favMerge(remote,[]))){const {error}=await db.auth.updateUser({data:{eq_favorites:merged}});if(error)throw error;}if(favUser===id)$("#favorites-status").textContent="Синхронизировано";}catch(e){$("#favorites-status").textContent="Ожидается синхронизация";}finally{favBusy=false;if(favAgain){favAgain=false;syncFavorites();}}}
-window.addEventListener("eq-favorites-changed",e=>{if(favUser!==session?.user.id||!favUser)return;favLocal=favMerge(favLocal,e.detail);syncFavorites();});db.auth.onAuthStateChange((event,s)=>{if(!s){favUser=null;favLocal=[];window.eqFavoritesLogout?.();return;}if(favUser!==s.user.id){favUser=s.user.id;favLocal=window.eqFavoritesAccount?.(favUser)||[];setTimeout(syncFavorites,0);}});window.addEventListener("online",syncFavorites);window.addEventListener("focus",syncFavorites);document.addEventListener("visibilitychange",()=>{if(!document.hidden)syncFavorites();});setInterval(()=>{if(!document.hidden)syncFavorites();},15000);
+async function syncFavorites(){if(!session||!favUser||!navigator.onLine)return;if(favBusy){favAgain=true;return;}favBusy=true;const id=favUser;try{const {data,error}=await db.auth.getUser();if(error)throw error;if(favUser!==id||session?.user.id!==id||data.user?.id!==id)return;const remote=data.user.user_metadata?.eq_favorites||[];const merged=favMerge(favLocal,remote);favLocal=merged;window.eqFavoritesApply?.(merged);if(JSON.stringify(merged)!==JSON.stringify(favMerge(remote,[]))){const {error}=await db.auth.updateUser({data:{eq_favorites:merged}});if(error)throw error;}if(favUser===id)$("#favorites-status").textContent="Синхронизировано";}catch(e){if(favUser===id)$("#favorites-status").textContent="Ожидается синхронизация";}finally{favBusy=false;if(favAgain){favAgain=false;syncFavorites();}}}
+window.addEventListener("eq-favorites-changed",e=>{if(favUser!==session?.user.id||!favUser)return;favLocal=favMerge(favLocal,e.detail);syncFavorites();});db.auth.onAuthStateChange((event,s)=>{if(!s){favUser=null;favLocal=[];window.eqFavoritesLogout?.();return;}if(favUser!==s.user.id){favUser=s.user.id;$("#favorites-status").textContent="";favLocal=window.eqFavoritesAccount?.(favUser)||[];setTimeout(syncFavorites,0);}});window.addEventListener("online",syncFavorites);window.addEventListener("focus",syncFavorites);document.addEventListener("visibilitychange",()=>{if(!document.hidden)syncFavorites();});setInterval(()=>{if(!document.hidden)syncFavorites();},15000);

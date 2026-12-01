@@ -6,13 +6,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pantheon EQ</title>
 <link rel="stylesheet"
- href="css/style.css?v=147">
-<link rel="manifest" href="manifest.webmanifest">
+ href="css/style.css?v=148">
+<link rel="manifest" href="manifest.webmanifest?v=148">
 </head>
 <body>
 <header>
   <button type="button" class="brand" id="brand-home" aria-label="Сменить оформление или вернуться на главную" title="Сменить цвет оформления">
-    <span class="ys-mark" aria-label="YS"><svg viewBox="0 0 88 48" aria-hidden="true"><path d="M12 9L28 26L44 9M28 26V39M74 12C68 6 51 7 51 18C51 29 75 20 75 32C75 43 56 43 49 36" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-version" aria-label="Версия 147">147</span>
+    <span class="ys-mark" aria-label="YS"><svg viewBox="0 0 88 48" aria-hidden="true"><path d="M12 9L28 26L44 9M28 26V39M74 12C68 6 51 7 51 18C51 29 75 20 75 32C75 43 56 43 49 36" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-version" aria-label="Версия 147">148</span>
   </button>
 
 <button type="button" id="header-motivation" title="Следующая мотивационная фраза" aria-label="Следующая мотивационная фраза"></button><div class="header-actions">
@@ -78,16 +78,17 @@
 <section id="auth-panel" class="panel auth-panel">
   <span class="eyebrow">ЛИЧНОЕ ПРОСТРАНСТВО</span>
   <h2>Вход в Pantheon EQ</h2>
-  <form id="login-form">
+  <form id="login-form" method="post">
     <label>Электронная почта</label>
     <input name="email" type="email"
-      autocomplete="username" required>
+      autocomplete="username" required disabled>
     <label>Пароль</label>
     <input name="password" type="password"
-      autocomplete="current-password" required>
-    <button class="primary">Войти</button>
+      autocomplete="current-password" required disabled>
+    <button class="primary" type="submit" disabled>Войти</button>
   </form>
-  <p id="auth-message" role="status"></p>
+  <p id="auth-message" role="status">Подключение…</p>
+  <noscript>Для входа нужен JavaScript.</noscript>
 </section>
 <main id="private-content" hidden>
 
@@ -99,7 +100,7 @@
 <button type="button" data-page="history">▤<span>Дневник</span></button>
 <button type="button" data-page="coffee">☕<span>Кофе</span></button>
 <button type="button" data-page="favorites">★<span>Избранное</span></button>
-<button type="button" data-page="appearance">◈<span>Настройки <small class="menu-version">147</small></span></button>
+<button type="button" data-page="appearance">◈<span>Настройки <small class="menu-version">148</small></span></button>
 <span class="nav-section-divider" aria-hidden="true"></span>
 <button type="button" data-page="home">⌂<span>Главная</span></button>
 <button type="button" data-page="projects">▣<span>Проекты</span></button>
@@ -685,7 +686,7 @@
 </section>
 
 <section class="panel simple-home" id="new">
-  
+
   <p class="muted">Выбери своё состояние</p>
 
   <div class="dashboard-layout">
@@ -906,7 +907,7 @@
 </section>
 
 <div class="account-bar bottom-account">
-  <small id="sync-status">Подключение...</small><small class="footer-version">147</small>
+  <small id="sync-status">Подключение...</small><small class="footer-version">148</small>
   <button id="logout" class="theme">↪</button>
 </div>
 
@@ -974,16 +975,16 @@
     aria-label="Меню" aria-expanded="false">☰</button>
 </div>
 
-<script src="js/interface.js?v=147"></script><script type="module" src="js/cloud.js?v=147"></script>
-<script defer src="js/daily.js?v=147"></script>
-<script defer src="js/site-chinese.js?v=147"></script>
-<script type="module" src="js/finance.js?v=147"></script>
-<script defer src="js/news.js?v=147"></script>
-<script defer src="js/relax.js?v=147"></script>
-<script defer src="js/trends.js?v=147"></script>
-<script defer src="js/facts.js?v=147"></script>
-<script defer src="js/dashboard-order.js?v=147"></script>
-<script defer src="js/release-history.js?v=147"></script>
-<script type="module" src="js/weather-push.js?v=147"></script>
+<script src="js/interface.js?v=148"></script><script type="module" id="auth-module" src="js/cloud.js?v=148"></script>
+<script defer src="js/daily.js?v=148"></script>
+<script defer src="js/site-chinese.js?v=148"></script>
+<script type="module" src="js/finance.js?v=148"></script>
+<script defer src="js/news.js?v=148"></script>
+<script defer src="js/relax.js?v=148"></script>
+<script defer src="js/trends.js?v=148"></script>
+<script defer src="js/facts.js?v=148"></script>
+<script defer src="js/dashboard-order.js?v=148"></script>
+<script defer src="js/release-history.js?v=148"></script>
+<script type="module" src="js/weather-push.js?v=148"></script>
 </body>
 </html>

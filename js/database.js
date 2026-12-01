@@ -1,10 +1,10 @@
 import { createClient } from
-  "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+  "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm";
 
 import {
   SUPABASE_URL,
   SUPABASE_KEY
-} from "./config.js";
+} from "./config.js?v=148";
 
 export const db = createClient(
   SUPABASE_URL,
@@ -36,14 +36,21 @@ export async function getRecords(table) {
   const records = [];
   const size = 500;
 
-  for (let offset = 0; ; offset += size) {
-    const { data, error } = await db
-      .from(table)
+  for (;;) {
+    let query = db.from(table)
       .select("*")
       .order("created_at", { ascending: false })
       .order("id")
-      .range(offset, offset + size - 1);
+      .limit(size);
 
+    const last = records.at(-1);
+    if (last) {
+      query = query.or(
+        `created_at.lt.${last.created_at},and(created_at.eq.${last.created_at},id.gt.${last.id})`
+      );
+    }
+
+    const { data, error } = await query;
     if (error) throw error;
     records.push(...data);
     if (data.length < size) break;
@@ -58,17 +65,23 @@ export async function addRecord(table, record) {
 }
 
 export async function editRecord(table, id, record) {
-  const { error } = await db
+  const { data, error } = await db
     .from(table)
     .update(record)
-    .eq("id", id);
+    .eq("id", id)
+    .select("id")
+    .maybeSingle();
   if (error) throw error;
+  if (!data) throw new Error("Запись больше недоступна");
 }
 
 export async function deleteRecord(table, id) {
-  const { error } = await db
+  const { data, error } = await db
     .from(table)
     .delete()
-    .eq("id", id);
+    .eq("id", id)
+    .select("id")
+    .maybeSingle();
   if (error) throw error;
+  if (!data) throw new Error("Запись больше недоступна");
 }
