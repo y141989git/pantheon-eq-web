@@ -11,6 +11,26 @@ let requestId = 0;
 const financeOwner = "800eedda-c5d0-4ca3-9e54-4eaad1521cd2";
 const financeButton = document.getElementById("finance-refresh");
 financeButton.textContent = "↻";
+function setFinanceAccess(session) {
+    const allowed=session?.user?.id===financeOwner;
+    const root=document.documentElement;
+    const access=allowed?"owner":"denied";
+    if(root.dataset.financeAccess!==access) {
+        root.dataset.financeAccess=access;
+        window.dispatchEvent(new Event("eq-finance-access"));
+    }
+    if(!allowed) {
+        ++requestId;
+        card.hidden=true;
+        summary.replaceChildren();
+        payments.replaceChildren();
+        accounts.replaceChildren();
+        updated.textContent="";
+        document.getElementById("finance-payment-section").open=false;
+        document.getElementById("finance-account-section").open=false;
+    }
+    return allowed;
+}
 
 function node(tag,text,cls) {
     const element=document.createElement(tag);
@@ -37,7 +57,7 @@ async function refreshFinances() {
 
     try {
         const session=await getSession();
-        if(request!==requestId || session?.user?.id!==financeOwner) return;
+        if(request!==requestId || !setFinanceAccess(session)) return;
         card.hidden=false;
 
         const {data,error}=await db
@@ -54,7 +74,7 @@ async function refreshFinances() {
         }
 
         const current=await getSession();
-        if(request!==requestId || current?.user?.id!==financeOwner) return;
+        if(request!==requestId || !setFinanceAccess(current)) return;
 
         const f=data.data||{};
         summary.append(
@@ -133,18 +153,7 @@ async function refreshFinances() {
 }
 
 db.auth.onAuthStateChange((event,session)=>{
-    if(!session) {
-        ++requestId;
-        card.hidden=true;
-        document.getElementById("finance-payment-section").open=false;
-        document.getElementById("finance-account-section").open=false;
-        summary.replaceChildren();
-        payments.replaceChildren();
-    accounts.replaceChildren();
-    updated.textContent = "";
-    } else {
-        setTimeout(refreshFinances,0);
-    }
+    if(setFinanceAccess(session)) setTimeout(refreshFinances,0);
 });
 
 
