@@ -43,7 +43,7 @@ function rub(value) {
     if(value==null || value==="") return "—";
     const n=Number(value);
     return Number.isFinite(n)
-        ? n.toLocaleString("ru-RU")+" ₽"
+        ? (n/1000).toLocaleString("ru-RU",{maximumFractionDigits:3})
         : "—";
 }
 
@@ -78,7 +78,7 @@ async function refreshFinances() {
 
         const f=data.data||{};
         summary.append(
-            node("small","Всего в работе"),
+            node("small","Всего в работе · тыс. ₽"),
             node("div",rub(f.work_total),"finance-amount")
         );
 
@@ -100,7 +100,7 @@ async function refreshFinances() {
         const header=node("div","","finance-payment finance-table-head");
         header.append(
             node("span","Банк"),
-            node("span","Взял"),
+            node("span","Взял, тыс."),
             node("span","Конец ЛП"),
             node("span","Статус")
         );
@@ -114,7 +114,7 @@ async function refreshFinances() {
 
             line.append(
                 node("strong",p.bank||"Карта"),
-                node("strong",p.amount==null || p.amount==="" || !Number.isFinite(Number(p.amount)) ? "—" : (Number(p.amount)/1000).toLocaleString("ru-RU",{maximumFractionDigits:3})+" К","payment-amount"),
+                node("strong",p.amount==null || p.amount==="" || !Number.isFinite(Number(p.amount)) ? "—" : (Number(p.amount)/1000).toLocaleString("ru-RU",{maximumFractionDigits:3}),"payment-amount"),
                 node("span",p.date||"—","payment-date"),
                 node("span",
                     paid ? "Оплатил" :
@@ -129,7 +129,7 @@ async function refreshFinances() {
         if (Array.isArray(f.accounts) && f.accounts_total != null) {
             const rateText=value=>typeof value==="number"&&Number.isFinite(value)?value.toLocaleString("ru-RU",{maximumFractionDigits:2})+"%":"—";
             const head=node("div","","finance-account-row finance-account-head");
-            head.append(node("span","Банк"),node("span","Ставка"),node("span","Сумма"));
+            head.append(node("span","Банк"),node("span","Ставка"),node("span","Сумма, тыс."));
             accounts.append(head);
             for (const item of f.accounts) {
                 const line=node("div","","finance-account-row");
