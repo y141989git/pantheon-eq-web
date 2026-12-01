@@ -38,3 +38,5 @@
  button.onclick=()=>load(true);load();setInterval(()=>{if(Date.now()-lastLoaded>=interval)load();},60000);
  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-lastLoaded>=interval)load();});
 })();
+
+(()=>{const form=document.getElementById("news-google-search"),input=form?.querySelector("input");if(!input)return;try{input.value=sessionStorage.getItem("eq-google-query")||"";}catch{}let fresh=true;const select=()=>{if(fresh&&input.value){input.select();fresh=false;}};input.addEventListener("focus",()=>{requestAnimationFrame(select);});input.addEventListener("click",()=>{if(fresh)select();});input.addEventListener("blur",()=>{fresh=true;});input.addEventListener("input",()=>{fresh=false;});form.addEventListener("submit",e=>{const q=input.value.trim();if(!q){e.preventDefault();return;}input.value=q;try{sessionStorage.setItem("eq-google-query",q);}catch{}fresh=true;input.blur();});})();
