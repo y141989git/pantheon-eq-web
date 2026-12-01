@@ -1,0 +1,1 @@
+self.addEventListener("push",e=>{let p={};try{p=e.data.json()}catch{}e.waitUntil(self.registration.showNotification(p.title||"EQ Yura",{body:p.body||"Прогноз погоды",tag:p.tag||"eq-weather",data:{url:self.registration.scope}}))});self.addEventListener("notificationclick",e=>{e.notification.close();e.waitUntil(clients.openWindow(self.registration.scope))});
