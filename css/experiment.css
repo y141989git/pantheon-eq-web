@@ -104,3 +104,90 @@
     grid-template-columns: repeat(4,minmax(0,1fr));
   }
 }
+
+
+/* 155 — Clean Workspace */
+
+#experiment-page .exp-header {
+  display: none !important;
+}
+
+#experiment-page {
+  padding: 24px 16px 115px;
+}
+
+#exp-grid {
+  gap: 30px 14px;
+  padding-top: 10px;
+}
+
+#exp-grid .exp-app {
+  font-size: 15px;
+  font-weight: 650;
+  gap: 10px;
+}
+
+#exp-grid .exp-icon {
+  width: clamp(74px,22vw,100px);
+  font-size: 37px;
+  border-radius: 25%;
+}
+
+html[data-eq-page="experiment"] :is(
+  #compact-menu,
+  .eq-navigation,
+  #relax-bottom,
+  #back-home-float,
+  .floating-navigation
+) {
+  display: none !important;
+}
+
+#experiment-page #exp-back {
+  position: fixed;
+  left: 75vw;
+  right: auto;
+  bottom: calc(12px + env(safe-area-inset-bottom,0px));
+  transform: translateX(-50%);
+  z-index: 1005;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: auto;
+  min-width: 96px;
+  height: 44px;
+  margin: 0;
+  padding: 0 15px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--panel);
+  box-shadow: 0 5px 15px #0002;
+  font-size: 14px;
+  font-weight: 650;
+  touch-action: manipulation;
+}
+
+#exp-content {
+  padding-bottom: 45px;
+}
+
+@media(max-width:360px) {
+  #exp-grid {
+    gap: 24px 8px;
+  }
+  #exp-grid .exp-app {
+    font-size: 13px;
+  }
+}
+
+@media(hover:hover) and (pointer:fine) {
+  #experiment-page #exp-back {
+    left: auto;
+    right: 20px;
+    bottom: 20px;
+    transform: none;
+    height: 48px;
+  }
+}

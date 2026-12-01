@@ -59,7 +59,9 @@
     current = null;
     view.hidden = true;
     grid.hidden = false;
-    header.hidden = false;
+    header.hidden = true;
+    $("exp-back").querySelector("span").textContent = "Домой";
+    $("exp-back").setAttribute("aria-label","На главную");
   }
 
   window.closeEqExperiment = closeApp;
@@ -72,6 +74,8 @@
     const nodes = [...document.querySelectorAll(app.selector)];
 
     current = app;
+    $("exp-back").querySelector("span").textContent = "Назад";
+    $("exp-back").setAttribute("aria-label","Вернуться к приложениям");
     $("exp-title").textContent = app.name;
     grid.hidden = true;
     header.hidden = true;
@@ -124,6 +128,10 @@
   }
 
   $("exp-back").addEventListener("click",()=>{
+    if(!current){
+      openEqPage("home");
+      return;
+    }
     closeApp();
     window.scrollTo({top:0,behavior:"instant"});
   });
@@ -144,6 +152,7 @@
     attributeFilter:["data-layout"]
   });
 
+  header.hidden = true;
   renderGrid();
 })();
 
