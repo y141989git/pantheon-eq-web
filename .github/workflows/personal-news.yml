@@ -1,7 +1,7 @@
 name: Refresh personal news
 on:
   schedule:
-    - cron: '17 */6 * * *'
+    - cron: '17 */3 * * *'
   workflow_dispatch:
   push:
     paths:
@@ -20,7 +20,7 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
-      - run: python3 -m pip install googlenewsdecoder
+      - run: python3 -m pip install googlenewsdecoder || true
       - run: python3 scripts/personal_news.py
       - run: |
           git config user.name "github-actions[bot]"
@@ -28,7 +28,11 @@ jobs:
           git add news.json
           git diff --cached --quiet || git commit -m "Refresh personal news"
           for attempt in 1 2 3; do
-            git pull --rebase origin main && git push origin main && exit 0
+            if git pull --rebase origin main; then
+              git push origin main && exit 0
+            else
+              git rebase --abort || true
+            fi
             sleep 3
           done
           exit 1
