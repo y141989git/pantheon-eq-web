@@ -143,7 +143,7 @@ html[data-eq-page="experiment"] :is(
   display: none !important;
 }
 
-#experiment-page #exp-back {
+body > #exp-back {
   position: fixed;
   left: 75vw;
   right: auto;
@@ -183,7 +183,7 @@ html[data-eq-page="experiment"] :is(
 }
 
 @media(hover:hover) and (pointer:fine) {
-  #experiment-page #exp-back {
+  body > #exp-back {
     left: auto;
     right: 20px;
     bottom: 20px;
@@ -248,9 +248,7 @@ html[data-eq-page="experiment"] #private-content {
   display: none !important;
 }
 
-#new.exp-host #diary-shortcut {
-  display: none !important;
-}
+
 
 html[data-eq-page="experiment"] .exp-extra {
   max-width: 800px;
@@ -258,7 +256,7 @@ html[data-eq-page="experiment"] .exp-extra {
   box-sizing: border-box;
 }
 
-#experiment-page #exp-edit {
+body > #exp-edit {
   position: fixed;
   bottom: calc(12px + env(safe-area-inset-bottom,0px));
   left: 18px;
@@ -278,7 +276,7 @@ html[data-eq-page="experiment"] .exp-extra {
   touch-action: manipulation;
 }
 
-#experiment-page #exp-edit[hidden] {
+body > #exp-edit[hidden] {
   display: none !important;
 }
 
@@ -346,7 +344,7 @@ html.exp-workspace-editing .exp-app:nth-child(even) .exp-icon {
 }
 
 @media(hover:hover) and (pointer:fine) {
-  #experiment-page #exp-edit {
+  body > #exp-edit {
     bottom: 20px;
     left: 20px;
     width: 48px;
@@ -477,5 +475,228 @@ body:has(#private-content:not([hidden])) > header {
 @media(prefers-reduced-motion:reduce) {
   html.exp-workspace-editing .exp-icon {
     animation: none;
+  }
+}
+
+
+/* 158 — Designer Clock Collection */
+
+#exp-clock-widget {
+  width: 100%;
+  min-height: 170px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 12px 8px;
+  border: 0;
+  border-radius: 22px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#exp-clock-widget:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+#exp-clock-time {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#exp-clock-time > span {
+  display: inline-block;
+}
+
+#exp-clock-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 12px;
+}
+
+#exp-clock-dots i {
+  width: 5px;
+  height: 5px;
+  background: currentColor;
+  opacity: .2;
+  border-radius: 50%;
+  transition: opacity .2s;
+}
+
+#exp-clock-dots i.active {
+  opacity: .9;
+}
+
+#exp-analog-clock {
+  display: none;
+  width: 138px;
+  height: 138px;
+  margin: 4px auto;
+}
+
+/* 1. Minimal */
+#exp-clock-widget[data-clock-style="minimal"]
+#exp-clock-time {
+  font-weight: 300;
+  font-size: clamp(66px,19vw,100px);
+}
+
+/* 2. Flip */
+#exp-clock-widget[data-clock-style="flip"]
+#exp-clock-time {
+  gap: 7px;
+  font-size: clamp(53px,15vw,78px);
+  font-weight: 650;
+  letter-spacing: -.035em;
+}
+
+#exp-clock-widget[data-clock-style="flip"]
+:is(#exp-clock-hours,#exp-clock-minutes) {
+  background: linear-gradient(
+    to bottom,
+    #353942 0%,
+    #353942 49%,
+    #13151a 49%,
+    #13151a 51%,
+    #272b33 51%,
+    #272b33 100%
+  );
+  border: 1px solid #444853;
+  border-radius: 13px;
+  color: #f2f3f5;
+  min-width: 1.65em;
+  padding: 0 9px;
+  box-shadow: 0 5px 15px #0002;
+}
+
+#exp-clock-widget[data-clock-style="flip"]
+:is(.exp-clock-colon,#exp-clock-seconds) {
+  display: none;
+}
+
+#exp-clock-widget[data-clock-style="flip"]
+.exp-clock-line {
+  margin-top: 8px;
+}
+
+/* 3. Neon */
+#exp-clock-widget[data-clock-style="neon"] {
+  background:
+    radial-gradient(
+      ellipse at top right,
+      #37365c,
+      transparent 60%
+    ),
+    linear-gradient(135deg,#101c2d,#172f36);
+  color: #e0f1f6;
+}
+
+#exp-clock-widget[data-clock-style="neon"]
+#exp-clock-date {
+  color: #a7bacd;
+  letter-spacing: .09em;
+}
+
+#exp-clock-widget[data-clock-style="neon"]
+#exp-clock-time {
+  font-family: ui-monospace,monospace;
+  font-size: clamp(50px,15vw,80px);
+  font-weight: 650;
+  letter-spacing: -.06em;
+  color: #9be6de;
+}
+
+#exp-clock-widget[data-clock-style="neon"]
+#exp-clock-time > span {
+  background: linear-gradient(
+    130deg,#69e5d0,#c6a3ff
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+#exp-clock-widget[data-clock-style="neon"]
+#exp-clock-seconds {
+  color: #c6a3ff;
+}
+
+/* 4. Analog */
+#exp-clock-widget[data-clock-style="analog"] {
+  gap: 0;
+  min-height: 190px;
+}
+
+#exp-clock-widget[data-clock-style="analog"]
+.exp-clock-line {
+  display: none;
+}
+
+#exp-clock-widget[data-clock-style="analog"]
+#exp-analog-clock {
+  display: block;
+  order: -1;
+}
+
+#exp-clock-widget[data-clock-style="analog"]
+#exp-clock-dots {
+  margin-top: 7px;
+}
+
+/* Fixed controls: no transformed parent. */
+
+html:not([data-eq-page="experiment"])
+body > :is(#exp-back,#exp-edit),
+body:has(#private-content[hidden])
+> :is(#exp-back,#exp-edit),
+body > :is(#exp-back,#exp-edit)[hidden] {
+  display: none !important;
+}
+
+body > #exp-back,
+body > #exp-edit {
+  position: fixed !important;
+  top: auto !important;
+  z-index: 10050;
+  margin: 0;
+}
+
+html[data-eq-page="experiment"]
+body > #exp-back {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb,var(--accent) 80%,white),
+    var(--accent),
+    color-mix(in srgb,var(--accent) 85%,black)
+  );
+  animation: exp-control-appear .32s ease-out both;
+}
+
+html[data-eq-page="experiment"]
+body > #exp-edit {
+  animation: exp-control-appear .32s ease-out both;
+}
+
+@keyframes exp-control-appear {
+  from {
+    opacity: 0;
+    filter: brightness(1.18);
+  }
+  to {
+    opacity: 1;
+    filter: brightness(1);
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  body > #exp-back,
+  body > #exp-edit {
+    animation: none !important;
   }
 }

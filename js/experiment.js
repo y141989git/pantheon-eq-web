@@ -69,6 +69,47 @@
   const clockTime = $("exp-clock-time");
   const clockDate = $("exp-clock-date");
   const clockSeconds = $("exp-clock-seconds");
+  const clockHours = $("exp-clock-hours");
+  const clockMinutes = $("exp-clock-minutes");
+
+  const clockStyles = ["minimal","flip","neon","analog"];
+  const clockNames = ["Minimal","Flip","Neon","Analog"];
+  const clockKey = "eq-workspace-clock-style";
+
+  let clockStyle = 0;
+
+  try {
+    const saved = localStorage.getItem(clockKey);
+    const index = clockStyles.indexOf(saved);
+    if(index >= 0) clockStyle = index;
+  } catch {}
+
+  function applyClockStyle() {
+    clockWidget.dataset.clockStyle = clockStyles[clockStyle];
+
+    $("exp-clock-dots").querySelectorAll("i")
+      .forEach((dot,index)=>{
+        dot.classList.toggle("active",index===clockStyle);
+      });
+
+    try {
+      localStorage.setItem(clockKey,clockStyles[clockStyle]);
+    } catch {}
+
+    updateClock();
+  }
+
+  clockWidget.addEventListener("click",()=>{
+    clockStyle = (clockStyle+1)%clockStyles.length;
+    applyClockStyle();
+
+    if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
+      clockWidget.animate(
+        [{opacity:.35},{opacity:1}],
+        {duration:220,easing:"ease-out"}
+      );
+    }
+  });
 
   const moodForm = home.querySelector("form[action='/add']");
   const gridAnchor = document.createComment("workspace-grid");
@@ -86,7 +127,34 @@
     const minutes = String(now.getMinutes()).padStart(2,"0");
     const seconds = String(now.getSeconds()).padStart(2,"0");
 
-    clockTime.textContent = hours + ":" + minutes;
+    clockHours.textContent = hours;
+    clockMinutes.textContent = minutes;
+
+    const hh = now.getHours()%12;
+    const mm = now.getMinutes();
+    const ss = now.getSeconds();
+
+    $("exp-hour-hand").setAttribute(
+      "transform",
+      `rotate(${hh*30+mm*.5} 80 80)`
+    );
+
+    $("exp-minute-hand").setAttribute(
+      "transform",
+      `rotate(${mm*6+ss*.1} 80 80)`
+    );
+
+    $("exp-second-hand").setAttribute(
+      "transform",
+      `rotate(${ss*6} 80 80)`
+    );
+
+    clockWidget.setAttribute(
+      "aria-label",
+      hours+":"+minutes+
+      ". Стиль "+clockNames[clockStyle]+
+      ". Нажмите для смены дизайна"
+    );
     clockTime.dateTime = hours + ":" + minutes;
     clockSeconds.textContent = seconds;
 
@@ -100,6 +168,7 @@
       date.charAt(0).toUpperCase() + date.slice(1);
   }
 
+  applyClockStyle();
   setInterval(updateClock,1000);
 
   document.addEventListener("visibilitychange",()=>{
