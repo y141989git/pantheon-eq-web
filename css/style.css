@@ -2112,3 +2112,13 @@ html:has(:is(textarea,input:not([type]),input[type="text"],input[type="search"],
 /* V0.9.28: finances are invisible until the owner session is established */
 html:not([data-finance-access="owner"]) #finance-card,
 html:not([data-finance-access="owner"]) [data-page="finance"] {display:none!important;}
+
+/* V0.9.29: account balances in sheet order with rates and font colours */
+.finance-account-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto) minmax(0,auto);align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:.85rem;font-variant-numeric:tabular-nums;}
+.finance-account-row>span:first-child,.finance-bank-name{overflow-wrap:anywhere;min-width:0;}
+.finance-account-rate,.finance-account-amount{text-align:right;white-space:nowrap;}
+.finance-account-head{color:var(--muted);font-size:.7rem;font-weight:600;}
+.finance-bank-colored{color:var(--bank-color);}
+html[data-theme="dark"] .finance-bank-colored{color:color-mix(in srgb,var(--bank-color) 65%,white);}
+.finance-account-row.finance-accounts-total{font-weight:700;margin-top:8px;}
+@media(max-width:420px){.finance-account-row{gap:5px;font-size:.75rem;}.finance-account-head{font-size:.65rem;}}
