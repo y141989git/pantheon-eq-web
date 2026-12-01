@@ -46,12 +46,14 @@ function dateKey(value) {
   ].join("-");
 }
 
+const dayPeriods=[["🌅 Утро","morning"],["☀️ Обед","lunch"],["🌤️ После обеда","afternoon"],["🌆 Вечер","evening"],["🌙 На ночь","night"]];
+function dayPeriod(value){const h=new Date(value).getHours();return h>=5&&h<11?0:h>=11&&h<14?1:h>=14&&h<18?2:h>=18&&h<22?3:4;}
 function diaryDate(value) {
   const d=new Date(value),h=d.getHours();
-  const period=h>=5&&h<11?"🌅 Утро":h>=11&&h<14?"☀️ Обед":h>=14&&h<18?"🌤️ После обеда":h>=18&&h<22?"🌆 Вечер":"🌙 На ночь";
+  const [period,key]=dayPeriods[dayPeriod(value)];
   const date=d.toLocaleDateString("ru-RU",{day:"numeric",month:"long",...(d.getFullYear()!==new Date().getFullYear()?{year:"numeric"}:{})});
   const row=node("div","","history-date");
-  row.append(node("strong",date,"history-day"),node("span",period,"history-period"));
+  row.append(node("strong",date,"history-day"),node("span",period,"history-period period-"+key));
   return row;
 }
 function dateLabel(value) {
@@ -437,6 +439,23 @@ function renderAnalytics() {
       "Другие эмоции из старых записей: "+oldCount));
   }
 
+  target.append(node("h3","Регулярность по времени суток"));
+  const moodRows=rows.filter(e=>e.emotion!=="Заметка");
+  const periodCounts=dayPeriods.map((_,k)=>moodRows.filter(e=>dayPeriod(e.created_at)===k).length);
+  const periodDays=dayPeriods.map((_,k)=>new Set(moodRows.filter(e=>dayPeriod(e.created_at)===k).map(e=>dateKey(e.created_at))).size);
+  const chart=node("div","","day-period-chart");
+  const peak=Math.max(1,...periodCounts);
+  dayPeriods.forEach(([label,key],k)=>{
+    const item=node("div","","day-period-row");
+    const track=node("div","","day-period-track");
+    const bar=node("div","","period-"+key);
+    bar.style.width=periodCounts[k]/peak*100+"%";
+    track.append(bar);
+    const detail=node("small",periodCounts[k]+" зап. · "+periodDays[k]+" дн.");
+    item.append(node("span",label,"history-period period-"+key),track,detail);
+    chart.append(item);
+  });
+  target.append(chart,node("p","Учитываются записи эмоциональных состояний, без свободных заметок. Дни — число разных календарных дней с записью в этом периоде.","muted"));
   target.append(node("h3","Динамика по дням"));
 
   const grouped = new Map();
@@ -494,6 +513,7 @@ function renderAnalytics() {
     ...names.map((name,k)=>name+": "+counts[k]),
     "Другие эмоции: "+oldCount,
     "Свободные заметки: "+noteCount,
+    ...dayPeriods.map(([label],k)=>label+": "+periodCounts[k]+" записей, "+periodDays[k]+" дней"),
     "",
     "ХРОНОЛОГИЯ:",
     ...[...rows].sort((a,b)=>
