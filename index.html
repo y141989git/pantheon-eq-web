@@ -801,11 +801,11 @@
 <section id="deep-work-card" aria-label="Deep Work">
   <div class="dw-line dw-head"><strong>◷ DEEP WORK</strong><span id="dw-today">0 сесс. · 0 мин</span></div>
   <div class="dw-line dw-main"><output id="dw-clock" aria-label="Осталось времени">40:00</output><span id="dw-phase">Концентрация</span>
-    <button id="dw-start" type="button" aria-label="Старт" title="Старт">▶</button><button id="dw-pause" type="button" aria-label="Пауза" title="Пауза">Ⅱ</button><button id="dw-rest" type="button" aria-label="Перерыв" title="Перерыв">☕</button><button id="dw-reset" type="button" aria-label="Сбросить" title="Сбросить">■</button>
+    <button id="dw-start" type="button" aria-label="Старт" title="Старт">▶</button><button id="dw-pause" type="button" aria-label="Пауза" title="Пауза">Ⅱ</button><button id="dw-rest" type="button" aria-label="Перерыв" title="Перерыв">☕</button>
   </div>
   <div class="dw-line dw-options"><select id="dw-category" aria-label="Направление"><option>Китайский</option><option>PMP</option><option>Работа</option><option>Программирование</option><option>Другое</option></select>
     <select id="dw-preset" aria-label="Готовые интервалы"><option value="">Интервал</option><option value="25">25 мин</option><option value="40">40 мин</option><option value="50">50 мин</option><option value="90">90 мин</option></select>
-    <label>Работа <input id="dw-focus" type="number" min="1" max="180" inputmode="numeric" value="40" aria-label="Минуты концентрации"></label><label>Отдых <input id="dw-break" type="number" min="1" max="60" inputmode="numeric" value="10" aria-label="Минуты отдыха"></label></div>
+    <details id="dw-settings"><summary aria-label="Настройки таймера" title="Настройки таймера">⚙</summary><div class="dw-settings-content"><label>Работа, мин <input id="dw-focus" type="number" min="1" max="180" inputmode="numeric" value="40" aria-label="Минуты концентрации"></label><label>Отдых, мин <input id="dw-break" type="number" min="1" max="60" inputmode="numeric" value="10" aria-label="Минуты отдыха"></label><button id="dw-reset" type="button">■ Сбросить таймер</button></div></details></div>
   <progress id="dw-progress" max="100" value="0" aria-label="Прогресс"></progress>
   <div class="dw-line dw-foot"><span id="dw-status">Подключение…</span><details id="dw-stats"><summary>Статистика</summary><select id="dw-period" aria-label="Период статистики"><option value="day">День</option><option value="week">Неделя</option><option value="month">Месяц</option></select><div id="dw-stats-list"></div></details></div>
 </section>
