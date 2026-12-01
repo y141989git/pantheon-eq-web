@@ -144,7 +144,7 @@ function openEqPage(page, scroll = true) {
 document.querySelectorAll("[data-page]").forEach(button => {
   button.addEventListener("click", () => {
     if(button.dataset.page==="finance" && root.dataset.financeAccess!=="owner") return;
-    const targets={trends:"my-trends",phrases:"phrases-start",projects:"my-projects",news:"personal-news",finance:"finance-card",apps:"quick-apps"};
+    const targets={trends:"my-trends",phrases:"phrase-group-start",projects:"my-projects",news:"personal-news",finance:"finance-card",apps:"quick-apps"};
     const target=targets[button.dataset.page];
     if (target) {
       openEqPage("home", false);
@@ -694,3 +694,5 @@ document.getElementById("situation")
 
 
 document.addEventListener("keydown",e=>{if(e.code!=="KeyF"||e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.isComposing||e.target.closest?.("input,textarea,select,[contenteditable]:not([contenteditable=false])")||document.documentElement.dataset.eqPage!=="home"||document.getElementById("private-content").hidden)return;e.preventDefault();document.getElementById("compact-menu").click();});
+
+(()=>{const first=document.getElementById("phrases-start");if(!first)return;const parent=first.parentElement;const cards=Array.from(parent.children).filter(el=>el.matches(".daily-thought,.chinese-daily,.pmp-daily,.humor-daily,.work-daily"));if(cards.length!==7)return;const anchor=document.createElement("span");anchor.id="phrase-group-start";anchor.setAttribute("aria-hidden","true");parent.insertBefore(anchor,cards[0]);let previous="";try{previous=sessionStorage.getItem("eq-phrase-order")||"";}catch{}const order=cards.slice();for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}const key=()=>order.map(el=>cards.indexOf(el)).join(",");if(key()===previous)[order[0],order[1]]=[order[1],order[0]];try{sessionStorage.setItem("eq-phrase-order",key());}catch{}let cursor=anchor;for(const card of order){cursor.after(card);cursor=card;}})();
