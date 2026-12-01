@@ -2149,3 +2149,8 @@ html[data-theme="dark"] #site-translation{color:#a9c8ff;}
 #site-chinese-card::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22240%22%20height%3D%22160%22%20viewBox%3D%220%200%20240%20160%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23527b80%22%20stroke-width%3D%221.5%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M0%20125h240M18%20125V65l45%2025V65l45%2025v35M28%2070V24h15v55M130%20125V42h38v83M130%2042q19-22%2038%200M130%2063h38M149%2022V10h60v45h31M168%2085h34v40M194%2078v14M210%2078v14M0%2015h95v35h35M89%2043h12M89%2057h12%22%2F%3E%3Cpath%20d%3D%22M40%20104h14v12H40zM72%20104h14v12H72zM140%2095h18v30M202%20125v-20h38%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-size:240px 160px;background-repeat:repeat;opacity:.11;}
 html[data-theme="dark"] #site-chinese-card::before{opacity:.18;}
 #next-site-chinese[hidden]{display:none!important;}
+
+/* V0.9.33 — readable account footer */
+.bottom-account #sync-status,.bottom-account .footer-version{font-size:14px;line-height:1.4;opacity:1;font-weight:600;}
+.bottom-account #logout{width:34px;height:34px;min-height:34px;font-size:20px;}
+.bottom-account{flex-wrap:wrap;}
