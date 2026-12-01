@@ -11,15 +11,16 @@
  const details=current.map((item,i)=>[String(i+1)+". "+(labels[item.category]||"Новости"),"Заголовок: "+item.title,"Источник: "+(item.source||""),"Дата: "+(item.published||""),"Ссылка: "+item.url,item.excerpt?"Анонс: "+item.excerpt:""].filter(Boolean).join("\n")).join("\n\n");
  copyPrompt(intro+"\n\n"+details);};
  let busy=false,lastLoaded=0;const interval=3*60*60*1000;
- async function load(){
+ async function load(manual=false){
  if(busy)return;busy=true;button.disabled=true;status.textContent="Обновление подборки…";
  try{
- const r=await fetch("news.json?t="+Date.now(),{cache:"no-store",signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error();
+ let r;try{r=await fetch("https://raw.githubusercontent.com/y141989git/pantheon-eq-web/main/news.json?t="+Date.now(),{cache:"no-store",signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error();}catch{r=await fetch("news.json?t="+Date.now(),{cache:"no-store",signal:AbortSignal.timeout(10000)});}if(!r.ok)throw Error();
  const d=await r.json();if(!Array.isArray(d.items)||!d.items.length)throw Error();
  const frag=document.createDocumentFragment();
  const next=[];
  let legacyEnergy=0;
- for(const item of d.items){
+ const previous=new Map(current.map(x=>[x.category,x.title]));const selected=manual?d.items.map(x=>{const pool=d.candidates?.[x.category]||[x];const pos=pool.findIndex(y=>y.title===previous.get(x.category));return pool[(pos+1)%pool.length]||x;}):d.items;
+ for(const item of selected){
  if(item.category==="energy" && ++legacyEnergy>2)continue;
  if(!/^https:\/\//.test(item.url))continue;
  next.push(item);
@@ -32,9 +33,9 @@
  
  a.append(body,thumb);frag.append(a);
  }
- list.replaceChildren(frag);current=next;all.disabled=!current.length;lastLoaded=Date.now();status.textContent="Подборка: "+new Date(d.updated).toLocaleString("ru-RU");
+ const changed=next.some(x=>previous.get(x.category)!==x.title);list.replaceChildren(frag);current=next;all.disabled=!current.length;lastLoaded=Date.now();status.textContent=(manual?(changed?"Другие материалы из RSS · ":"Новых материалов нет · "):"Подборка: ")+new Date(d.updated).toLocaleString("ru-RU");
  }catch{status.textContent="Подборка пока недоступна. Попробуй позже.";}finally{busy=false;button.disabled=false;}
  }
- button.onclick=()=>load();load();setInterval(()=>{if(Date.now()-lastLoaded>=interval)load();},60000);
+ button.onclick=()=>load(true);load();setInterval(()=>{if(Date.now()-lastLoaded>=interval)load();},60000);
  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-lastLoaded>=interval)load();});
 })();
