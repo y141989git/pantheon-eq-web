@@ -93,8 +93,7 @@ document.addEventListener("keydown", event => {
 
 const eqPages = {
   home: ["#new"],
-  history: ["#history"],
-  statistics: ["#calendar","#analytics"], appearance: ["#appearance"]
+  history: ["#diary-tabs","#history","#calendar","#analytics"], appearance: ["#appearance"]
 };
 
 ["#home",".metrics","#quick","#relationships",
@@ -110,8 +109,15 @@ document.querySelectorAll(
   });
 });
 
+function selectDiaryTab(tab){
+  document.getElementById("history").hidden=tab!=="history";
+  for(const id of ["calendar","analytics"])document.getElementById(id).hidden=tab!=="statistics";
+  document.querySelectorAll("[data-diary-tab]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.diaryTab===tab)));
+}
+document.querySelectorAll("[data-diary-tab]").forEach(b=>b.addEventListener("click",()=>selectDiaryTab(b.dataset.diaryTab)));
 function openEqPage(page, scroll = true) {
-  if (page === "calendar") page = "statistics";
+  const diaryTab = page === "calendar" || page === "statistics" ? "statistics" : "history";
+  if (page === "calendar" || page === "statistics") page = "history";
   if (!eqPages[page]) page = "home";
 
   Object.values(eqPages).flat().forEach(selector => {
@@ -122,6 +128,7 @@ function openEqPage(page, scroll = true) {
     document.querySelector(selector).hidden = false;
   });
 
+  if(page==="history") selectDiaryTab(diaryTab);
   document.querySelectorAll("[data-page]").forEach(button => {
     const active = button.dataset.page === page;
     button.classList.toggle("active", active);
