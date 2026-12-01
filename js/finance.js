@@ -127,13 +127,23 @@ async function refreshFinances() {
         }
 
         if (Array.isArray(f.accounts) && f.accounts_total != null) {
+            const rateText=value=>typeof value==="number"&&Number.isFinite(value)?value.toLocaleString("ru-RU",{maximumFractionDigits:2})+"%":"—";
+            const head=node("div","","finance-account-row finance-account-head");
+            head.append(node("span","Банк"),node("span","Ставка"),node("span","Сумма"));
+            accounts.append(head);
             for (const item of f.accounts) {
-                const line=node("div","","finance-subtotal");
-                line.append(node("span",item.bank),node("strong",rub(item.amount)));
+                const line=node("div","","finance-account-row");
+                const bank=node("strong",item.bank,"finance-bank-name");
+                if(typeof item.color==="string" && /^#[0-9a-f]{6}$/i.test(item.color)){
+                    bank.style.setProperty("--bank-color",item.color);
+                    bank.classList.add("finance-bank-colored");
+                }
+                line.append(bank,node("span",rateText(item.rate),"finance-account-rate"),node("strong",rub(item.amount),"finance-account-amount"));
                 accounts.append(line);
             }
-            const total=node("div","","finance-subtotal finance-accounts-total");
-            total.append(node("strong","Итого"),node("strong",rub(f.accounts_total)));
+            const total=node("div","","finance-account-row finance-accounts-total");
+            total.append(node("strong","Итого"),node("strong",rateText(f.accounts_rate),"finance-account-rate"),node("strong",rub(f.accounts_total),"finance-account-amount"));
+            if(!Object.prototype.hasOwnProperty.call(f,"accounts_rate")) accounts.append(node("small","Для ставок и порядка из таблицы требуется обновить серверную функцию и нажать ↻."));
             accounts.append(total);
         } else {
             accounts.append(node("p","Остатки пока недоступны. После обновления серверной синхронизации нажми ↻."));
