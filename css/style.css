@@ -2258,3 +2258,5 @@ html[data-theme="light"] #pmp-english{color:#233e59;}html[data-theme="light"] #p
 html[data-theme="light"] #interesting-card{background:linear-gradient(135deg,#e4f3f3,#eee7f8);border-color:#c5d6df;color:#34445e;}
 html[data-theme="dark"] #interesting-card{background:linear-gradient(135deg,#174b58,#42356c);border-color:#53647a;color:#edf2fa;}
 html[data-theme="light"] #interesting-card .daily-heading small{color:#495c77;}
+
+#coffee-price{display:block;text-align:center;margin:12px 0}.coffee-step{position:relative;display:grid;grid-template-columns:1fr 1fr;flex:1;min-height:84px;border:1px solid var(--line);border-radius:18px;background:var(--soft);overflow:hidden}.coffee-step strong{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;font-size:2rem}.coffee-step button{min-width:0;border:0;background:transparent;padding:20px 10px;color:var(--accent);font-size:1rem;text-align:left}.coffee-step button:last-child{text-align:right}.coffee-step button:active{background:var(--line)}
