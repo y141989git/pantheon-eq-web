@@ -1,7 +1,7 @@
-import { editRecord, deleteRecord } from "./database.js?v=166";
+import { editRecord, deleteRecord } from "./database.js?v=167";
 import { $, emotions, node, dayPeriods, dayPeriod, dateLabel, container, removeAfter }
-  from "./diary-format.js?v=166";
-import { createDiaryAnalytics } from "./diary-analytics.js?v=166";
+  from "./diary-format.js?v=167";
+import { createDiaryAnalytics } from "./diary-analytics.js?v=167";
 
 function diaryDate(value) {
   const d=new Date(value);

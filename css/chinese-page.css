@@ -110,3 +110,16 @@ html[data-eq-page="chinese"] #new .dashboard-layout #site-chinese-card {
   font-size:.9rem;
   line-height:1.5;
 }
+
+
+/* 167 — интерактивная карточка грамматики */
+.eq165-grammar-card {
+  cursor: pointer;
+  transition: box-shadow .15s ease;
+}
+
+@media (hover: hover) {
+  .eq165-grammar-card:hover {
+    box-shadow: 0 3px 14px rgba(0,0,0,.07);
+  }
+}

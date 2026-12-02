@@ -209,7 +209,7 @@ browserTest(
 
     for (const app of [
       "Мой китайский","PMP","Telegram",
-      "Звук","Я.Музыка","Google Tasks"
+      "Звук","Я.Музыка","Google Tasks","Бильярд"
     ]) {
       assert.equal(
         await page.locator(
@@ -224,6 +224,45 @@ browserTest(
           .trim().split(/\s+/).length
       ), 4
     );
+
+    // 167 — новый проект присутствует в обоих меню.
+    const billiards = "https://y141989git.github.io/pantheon-billiards/?v=014";
+
+    assert.equal(
+      await page.locator(
+        '#my-projects [data-project="billiards"]'
+      ).getAttribute("href"),
+      billiards
+    );
+
+    assert.equal(
+      await page.locator(
+        '#header-projects [data-project="billiards"]'
+      ).getAttribute("href"),
+      billiards
+    );
+
+    // Проверяем открытие плитки без внешнего запроса.
+    await page.evaluate(()=>{
+      window.testOriginalOpen = window.open;
+      window.open = url => {
+        window.testBilliardsUrl = url;
+        return null;
+      };
+    });
+
+    await page.locator(
+      '#exp-grid [data-app="Бильярд"]'
+    ).click();
+
+    assert.equal(
+      await page.evaluate(()=>window.testBilliardsUrl),
+      billiards
+    );
+
+    await page.evaluate(()=>{
+      window.open = window.testOriginalOpen;
+    });
 
     await page.locator("#exp-edit").click();
     assert.equal(
@@ -560,6 +599,57 @@ browserTest(
       await grammar.locator(".eq165-hanzi").textContent(),
       before
     );
+
+    // Проверяем оба уровня, всю карточку
+    // и отсутствие двойного переключения кнопкой.
+
+    for (const level of [4,5]) {
+      const card = page.locator(
+        `[data-grammar-level="${level}"]`
+      );
+
+      const sentence = card.locator(".eq165-hanzi");
+      const counter = card.locator(".eq166-grammar-count");
+
+      function readCounter(value) {
+        const match = value.match(/(\d+)\s*\/\s*(\d+)/);
+        assert.ok(match);
+        return [Number(match[1]),Number(match[2])];
+      }
+
+      let previous = await sentence.textContent();
+      let [position,total] = readCounter(
+        await counter.textContent()
+      );
+
+      await sentence.click();
+
+      assert.notEqual(
+        await sentence.textContent(),previous
+      );
+
+      assert.deepEqual(
+        readCounter(await counter.textContent()),
+        [position % total + 1,total]
+      );
+
+      previous = await sentence.textContent();
+
+      [position,total] = readCounter(
+        await counter.textContent()
+      );
+
+      await card.locator("button").click();
+
+      assert.notEqual(
+        await sentence.textContent(),previous
+      );
+
+      assert.deepEqual(
+        readCounter(await counter.textContent()),
+        [position % total + 1,total]
+      );
+    }
 
     await page.keyboard.press("Alt+Shift+ArrowRight");
 

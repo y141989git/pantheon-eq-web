@@ -1,4 +1,4 @@
-import {grammarExamples} from "./chinese-grammar-data.js?v=166";
+import {grammarExamples} from "./chinese-grammar-data.js?v=167";
 
 export function createGrammarQueue(items, storage, key) {
   const byId = new Map(items.map(item => [item.id,item]));
@@ -86,9 +86,25 @@ if(typeof document!=="undefined") {
         "Пример "+position+" / "+total;
     }
 
-    card.querySelector("button").addEventListener("click",()=>{
+    function nextExample() {
       queue.next();
       render();
+    }
+
+    card.querySelector("button").addEventListener(
+      "click",nextExample
+    );
+
+    card.addEventListener("click",event=>{
+      if(event.defaultPrevented) return;
+      if(event.target.closest(
+        "button,a,input,textarea,select,label,[contenteditable]"
+      )) return;
+
+      // Выделение текста для копирования не меняет пример.
+      if(window.getSelection()?.toString().trim()) return;
+
+      nextExample();
     });
 
     render();

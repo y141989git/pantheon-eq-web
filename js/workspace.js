@@ -58,6 +58,17 @@
         "_blank","noopener,noreferrer")
     },
     {
+      name:"Бильярд", icon:"🎱", color:"#23684c",
+      action:()=>{
+        const link = document.querySelector(
+          '#my-projects [data-project="billiards"]'
+        );
+        if(link) window.open(
+          link.href,"_blank","noopener,noreferrer"
+        );
+      }
+    },
+    {
       name:"Telegram", icon:"➤", color:"#299ed5",
       action:()=>document.querySelector(
         '#quick-apps [data-app="telegram"]'
