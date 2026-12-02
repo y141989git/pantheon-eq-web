@@ -39,12 +39,12 @@ const clamp=(v,min,max)=>Math.min(max,Math.max(min,Math.round(Number(v)||min)));
 const time=()=>Date.now();
 function local(){try{const x=JSON.parse(localStorage.getItem(key())||"null");return x&&Array.isArray(x.history)?{...fresh(),...x}:fresh();}catch{return fresh();}}
 function persist(){if(account)try{localStorage.setItem(key(),JSON.stringify(state));}catch{}}
-function settings(){return {focusMinutes:clamp($("dw-focus").value,1,180),breakMinutes:clamp($("dw-break").value,1,60),category:categories.includes($("dw-category").value)?$("dw-category").value:categories[0],id:crypto.randomUUID()};}
-function syncInputs(){if(dirty)return;$("dw-focus").value=state.focusMinutes;$("dw-break").value=state.breakMinutes;$("dw-category").value=categories.includes(state.category)?state.category:"Работа";}
-function remaining(){return state.phase==="focus"||state.phase==="break"?Math.max(0,state.endsAt-time()):state.phase.startsWith("paused-")?state.remaining:state.phase==="ready-break"?clamp($("dw-break").value,1,60)*60000:clamp($("dw-focus").value,1,180)*60000;}
+function settings(){return {focusMinutes:40,breakMinutes:clamp($("dw-break").value,1,60),category:categories.includes($("dw-category").value)?$("dw-category").value:categories[0],id:crypto.randomUUID()};}
+function syncInputs(){if(dirty)return;$("dw-focus").value=40;$("dw-break").value=state.breakMinutes;$("dw-category").value=categories.includes(state.category)?state.category:"Работа";}
+function remaining(){return state.phase==="focus"||state.phase==="break"?Math.max(0,state.endsAt-time()):state.phase.startsWith("paused-")?state.remaining:state.phase==="ready-break"?clamp($("dw-break").value,1,60)*60000:40*60000;}
 let statsSignature="";
 function render(){
-  const phase=state.phase,running=phase==="focus"||phase==="break",paused=phase.startsWith("paused-"),sec=Math.ceil(remaining()/1000),total=(running||paused?state.duration:phase==="ready-break"?clamp($("dw-break").value,1,60):clamp($("dw-focus").value,1,180))*60;
+  const phase=state.phase,running=phase==="focus"||phase==="break",paused=phase.startsWith("paused-"),sec=Math.ceil(remaining()/1000),total=(running||paused?state.duration:phase==="ready-break"?clamp($("dw-break").value,1,60):40)*60;
   $("dw-clock").textContent=String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0");
   $("dw-progress").value=Math.min(100,Math.max(0,(1-sec/(total||1))*100));
   floatMode(Boolean(account)&&phase!=="idle");
