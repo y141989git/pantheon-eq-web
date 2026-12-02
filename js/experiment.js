@@ -25,7 +25,7 @@
     {
       name:"Эмоции", icon:"☺", color:"#be8554",
       selector:"#new form[action='/add']",
-      extra:["history","calendar","analytics"]
+      extra:["history","analytics","calendar"]
     },
     {
       name:"Таймер", icon:"◷", color:"#39846b",
@@ -188,7 +188,7 @@
 
     home.hidden = false;
 
-    moodForm.classList.add("exp-selected");
+    moodForm.classList.remove("exp-selected");
     grid.classList.add("exp-selected");
 
     // Move only app icons, not the live emotion form.
@@ -197,9 +197,9 @@
     sharedMusic.classList.add("exp-selected");
 
     home.append(
-      grid,
       sharedSearch,
       sharedMusic,
+      grid,
       footer
     );
     footer.hidden = false;
@@ -293,6 +293,8 @@
   }
 
   function closeApp() {
+    window.eqRestoreAnalytics161?.();
+    window.eqRestoreAnalytics161=null;
     if (editing) setEditing(false);
     hideLauncher();
 
@@ -421,6 +423,21 @@
 
       details.push({node,open:node.open});
       node.open = true;
+    }
+
+    
+    if(app.name==="Эмоции"){
+      const analytics=$("analytics");
+      const calendar=$("calendar");
+      if(analytics && calendar &&
+         analytics.parentElement===calendar.parentElement){
+        const marker=document.createComment("v161-calendar-position");
+        analytics.before(marker);
+        calendar.before(analytics);
+        window.eqRestoreAnalytics161=()=>{
+          marker.replaceWith(analytics);
+        };
+      }
     }
 
     window.scrollTo({top:0,behavior:"instant"});

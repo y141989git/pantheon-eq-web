@@ -903,3 +903,103 @@ html[data-eq-page="experiment"]:has(
     height: 34px;
   }
 }
+
+
+/* V161 — clean workspace */
+
+#new.exp-launcher .dashboard-layout {
+  display: none !important;
+}
+
+#new.exp-launcher {
+  display: flex !important;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#new.exp-launcher > #google-search-module {
+  order: 1 !important;
+  margin: 0 !important;
+  width: 100%;
+}
+
+#new.exp-launcher > #music-mini-module {
+  order: 2 !important;
+  margin: 0 !important;
+  width: 100%;
+}
+
+#new.exp-launcher > #exp-grid {
+  order: 3 !important;
+  margin-top: 10px !important;
+}
+
+#new.exp-launcher > #exp-footer {
+  order: 4 !important;
+}
+
+#new.exp-launcher > .shared-module {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+/* News update information */
+
+.news-heading-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+#news-updated-header {
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+/* Statistics before calendar */
+
+html[data-eq-page="experiment"] #analytics.exp-extra {
+  order: 20 !important;
+}
+
+html[data-eq-page="experiment"] #calendar.exp-extra {
+  order: 21 !important;
+}
+
+/* Stable workspace navigation */
+
+html[data-eq-page="experiment"] body > #exp-back {
+  position: fixed !important;
+  left: calc(50% - 65px) !important;
+  right: auto !important;
+  top: auto !important;
+  bottom: calc(14px + env(safe-area-inset-bottom,0px)) !important;
+  transform: translateX(-50%) !important;
+  width: 48px !important;
+  height: 44px !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  border-radius: 24px !important;
+}
+
+html[data-eq-page="experiment"] #exp-back span {
+  display: none !important;
+}
+
+html[data-eq-page="experiment"] #compact-menu {
+  position: fixed !important;
+  left: 50% !important;
+  right: auto !important;
+  top: auto !important;
+  bottom: calc(14px + env(safe-area-inset-bottom,0px)) !important;
+  transform: translateX(-50%) !important;
+}
+
+html[data-eq-page="experiment"] #back-home-float {
+  display: none !important;
+}
+

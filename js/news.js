@@ -32,7 +32,20 @@
 
  a.append(body,thumb);frag.append(a);
  }
- const changed=next.some(x=>previous.get(x.category)!==x.title);list.replaceChildren(frag);current=next;all.disabled=google.disabled=!current.length;lastLoaded=Date.now();status.textContent=(manual?(changed?"Другие материалы из RSS · ":"Новых материалов нет · "):"Подборка: ")+new Date(d.updated).toLocaleString("ru-RU");
+ const changed=next.some(x=>previous.get(x.category)!==x.title);list.replaceChildren(frag);current=next;all.disabled=google.disabled=!current.length;lastLoaded=Date.now();
+    const updatedHeader=document.getElementById("news-updated-header");
+    const updatedDate=new Date(d.updated);
+    if(updatedHeader && Number.isFinite(updatedDate.getTime())){
+      updatedHeader.textContent="Обновлено: "+
+        updatedDate.toLocaleString("ru-RU",{
+          day:"numeric",
+          month:"long",
+          year:"numeric",
+          hour:"2-digit",
+          minute:"2-digit"
+        });
+    }
+    status.textContent=(manual?(changed?"Другие материалы из RSS · ":"Новых материалов нет · "):"Подборка: ")+new Date(d.updated).toLocaleString("ru-RU");
  }catch{status.textContent="Подборка пока недоступна. Попробуй позже.";}finally{busy=false;button.disabled=false;}
  }
  button.onclick=()=>load(true);load();setInterval(()=>{if(Date.now()-lastLoaded>=interval)load();},60000);
