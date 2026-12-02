@@ -1,0 +1,458 @@
+#experiment-page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 18px 14px 100px;
+  min-height: 70vh;
+  box-sizing: border-box;
+}
+#experiment-page[hidden],
+#experiment-page [hidden] {
+  display: none !important;
+}
+.exp-header {
+  padding: 18px 4px 24px;
+}
+.exp-header small {
+  font-size: 10px;
+  letter-spacing: .18em;
+  color: var(--accent);
+  font-weight: 700;
+}
+.exp-header h2 {
+  font-size: 25px;
+  margin: 8px 0 4px;
+}
+.exp-header p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0;
+}
+#exp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 24px 12px;
+  padding: 10px 0 24px;
+}
+#exp-grid .exp-app {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.exp-icon {
+  display: grid;
+  place-items: center;
+  width: clamp(60px,19vw,86px);
+  aspect-ratio: 1;
+  border-radius: 24%;
+  font-size: 30px;
+  color: white;
+  background: linear-gradient(145deg,#ffffff30,transparent),var(--app-color);
+  box-shadow: 0 5px 15px #0002;
+  transition: transform .12s;
+}
+.exp-app:active .exp-icon {
+  transform: scale(.92);
+}
+#exp-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+#exp-content > * {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  margin: 0;
+}
+#exp-title {
+  font-size: 22px;
+  margin: 8px 0 18px;
+}
+#exp-back {
+  display: block;
+  position: sticky;
+  bottom: calc(75px + env(safe-area-inset-bottom,0px));
+  z-index: 20;
+  margin: 24px auto 0;
+  padding: 12px 28px;
+  width: auto;
+  min-width: 130px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: 0 4px 18px #0003;
+  font-size: 15px;
+  font-weight: 650;
+}
+@media(min-width:900px) {
+  #exp-grid {
+    grid-template-columns: repeat(4,minmax(0,1fr));
+  }
+}
+
+
+/* 155 — Clean Workspace */
+
+#experiment-page .exp-header {
+  display: none !important;
+}
+
+#experiment-page {
+  padding: 24px 16px 115px;
+}
+
+#exp-grid {
+  gap: 30px 14px;
+  padding-top: 10px;
+}
+
+#exp-grid .exp-app {
+  font-size: 15px;
+  font-weight: 650;
+  gap: 10px;
+}
+
+#exp-grid .exp-icon {
+  width: clamp(74px,22vw,100px);
+  font-size: 37px;
+  border-radius: 25%;
+}
+
+html[data-eq-page="experiment"] :is(
+  #compact-menu,
+  .eq-navigation,
+  #relax-bottom,
+  #back-home-float,
+  .floating-navigation
+) {
+  display: none !important;
+}
+
+body > #exp-back {
+  position: fixed;
+  left: 75vw;
+  right: auto;
+  bottom: calc(12px + env(safe-area-inset-bottom,0px));
+  transform: translateX(-50%);
+  z-index: 1005;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: auto;
+  min-width: 96px;
+  height: 44px;
+  margin: 0;
+  padding: 0 15px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--panel);
+  box-shadow: 0 5px 15px #0002;
+  font-size: 14px;
+  font-weight: 650;
+  touch-action: manipulation;
+}
+
+#exp-content {
+  padding-bottom: 45px;
+}
+
+@media(max-width:360px) {
+  #exp-grid {
+    gap: 24px 8px;
+  }
+  #exp-grid .exp-app {
+    font-size: 13px;
+  }
+}
+
+@media(hover:hover) and (pointer:fine) {
+  body > #exp-back {
+    left: auto;
+    right: 20px;
+    bottom: 20px;
+    transform: none;
+    height: 48px;
+  }
+}
+
+
+/* 156 — Full Workspace Apps */
+
+#experiment-page.exp-app-open {
+  min-height: 0;
+  padding-bottom: 0;
+}
+
+#experiment-page.exp-app-open #exp-content {
+  display: none;
+}
+
+html[data-eq-page="experiment"] #private-content {
+  padding-bottom: 110px;
+}
+
+#new.exp-host {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+#new.exp-host > :not(.dashboard-layout):not(.exp-selected) {
+  display: none !important;
+}
+
+#new.exp-host .dashboard-layout {
+  display: flex !important;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#new.exp-host .dashboard-layout > :is(.dashboard-left,.dashboard-right) {
+  display: flex !important;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+}
+
+#new.exp-host .dashboard-layout > :not(:has(> .exp-selected)) {
+  display: none !important;
+}
+
+#new.exp-host .dashboard-layout:not(:has(.exp-selected)) {
+  display: none !important;
+}
+
+#new.exp-host :is(.dashboard-left,.dashboard-right)
+  > :not(.exp-selected) {
+  display: none !important;
+}
+
+
+
+html[data-eq-page="experiment"] .exp-extra {
+  max-width: 800px;
+  margin: 12px auto;
+  box-sizing: border-box;
+}
+
+body > #exp-edit {
+  position: fixed;
+  bottom: calc(12px + env(safe-area-inset-bottom,0px));
+  left: 18px;
+  z-index: 1005;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  min-width: 46px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0;
+  margin: 0;
+  background: var(--panel);
+  color: var(--accent);
+  box-shadow: 0 4px 15px #0002;
+  touch-action: manipulation;
+}
+
+body > #exp-edit[hidden] {
+  display: none !important;
+}
+
+#exp-edit[aria-pressed="true"] {
+  background: var(--accent) !important;
+  color: var(--panel) !important;
+}
+
+html.exp-workspace-editing #exp-grid {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html.exp-workspace-editing .exp-app {
+  touch-action: none;
+  cursor: grab;
+}
+
+html.exp-workspace-editing .exp-icon {
+  animation: exp-wiggle .25s ease-in-out infinite alternate;
+}
+
+html.exp-workspace-editing .exp-app:nth-child(even) .exp-icon {
+  animation-delay: -.125s;
+}
+
+#exp-grid .exp-dragging {
+  opacity: .2;
+}
+
+.exp-drag-ghost {
+  position: fixed !important;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  z-index: 99999;
+  pointer-events: none !important;
+  background: transparent;
+  border: 0;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 650;
+  padding: 0;
+  margin: 0;
+  transform: scale(1.08);
+}
+
+.exp-drag-ghost .exp-icon {
+  width: clamp(74px,22vw,100px);
+  font-size: 37px;
+  box-shadow: 0 12px 25px #0004;
+}
+
+@keyframes exp-wiggle {
+  from {transform: rotate(-1.5deg);}
+  to {transform: rotate(1.5deg);}
+}
+
+@media(hover:hover) and (pointer:fine) {
+  body > #exp-edit {
+    bottom: 20px;
+    left: 20px;
+    width: 48px;
+    height: 48px;
+  }
+}
+
+
+/* 157 — Phone-style Workspace */
+
+html[data-eq-page="experiment"]
+body:has(#private-content:not([hidden])) > header {
+  display: none !important;
+}
+
+#experiment-page.exp-launcher {
+  min-height: 0;
+  padding: 18px 16px 0;
+}
+
+#exp-clock-widget {
+  gap: 0;
+  padding: 10px 0 18px;
+  text-align: center;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#exp-clock-date {
+  font-size: 15px;
+  font-weight: 550;
+  color: var(--muted);
+  letter-spacing: .025em;
+}
+
+.exp-clock-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 7px;
+}
+
+#exp-clock-time {
+  font-family: -apple-system,BlinkMacSystemFont,
+    "Segoe UI",sans-serif;
+  font-size: clamp(64px,19vw,100px);
+  font-weight: 300;
+  letter-spacing: -.065em;
+  line-height: 1.18;
+}
+
+#exp-clock-seconds {
+  font-size: 21px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
+#new.exp-launcher {
+  max-width: 800px;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 auto !important;
+  padding: 0 12px 70px !important;
+}
+
+#new.exp-launcher .dashboard-layout {
+  margin-top: 0 !important;
+}
+
+#new.exp-launcher .simple-emotions {
+  margin-top: 4px;
+  margin-bottom: 10px;
+}
+
+#new.exp-launcher #exp-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 26px 12px;
+  padding: 25px 5px 15px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#new.exp-launcher #exp-grid .exp-icon {
+  width: clamp(70px,21vw,98px);
+}
+
+#new.exp-launcher #exp-grid .exp-app {
+  font-size: 15px;
+}
+
+#new.exp-launcher #exp-grid[hidden] {
+  display: none !important;
+}
+
+@media(min-width:900px) {
+  #new.exp-launcher #exp-grid {
+    grid-template-columns: repeat(4,minmax(0,1fr));
+  }
+
+  #exp-clock-widget {
+    padding-top: 18px;
+    padding-bottom: 24px;
+  }
+}
+
+@media(max-width:360px) {
+  #exp-clock-time {
+    font-size: 65px;
+  }
+
+  #new.exp-launcher #exp-grid .exp-app {
+    font-size: 13px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  html.exp-workspace-editing .exp-icon {
+    animation: none;
+  }
+}

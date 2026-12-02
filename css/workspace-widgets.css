@@ -161,9 +161,9 @@ html.eq163-wallpaper-active {
     var(--eq163-wallpaper) !important;
 
   background-size: cover !important;
-  background-position: center !important;
-  background-repeat: no-repeat !important;
-  background-attachment: fixed !important;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
   min-height: 100%;
 }
 

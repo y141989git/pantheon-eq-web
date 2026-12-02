@@ -1,4 +1,3 @@
-
 (() => {
   const $ = id => document.getElementById(id);
   const root = document.documentElement;
@@ -68,11 +67,10 @@
   let restored = [];
   let details = [];
   let previousHome = null;
+  let restoreAnalytics;
 
 
-  const clockWidget = $("exp-clock-widget");
-  const clockTime = $("exp-clock-time");
-  const clockDate = $("exp-clock-date");
+  const clock = initWorkspaceClock();
   const footer = $("exp-footer");
   const sharedSearch = $("google-search-module");
   const sharedMusic = $("music-mini-module");
@@ -83,50 +81,6 @@
   sharedSearch.before(searchAnchor);
   sharedMusic.before(musicAnchor);
 
-  const clockStyles = [
-    "minimal","classic","bold","digital","editorial"
-  ];
-
-  const clockNames = [
-    "Minimal","Classic","Bold","Digital","Editorial"
-  ];
-
-  const clockKey = "eq-workspace-clock-style";
-  let clockStyle = 0;
-
-  try {
-    const saved = localStorage.getItem(clockKey);
-    const index = clockStyles.indexOf(saved);
-    if(index >= 0) clockStyle = index;
-  } catch {}
-
-  function applyClockStyle() {
-    clockWidget.dataset.clockStyle = clockStyles[clockStyle];
-
-    $("exp-clock-dots").querySelectorAll("i")
-      .forEach((dot,index)=>{
-        dot.classList.toggle("active",index===clockStyle);
-      });
-
-    try {
-      localStorage.setItem(clockKey,clockStyles[clockStyle]);
-    } catch {}
-
-    updateClock();
-  }
-
-  clockWidget.addEventListener("click",()=>{
-    clockStyle = (clockStyle+1)%clockStyles.length;
-    applyClockStyle();
-
-    if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
-      clockWidget.animate(
-        [{opacity:.45},{opacity:1}],
-        {duration:200,easing:"ease-out"}
-      );
-    }
-  });
-
   const moodForm = home.querySelector("form[action='/add']");
   const gridAnchor = document.createComment("workspace-grid");
   grid.before(gridAnchor);
@@ -134,47 +88,6 @@
   let launcherMounted = false;
   let launcherHomeHidden = true;
 
-
-  function updateClock() {
-    if(clockWidget.hidden) return;
-
-    const now = new Date();
-
-    const hours = String(now.getHours()).padStart(2,"0");
-    const minutes = String(now.getMinutes()).padStart(2,"0");
-    const value = hours+":"+minutes;
-
-    if(clockTime.textContent!==value) {
-      clockTime.textContent = value;
-      clockTime.dateTime = value;
-    }
-
-    const date = now.toLocaleDateString("ru-RU",{
-      weekday:"long",
-      day:"numeric",
-      month:"long"
-    });
-
-    const formatted =
-      date.charAt(0).toUpperCase()+date.slice(1);
-
-    if(clockDate.textContent!==formatted){
-      clockDate.textContent = formatted;
-    }
-
-    clockWidget.setAttribute(
-      "aria-label",
-      value+". Стиль "+clockNames[clockStyle]+
-      ". Нажмите для смены дизайна"
-    );
-  }
-
-  applyClockStyle();
-  setInterval(updateClock,1000);
-
-  document.addEventListener("visibilitychange",()=>{
-    if(!document.hidden) updateClock();
-  });
 
   function showLauncher() {
     if (current || launcherMounted) return;
@@ -204,10 +117,7 @@
     );
     footer.hidden = false;
 
-    grid.hidden = false;
-    clockWidget.hidden = false;
-
-    updateClock();
+    clock.show();
   }
 
   function hideLauncher() {
@@ -234,7 +144,7 @@
     page.classList.remove("exp-launcher");
 
     home.hidden = launcherHomeHidden;
-    clockWidget.hidden = true;
+    clock.hide();
   }
 
   window.showEqWorkspaceLauncher = showLauncher;
@@ -293,8 +203,8 @@
   }
 
   function closeApp() {
-    window.eqRestoreAnalytics161?.();
-    window.eqRestoreAnalytics161=null;
+    restoreAnalytics?.();
+    restoreAnalytics = undefined;
     if (editing) setEditing(false);
     hideLauncher();
 
@@ -434,7 +344,7 @@
         const marker=document.createComment("v161-calendar-position");
         analytics.before(marker);
         calendar.before(analytics);
-        window.eqRestoreAnalytics161=()=>{
+        restoreAnalytics=()=>{
           marker.replaceWith(analytics);
         };
       }
@@ -567,82 +477,4 @@
   page.querySelector(".exp-header").hidden = true;
   renderGrid();
   showLauncher();
-})();
-
-// WORKSPACE_SWIPE_153
-(() => {
-  let touch = null;
-  const root = document.documentElement;
-
-  document.addEventListener("touchstart", e => {
-    touch = null;
-
-    if (e.touches.length !== 1) return;
-    if (document.getElementById("experiment-page")
-        .classList.contains("exp-editing")) return;
-    if (document.getElementById("private-content").hidden) return;
-    if (!["home","experiment"].includes(root.dataset.eqPage)) return;
-    const launcher = root.dataset.eqPage==="experiment" &&
-      document.getElementById("experiment-page")
-        .classList.contains("exp-launcher");
-
-    const swipeSurface = launcher &&
-      e.target.closest("#exp-grid,#exp-clock-widget");
-
-    if (!swipeSurface &&
-        e.target.closest("input,textarea,select,button,a,details,[contenteditable],label")) return;
-    if (document.getElementById("new").classList.contains("eq-order-edit")) return;
-
-    const t = e.touches[0];
-    if (t.clientX < 12 || t.clientX > innerWidth - 12) return;
-
-    touch = {
-      x: t.clientX,
-      y: t.clientY,
-      time: performance.now()
-    };
-  }, {passive:true});
-
-  document.addEventListener("touchcancel", () => {
-    touch = null;
-  }, {passive:true});
-
-  document.addEventListener("touchend", e => {
-    if (!touch) return;
-
-    const t = e.changedTouches[0];
-    const dx = t.clientX - touch.x;
-    const dy = t.clientY - touch.y;
-    const elapsed = performance.now() - touch.time;
-    touch = null;
-
-    if (elapsed > 650) return;
-    if (Math.abs(dx) < 85) return;
-    if (Math.abs(dx) < Math.abs(dy) * 2) return;
-
-    if (root.dataset.eqPage === "home" && dx > 0) {
-      if(e.cancelable) e.preventDefault();
-      openEqPage("experiment");
-      animatePage("experiment-page", -24);
-    } else if (root.dataset.eqPage === "experiment" && dx < 0) {
-      if(e.cancelable) e.preventDefault();
-      if(window.returnEqWorkspace160?.()){
-        animatePage("experiment-page",24);
-      }else{
-        openEqPage("home");
-        animatePage("new",24);
-      }
-    }
-  }, {passive:false});
-
-  function animatePage(id, x) {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    document.getElementById(id)?.animate(
-      [
-        {opacity:.45, transform:`translateX(${x}px)`},
-        {opacity:1, transform:"translateX(0)"}
-      ],
-      {duration:190, easing:"ease-out"}
-    );
-  }
 })();

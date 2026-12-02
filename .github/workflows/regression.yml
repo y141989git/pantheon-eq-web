@@ -1,0 +1,56 @@
+name: Regression checks
+
+on:
+  push:
+    paths:
+      - 'docs/**'
+      - '!docs/news.json'
+      - 'css/**'
+      - 'js/**'
+      - 'supabase/**'
+      - 'scripts/**'
+      - 'app.py'
+      - 'static/**'
+      - 'templates/**'
+      - 'index.html'
+      - 'sw.js'
+      - 'manifest.webmanifest'
+      - 'icon.svg'
+      - 'tests/**'
+      - 'package*.json'
+      - '.github/workflows/regression.yml'
+  pull_request:
+    paths:
+      - 'docs/**'
+      - '!docs/news.json'
+      - 'css/**'
+      - 'js/**'
+      - 'supabase/**'
+      - 'scripts/**'
+      - 'app.py'
+      - 'static/**'
+      - 'templates/**'
+      - 'index.html'
+      - 'sw.js'
+      - 'manifest.webmanifest'
+      - 'icon.svg'
+      - 'tests/**'
+      - 'package*.json'
+      - '.github/workflows/regression.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium --only-shell
+      - run: npm test
