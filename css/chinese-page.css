@@ -1,0 +1,96 @@
+/* 165 — выделенный экран китайского языка */
+
+#chinese-grammar165[hidden] {
+  display: none;
+}
+
+html[data-eq-page="chinese"] #new {
+  max-width: 800px;
+  width: 100%;
+  margin-inline: auto;
+  padding-bottom: 90px;
+}
+
+html[data-eq-page="chinese"] #new >
+:not(.dashboard-layout):not(#chinese-grammar165) {
+  display: none !important;
+}
+
+html[data-eq-page="chinese"] #new .dashboard-layout {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) !important;
+  gap: 12px;
+}
+
+html[data-eq-page="chinese"] #new .dashboard-layout >
+:is(.dashboard-left,.dashboard-right) {
+  display: contents !important;
+}
+
+html[data-eq-page="chinese"] #new .dashboard-layout >
+:is(.dashboard-left,.dashboard-right) >
+:not(.chinese-daily) {
+  display: none !important;
+}
+
+html[data-eq-page="chinese"] #new .dashboard-layout .chinese-daily {
+  margin: 0;
+  order: 1;
+}
+
+html[data-eq-page="chinese"] #new .dashboard-layout #site-chinese-card {
+  order: 2;
+}
+
+#chinese-grammar165 {
+  padding-top: 12px;
+}
+
+.eq165-grammar-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 12px;
+  text-align: left;
+}
+
+.eq165-grammar-card .daily-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.eq165-grammar-card .daily-heading button {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  margin: 0;
+  border-radius: 10px;
+}
+
+.eq165-pattern {
+  color: var(--accent);
+  font-size: 1.05rem;
+}
+
+.eq165-grammar-card .eq165-hanzi {
+  color: var(--text);
+  font-size: clamp(24px,6.8vw,32px);
+  line-height: 1.65;
+  margin: 8px 0;
+}
+
+.eq165-grammar-card .eq165-pinyin {
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.5;
+  margin: 6px 0;
+}
+
+.eq165-grammar-card .eq165-translation {
+  font-size: .95rem;
+  line-height: 1.5;
+  margin: 8px 0 0;
+}

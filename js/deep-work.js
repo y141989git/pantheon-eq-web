@@ -1,5 +1,5 @@
-import { db } from "./database.js?v=164";
-import { transition } from "./deep-work-state.js?v=164";
+import { db } from "./database.js?v=165";
+import { transition } from "./deep-work-state.js?v=165";
 
 const $ = (id) => document.getElementById(id);
 const card = $("deep-work-card");
@@ -561,79 +561,3 @@ setInterval(() => {
 }, 4000);
 syncInputs();
 render();
-// Reachability: only the home screen and coarse-pointer phones, with a threshold.
-const phone = matchMedia("(max-width:700px) and (pointer:coarse)");
-let touch = null,
-  offset = 0;
-function move(px) {
-  offset = Math.max(0, Math.min(innerHeight * 0.38, px));
-  home.style.setProperty("--eq-reach", offset + "px");
-  home.classList.toggle("eq-reach-active", offset > 0);
-}
-function closeReach() {
-  touch = null;
-  move(0);
-}
-document.addEventListener(
-  "touchstart",
-  (e) => {
-    touch = null;
-    if (document.documentElement.dataset.eqPage !== "home") return;
-    if (
-      !phone.matches ||
-      !home.getClientRects().length ||
-      home.classList.contains("eq-order-edit") ||
-      e.touches.length !== 1 ||
-      scrollY > 3 ||
-      !home.contains(e.target) ||
-      e.target.closest("textarea,select,button,input,a,details")
-    )
-      return;
-    const t = e.touches[0];
-    touch = { x: t.clientX, y: t.clientY, from: offset, drag: false };
-  },
-  { passive: true },
-);
-document.addEventListener(
-  "touchmove",
-  (e) => {
-    if (!touch || e.touches.length !== 1) return;
-    const t = e.touches[0],
-      dx = t.clientX - touch.x,
-      dy = t.clientY - touch.y;
-    if (!touch.drag) {
-      if (Math.abs(dx) > Math.abs(dy) || (dy < 0 && !offset)) {
-        touch = null;
-        return;
-      }
-      if (Math.abs(dy) < 14) return;
-      touch.drag = true;
-    }
-    if (e.cancelable) e.preventDefault();
-    move(touch.from + dy * 0.85);
-  },
-  { passive: false },
-);
-document.addEventListener(
-  "touchend",
-  () => {
-    if (touch?.drag) move(offset > 60 ? innerHeight * 0.32 : 0);
-    touch = null;
-  },
-  { passive: true },
-);
-document.addEventListener("touchcancel", closeReach, { passive: true });
-home.addEventListener("change", (e) => {
-  if (e.target.matches('input[name="emotion"]')) closeReach();
-});
-window.addEventListener(
-  "scroll",
-  () => {
-    if (scrollY > 30 && !touch && offset) closeReach();
-  },
-  { passive: true },
-);
-phone.addEventListener("change", closeReach);
-new MutationObserver(() => {
-  if (offset && !home.getClientRects().length) closeReach();
-}).observe(home, { attributes: true, attributeFilter: ["hidden"] });

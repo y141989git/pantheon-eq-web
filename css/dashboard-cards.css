@@ -828,3 +828,89 @@ html[data-theme="dark"] #site-chinese-card::before{opacity:.18;}
 #relax-play{border-radius:14px;min-width:38px;min-height:38px;background:linear-gradient(145deg,var(--panel),color-mix(in srgb,var(--accent) 18%,var(--panel)));color:var(--accent);font-size:18px;transition:scale .15s;}#relax-play:active{scale:.93;}#relax-credit{position:relative;font-size:12px;}#relax-credit small{position:absolute;right:0;top:100%;width:220px;padding:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;z-index:100;}#relax-status:empty{display:none;}#relax-status{text-align:center;font-size:12px;}
 
 #relax-next{border-radius:14px;min-width:38px;min-height:38px;background:linear-gradient(145deg,var(--panel),color-mix(in srgb,var(--accent) 18%,var(--panel)));color:var(--accent);font-size:18px;transition:scale .15s;}#relax-next:active{scale:.93;}#relax-credit small{max-height:50vh;overflow:auto;}
+
+/* 165 — увеличенная типографика финансов */
+
+#finance-card {
+  text-align: left;
+}
+
+#finance-card .daily-heading {
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+}
+
+#finance-card .daily-heading > strong {
+  font-size: 1.2rem;
+  text-align: left;
+}
+
+#finance-summary {
+  text-align: left;
+}
+
+#finance-summary > small {
+  font-size: .95rem;
+}
+
+#finance-card .finance-amount {
+  font-size: 2rem;
+}
+
+#finance-card .finance-subtotal {
+  font-size: 1rem;
+  text-align: left;
+}
+
+#finance-card .finance-section summary {
+  font-size: 1rem;
+  font-weight: 650;
+  text-align: left;
+  justify-content: flex-start;
+}
+
+#finance-payments .finance-payment {
+  font-size: clamp(.85rem,3.8vw,1rem);
+  line-height: 1.4;
+}
+
+#finance-payments .finance-table-head {
+  font-size: clamp(.78rem,3.4vw,.9rem);
+  font-weight: 650;
+  opacity: .85;
+}
+
+#finance-payments .finance-payment > * {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+#finance-accounts .finance-account-row {
+  font-size: clamp(.85rem,3.8vw,1rem);
+  line-height: 1.4;
+}
+
+#finance-accounts .finance-account-head {
+  font-size: clamp(.78rem,3.4vw,.9rem);
+}
+
+#finance-accounts .finance-account-row > :nth-child(2),
+#finance-accounts .finance-account-row > :nth-child(3) {
+  text-align: left;
+  justify-self: stretch;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+#finance-accounts {
+  grid-template-columns:
+    minmax(0,1fr)
+    minmax(0,.8fr)
+    minmax(0,1fr);
+}
+
+#finance-updated {
+  font-size: .85rem;
+  text-align: left;
+}

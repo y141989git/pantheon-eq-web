@@ -9,7 +9,6 @@
 }
 
 #eq162-clock-row[hidden],
-#eq162-wallpaper[hidden],
 #eq162-focus[hidden] {
   display: none !important;
 }
@@ -55,10 +54,7 @@
 }
 
 #eq162-play,
-#eq162-pip,
-#eq162-wall-change,
-#eq162-wall-hide,
-#eq162-wall-auto {
+#eq162-pip {
   cursor: pointer;
   border: 1px solid var(--line);
   color: inherit;
@@ -77,37 +73,6 @@
 #eq162-pip {
   width: 34px;
   font-size: 17px;
-}
-
-#eq162-wallpaper {
-  order: 4;
-  width: 100%;
-  margin: 8px 0;
-}
-
-#eq162-wall-art {
-  position: relative;
-  height: clamp(110px,22vw,220px);
-  border-radius: 22px;
-  overflow: hidden;
-  background-position: center;
-  background-size: cover;
-}
-
-#eq162-wall-art[hidden] {
-  display: none;
-}
-
-.eq162-wall-tools {
-  display: flex;
-  justify-content: flex-end;
-  gap: 6px;
-  padding-top: 7px;
-}
-
-.eq162-wall-tools button {
-  padding: 5px 12px;
-  font-size: 11px;
 }
 
 #new.exp-launcher > #exp-footer {
@@ -149,78 +114,6 @@
 /* ===================================
    PANTHEON EQ — VERSION 163
    =================================== */
-
-/* Полноэкранные обои рабочего стола */
-
-html.eq163-wallpaper-active {
-  background-image:
-    linear-gradient(
-      rgba(10,15,25,.22),
-      rgba(10,15,25,.38)
-    ),
-    var(--eq163-wallpaper) !important;
-
-  background-size: cover !important;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-  min-height: 100%;
-}
-
-html.eq163-wallpaper-active body,
-html.eq163-wallpaper-active #private-content,
-html.eq163-wallpaper-active #experiment-page,
-html.eq163-wallpaper-active #new.exp-launcher {
-  background: transparent !important;
-  background-image: none !important;
-}
-
-html.eq163-wallpaper-active #new.exp-launcher {
-  box-shadow: none !important;
-}
-
-html.eq163-wallpaper-active #exp-clock-widget,
-html.eq163-wallpaper-active #exp-grid .exp-app {
-  color: #fff !important;
-  text-shadow: 0 1px 5px rgba(0,0,0,.65);
-}
-
-html.eq163-wallpaper-active #exp-grid .exp-app {
-  background: transparent !important;
-}
-
-html.eq163-wallpaper-active #google-search-module,
-html.eq163-wallpaper-active #music-mini-module,
-html.eq163-wallpaper-active #eq162-focus {
-  background: rgba(25,30,43,.76) !important;
-  color: #fff !important;
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-}
-
-/* Убираем отдельную картинку внизу */
-
-#eq162-wall-art {
-  display: none !important;
-}
-
-#eq162-wallpaper {
-  margin: 0 !important;
-  padding: 0 !important;
-  background: transparent !important;
-}
-
-#eq162-wallpaper .eq162-wall-tools {
-  justify-content: center;
-  padding: 8px 0;
-  gap: 8px;
-}
-
-html.eq163-wallpaper-active .eq162-wall-tools button {
-  background: rgba(25,30,43,.72);
-  color: #fff;
-  backdrop-filter: blur(12px);
-}
 
 /* Компактный таймер Android */
 

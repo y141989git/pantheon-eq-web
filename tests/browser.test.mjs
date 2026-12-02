@@ -197,35 +197,34 @@ browserTest(
 );
 
 browserTest(
-  "desktop workspace shortcuts, wallpaper, icon order and trackpad direction",
+  "desktop workspace shortcuts, shared theme, icon order and trackpad direction",
   desktop,
   async (page) => {
     await login(page);
     await page.keyboard.press("Alt+Shift+ArrowRight");
     await wait(page, "#exp-grid");
-    await wait(page, "#eq162-wall-change");
-    const background = await page
-      .locator("html")
-      .evaluate((el) => el.style.getPropertyValue("--eq163-wallpaper"));
-    await page.locator("#eq162-wall-change").click();
-    assert.notEqual(
-      await page
-        .locator("html")
-        .evaluate((el) => el.style.getPropertyValue("--eq163-wallpaper")),
-      background,
-    );
-    await page.locator("#eq162-wall-hide").click();
     assert.equal(
-      await page
-        .locator("html")
-        .evaluate((el) => el.classList.contains("eq163-wallpaper-active")),
-      false,
+      await page.locator("#eq162-wall-change").count(), 0
     );
-    await page.locator("#eq162-wall-auto").click();
+
+    for (const app of [
+      "Мой китайский","PMP","Telegram",
+      "Звук","Я.Музыка","Google Tasks"
+    ]) {
+      assert.equal(
+        await page.locator(
+          `#exp-grid [data-app="${app}"]`
+        ).count(), 1
+      );
+    }
+
     assert.equal(
-      await page.locator("#eq162-wall-auto").getAttribute("aria-pressed"),
-      "true",
+      await page.locator("#exp-grid").evaluate(
+        el => getComputedStyle(el).gridTemplateColumns
+          .trim().split(/\s+/).length
+      ), 4
     );
+
     await page.locator("#exp-edit").click();
     assert.equal(
       await page.locator("#exp-edit").getAttribute("aria-pressed"),
@@ -516,4 +515,57 @@ browserTest(
       "focus",
     );
   },
+);
+
+
+browserTest(
+  "Chinese screen, shared cards and grammar rotation",
+  desktop,
+  async (page) => {
+    await login(page);
+
+    assert.ok(await page.locator("#quick-apps").isHidden());
+    assert.ok(await page.locator("#my-projects").isHidden());
+
+    await page.keyboard.press("Alt+Shift+ArrowLeft");
+
+    await until(page, () =>
+      document.documentElement.dataset.eqPage === "chinese"
+    );
+
+    await wait(page, "#chinese-grammar165");
+
+    assert.equal(
+      await page.locator(".chinese-daily:visible").count(), 2
+    );
+
+    assert.equal(
+      await page.locator(".eq165-grammar-card:visible").count(), 2
+    );
+
+    const grammar = page.locator(
+      '[data-grammar-level="4"]'
+    );
+
+    const before = await grammar.locator(
+      ".eq165-hanzi"
+    ).textContent();
+
+    await grammar.locator("button").click();
+
+    assert.notEqual(
+      await grammar.locator(".eq165-hanzi").textContent(),
+      before
+    );
+
+    await page.keyboard.press("Alt+Shift+ArrowRight");
+
+    await until(page, () =>
+      document.documentElement.dataset.eqPage === "home"
+    );
+
+    assert.ok(
+      await page.locator("#chinese-grammar165").isHidden()
+    );
+  }
 );

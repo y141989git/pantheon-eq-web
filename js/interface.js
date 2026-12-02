@@ -100,6 +100,7 @@ document.addEventListener("keydown", event => {
 
 const eqPages = {
   home: ["#new"], experiment: ["#experiment-page"],
+  chinese: ["#new","#chinese-grammar165"],
   history: ["#diary-tabs","#history","#calendar","#analytics"], appearance: ["#appearance"], coffee:["#coffee-page"], favorites:["#favorites-page"], music:["#music-page"]
 };
 
@@ -161,6 +162,10 @@ document.querySelectorAll("[data-page]").forEach(button => {
       requestAnimationFrame(()=>window.openDeepWork154?.());
       return;
     }
+    if (["apps","projects"].includes(button.dataset.page)) {
+      openEqPage("experiment");
+      return;
+    }
     const targets={trends:"my-trends",phrases:"phrases-start",projects:"my-projects",news:"personal-news",finance:"finance-card",apps:"quick-apps"};
     const target=targets[button.dataset.page];
     if (target) {
@@ -185,7 +190,7 @@ document.getElementById("diary-shortcut")?.addEventListener("click",()=>{
 });
 document.getElementById("brand-home")?.addEventListener("click",()=>{
  if(document.getElementById("private-content").hidden)return;
- if(!document.getElementById("new").hidden){const choices=eqPalettes.filter(p=>p!==eqPalette);eqPalette=choices[Math.floor(Math.random()*choices.length)];applyAppearance();}else openEqPage("home");
+ if(root.dataset.eqPage==="home"){const choices=eqPalettes.filter(p=>p!==eqPalette);eqPalette=choices[Math.floor(Math.random()*choices.length)];applyAppearance();}else openEqPage("home");
  document.querySelector(".eq-navigation").hidden=true;
  document.getElementById("compact-menu").setAttribute("aria-expanded","false");
 });

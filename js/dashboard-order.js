@@ -7,8 +7,6 @@
   const cards = [
     ...left.children,
     ...right.children,
-    document.getElementById("quick-apps"),
-    document.getElementById("my-projects"),
   ].filter((c) => c && c.id !== "deep-work-card" && c.id !== "my-trends");
   const legacyCards = cards.filter((c) => c.id !== "site-chinese-card");
   cards.forEach((c) => {

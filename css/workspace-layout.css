@@ -456,3 +456,29 @@ body:has(#private-content:not([hidden])) > header {
     animation: none;
   }
 }
+
+/* 165 — четыре плитки на всех устройствах */
+#new.exp-launcher #exp-grid {
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 20px 8px;
+  padding-inline: 0;
+}
+
+#new.exp-launcher #exp-grid .exp-icon {
+  width: min(100%,88px);
+  aspect-ratio: 1;
+  font-size: clamp(20px,7vw,34px);
+}
+
+#new.exp-launcher #exp-grid .exp-app {
+  font-size: clamp(10px,3vw,14px);
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* Ссылки доступны только через плитки и меню проектов */
+#new #quick-apps[hidden],
+#new #my-projects[hidden] {
+  display: none !important;
+}

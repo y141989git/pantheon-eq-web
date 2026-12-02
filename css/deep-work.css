@@ -54,7 +54,6 @@
 #dw-floating:has(#dw-float-panel:not([hidden])){z-index:1010}
 @media(min-width:701px) and (pointer:fine){#dw-floating{bottom:22px}}
 @media(max-width:700px) and (pointer:coarse){
- #new.eq-reach-active .dashboard-layout{margin-top:var(--eq-reach,0px);overflow-anchor:none}
  .dw-surface .dw-tile{min-height:55px}
  .dw-surface .dw-main button{flex-basis:39px;height:42px}
  #dw-float-toggle{min-height:48px}

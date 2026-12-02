@@ -1,5 +1,5 @@
 
-import {db, getSession} from "./database.js?v=164";
+import {db, getSession} from "./database.js?v=165";
 
 const card = document.getElementById("finance-card");
 const summary = document.getElementById("finance-summary");

@@ -5,22 +5,23 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pantheon EQ</title>
-<link rel="stylesheet" href="css/base.css?v=164">
-<link rel="stylesheet" href="css/dashboard-layout.css?v=164">
-<link rel="stylesheet" href="css/appearance.css?v=164">
-<link rel="stylesheet" href="css/dashboard-cards.css?v=164">
-<link rel="stylesheet" href="css/chrome.css?v=164">
-<link rel="stylesheet" href="css/deep-work.css?v=164">
-<link rel="manifest" href="manifest.webmanifest?v=164">
-<link rel="stylesheet" href="css/workspace-layout.css?v=164">
-<link rel="stylesheet" href="css/workspace-clock-controls.css?v=164">
-<link rel="stylesheet" href="css/workspace-apps.css?v=164">
-<link rel="stylesheet" href="css/workspace-widgets.css?v=164">
+<link rel="stylesheet" href="css/base.css?v=165">
+<link rel="stylesheet" href="css/dashboard-layout.css?v=165">
+<link rel="stylesheet" href="css/appearance.css?v=165">
+<link rel="stylesheet" href="css/dashboard-cards.css?v=165">
+<link rel="stylesheet" href="css/chrome.css?v=165">
+<link rel="stylesheet" href="css/deep-work.css?v=165">
+<link rel="manifest" href="manifest.webmanifest?v=165">
+<link rel="stylesheet" href="css/workspace-layout.css?v=165">
+<link rel="stylesheet" href="css/workspace-clock-controls.css?v=165">
+<link rel="stylesheet" href="css/workspace-apps.css?v=165">
+<link rel="stylesheet" href="css/workspace-widgets.css?v=165">
+<link rel="stylesheet" href="css/chinese-page.css?v=165">
 </head>
 <body>
 <header>
   <button type="button" class="brand" id="brand-home" aria-label="Сменить оформление или вернуться на главную" title="Сменить цвет оформления">
-    <span class="ys-mark" aria-label="YS"><svg viewBox="0 0 88 48" aria-hidden="true"><path d="M12 9L28 26L44 9M28 26V39M74 12C68 6 51 7 51 18C51 29 75 20 75 32C75 43 56 43 49 36" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-version" aria-label="Версия 163">164</span>
+    <span class="ys-mark" aria-label="YS"><svg viewBox="0 0 88 48" aria-hidden="true"><path d="M12 9L28 26L44 9M28 26V39M74 12C68 6 51 7 51 18C51 29 75 20 75 32C75 43 56 43 49 36" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-version" aria-label="Версия 163">165</span>
   </button>
 
 <button type="button" id="header-motivation" title="Следующая мотивационная фраза" aria-label="Следующая мотивационная фраза"></button><div class="header-actions">
@@ -108,10 +109,11 @@
 <button type="button" data-page="history">▤<span>Дневник</span></button>
 <button type="button" data-page="coffee">☕<span>Кофе</span></button>
 <button type="button" data-page="favorites">★<span>Избранное</span></button>
-<button type="button" data-page="appearance">◈<span>Настройки <small class="menu-version">164</small></span></button>
+<button type="button" data-page="appearance">◈<span>Настройки <small class="menu-version">165</small></span></button>
 <span class="nav-section-divider" aria-hidden="true"></span>
 <button type="button" data-page="timer">◷<span>Таймер</span></button><button type="button" data-page="experiment">▦<span>Рабочий стол</span></button><button type="button" data-page="home">⌂<span>Главная</span></button>
 <button type="button" data-page="projects">▣<span>Проекты</span></button>
+<button type="button" data-page="chinese">汉<span>Китайский</span></button>
 <button type="button" data-page="phrases">💬<span>Фразы</span></button>
 <button type="button" data-page="trends">📊<span>Тренды</span></button>
 <button type="button" data-page="news">📰<span>Новости</span></button>
@@ -892,7 +894,30 @@
 </div>
 </div>
 
-<section id="google-search-module" class="shared-module">
+<section id="chinese-grammar165" hidden>
+      <article class="eq165-grammar-card" data-grammar-level="4">
+        <div class="daily-heading">
+          <small>ГРАММАТИКА · HSK 4</small>
+          <button type="button" aria-label="Следующий пример HSK 4">↻</button>
+        </div>
+        <strong class="eq165-pattern"></strong>
+        <p class="eq165-hanzi" lang="zh-CN"></p>
+        <p class="eq165-pinyin"></p>
+        <p class="eq165-translation"></p>
+      </article>
+      <article class="eq165-grammar-card" data-grammar-level="5">
+        <div class="daily-heading">
+          <small>ГРАММАТИКА · HSK 5</small>
+          <button type="button" aria-label="Следующий пример HSK 5">↻</button>
+        </div>
+        <strong class="eq165-pattern"></strong>
+        <p class="eq165-hanzi" lang="zh-CN"></p>
+        <p class="eq165-pinyin"></p>
+        <p class="eq165-translation"></p>
+      </article>
+    </section>
+
+    <section id="google-search-module" class="shared-module">
   <form id="eq-google-search"
         action="https://www.google.com/search"
         method="get" target="_blank" rel="noopener">
@@ -1034,11 +1059,11 @@
 </section>
 
 <div class="account-bar bottom-account">
-  <small id="sync-status">Подключение...</small><small class="footer-version">164</small>
+  <small id="sync-status">Подключение...</small><small class="footer-version">165</small>
   <button id="logout" class="theme">↪</button>
 </div>
 
-<div id="quick-apps" class="quick-apps">
+<div id="quick-apps" class="quick-apps" hidden>
   <small>БЫСТРЫЙ ДОСТУП</small>
   <div class="quick-app-grid">
     <button type="button" data-app="zvuk">
@@ -1060,7 +1085,7 @@
   </div>
 </div>
 
-<section id="my-projects" class="my-projects">
+<section id="my-projects" class="my-projects" hidden>
     <small>МОИ ПРОЕКТЫ</small>
     <a class="project-link"
        href="https://y141989git.github.io/my-chinese-app/"
@@ -1109,28 +1134,28 @@
     aria-label="Меню" aria-expanded="false">☰</button>
 </div>
 
-<script src="js/interface.js?v=164"></script>
-<script defer src="js/entry-form.js?v=164"></script>
-<script defer src="js/appearance.js?v=164"></script>
-<script defer src="js/compact-navigation.js?v=164"></script>
-<script defer src="js/dashboard-extras.js?v=164"></script>
-<script defer src="js/personal-collections.js?v=164"></script>
-<script type="module" id="auth-module" src="js/cloud.js?v=164"></script>
-<script defer src="js/daily.js?v=164"></script>
-<script defer src="js/site-chinese.js?v=164"></script>
-<script type="module" src="js/finance.js?v=164"></script>
-<script defer src="js/news.js?v=164"></script>
-<script defer src="js/google-search.js?v=164"></script>
-<script defer src="js/relax.js?v=164"></script>
-<script defer src="js/trends.js?v=164"></script>
-<script defer src="js/facts.js?v=164"></script>
-<script defer src="js/dashboard-order.js?v=164"></script>
-<script defer src="js/release-history.js?v=164"></script>
-<script type="module" src="js/weather-push.js?v=164"></script>
-<script type="module" src="js/deep-work.js?v=164"></script>
-<script defer src="js/workspace-clock.js?v=164"></script>
-<script defer src="js/workspace.js?v=164"></script>
-<script defer src="js/workspace-gestures.js?v=164"></script>
+<script src="js/interface.js?v=165"></script>
+<script defer src="js/entry-form.js?v=165"></script>
+<script defer src="js/appearance.js?v=165"></script>
+<script defer src="js/compact-navigation.js?v=165"></script>
+<script defer src="js/dashboard-extras.js?v=165"></script>
+<script defer src="js/personal-collections.js?v=165"></script>
+<script type="module" id="auth-module" src="js/cloud.js?v=165"></script>
+<script defer src="js/daily.js?v=165"></script>
+<script defer src="js/site-chinese.js?v=165"></script>
+<script type="module" src="js/finance.js?v=165"></script>
+<script defer src="js/news.js?v=165"></script>
+<script defer src="js/google-search.js?v=165"></script>
+<script defer src="js/relax.js?v=165"></script>
+<script defer src="js/trends.js?v=165"></script>
+<script defer src="js/facts.js?v=165"></script>
+<script defer src="js/dashboard-order.js?v=165"></script>
+<script defer src="js/release-history.js?v=165"></script>
+<script type="module" src="js/weather-push.js?v=165"></script>
+<script type="module" src="js/deep-work.js?v=165"></script>
+<script defer src="js/workspace-clock.js?v=165"></script>
+<script defer src="js/workspace.js?v=165"></script>
+<script defer src="js/workspace-gestures.js?v=165"></script>
 
 <button id="exp-back" type="button" aria-label="На главную">
       <svg viewBox="0 0 24 24" width="24" height="24"
@@ -1141,7 +1166,7 @@
       <span>Домой</span>
     </button>
 
-<script defer src="js/workspace-focus.js?v=164"></script>
-<script defer src="js/workspace-wallpaper.js?v=164"></script>
+<script defer src="js/workspace-focus.js?v=165"></script>
+<script defer src="js/chinese-grammar.js?v=165"></script>
 </body>
 </html>

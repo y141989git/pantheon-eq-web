@@ -1,4 +1,4 @@
-import {db} from "./database.js?v=164";
+import {db} from "./database.js?v=165";
 
 const $ = id => document.getElementById(id);
 const status = $("push-status");

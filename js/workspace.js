@@ -46,8 +46,40 @@
       extra:["music-page"]
     },
     {
-      name:"Проекты", icon:"▣", color:"#7d8498",
-      selector:"#my-projects,#quick-apps"
+      name:"Мой китайский", icon:"学", color:"#527d68",
+      action:()=>window.open(
+        "https://y141989git.github.io/my-chinese-app/",
+        "_blank","noopener,noreferrer")
+    },
+    {
+      name:"PMP", icon:"PMP", color:"#254d75",
+      action:()=>window.open(
+        "https://y141989git.github.io/pantheon-pmp/",
+        "_blank","noopener,noreferrer")
+    },
+    {
+      name:"Telegram", icon:"➤", color:"#299ed5",
+      action:()=>document.querySelector(
+        '#quick-apps [data-app="telegram"]'
+      )?.click()
+    },
+    {
+      name:"Звук", icon:"≋", color:"#625ad9",
+      action:()=>document.querySelector(
+        '#quick-apps [data-app="zvuk"]'
+      )?.click()
+    },
+    {
+      name:"Я.Музыка", icon:"✳", color:"#c39524",
+      action:()=>document.querySelector(
+        '#quick-apps [data-app="music"]'
+      )?.click()
+    },
+    {
+      name:"Google Tasks", icon:"✓", color:"#4285f4",
+      action:()=>window.open(
+        "https://calendar.google.com/calendar/u/0/r/tasks",
+        "_blank","noopener,noreferrer")
     },
     {
       name:"Тренды", icon:"↗", color:"#9b62aa",
@@ -281,6 +313,10 @@
   function openApp(app) {
     if (editing) return;
     if (app.owner && root.dataset.financeAccess !== "owner") return;
+    if (app.action) {
+      app.action();
+      return;
+    }
     closeApp();
 
     current = app;
