@@ -144,3 +144,159 @@
     font-size: clamp(36px,12vw,60px);
   }
 }
+
+
+/* ===================================
+   PANTHEON EQ — VERSION 163
+   =================================== */
+
+/* Полноэкранные обои рабочего стола */
+
+html.eq163-wallpaper-active {
+  background-image:
+    linear-gradient(
+      rgba(10,15,25,.22),
+      rgba(10,15,25,.38)
+    ),
+    var(--eq163-wallpaper) !important;
+
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+  min-height: 100%;
+}
+
+html.eq163-wallpaper-active body,
+html.eq163-wallpaper-active #private-content,
+html.eq163-wallpaper-active #experiment-page,
+html.eq163-wallpaper-active #new.exp-launcher {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+html.eq163-wallpaper-active #new.exp-launcher {
+  box-shadow: none !important;
+}
+
+html.eq163-wallpaper-active #exp-clock-widget,
+html.eq163-wallpaper-active #exp-grid .exp-app {
+  color: #fff !important;
+  text-shadow: 0 1px 5px rgba(0,0,0,.65);
+}
+
+html.eq163-wallpaper-active #exp-grid .exp-app {
+  background: transparent !important;
+}
+
+html.eq163-wallpaper-active #google-search-module,
+html.eq163-wallpaper-active #music-mini-module,
+html.eq163-wallpaper-active #eq162-focus {
+  background: rgba(25,30,43,.76) !important;
+  color: #fff !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* Убираем отдельную картинку внизу */
+
+#eq162-wall-art {
+  display: none !important;
+}
+
+#eq162-wallpaper {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+#eq162-wallpaper .eq162-wall-tools {
+  justify-content: center;
+  padding: 8px 0;
+  gap: 8px;
+}
+
+html.eq163-wallpaper-active .eq162-wall-tools button {
+  background: rgba(25,30,43,.72);
+  color: #fff;
+  backdrop-filter: blur(12px);
+}
+
+/* Компактный таймер Android */
+
+@media (max-width: 700px) and (pointer: coarse) {
+
+  #dw-floating:not([hidden]) {
+    position: fixed !important;
+    top: calc(7px + env(safe-area-inset-top,0px)) !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: 12px !important;
+    transform: none !important;
+    width: 96px !important;
+    max-width: 96px !important;
+    z-index: 990;
+  }
+
+  #dw-float-toggle {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 1px !important;
+    width: 96px !important;
+    min-width: 0 !important;
+    height: 66px !important;
+    padding: 5px 4px !important;
+    box-sizing: border-box !important;
+    border-radius: 24px !important;
+    overflow: hidden;
+  }
+
+  #dw-float-clock {
+    order: 0 !important;
+    font-size: 28px !important;
+    line-height: 1.1 !important;
+    font-weight: 700 !important;
+    letter-spacing: -1px;
+    font-variant-numeric: tabular-nums;
+    width: 100%;
+    text-align: center;
+  }
+
+  #dw-float-category {
+    order: 1 !important;
+    font-size: 10px !important;
+    line-height: 1.2 !important;
+    max-width: 86px !important;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    text-align: center;
+    opacity: .8;
+  }
+
+  #dw-float-chevron,
+  #dw-float-toggle .dw-float-dot {
+    display: none !important;
+  }
+
+  #dw-float-panel:not([hidden]) {
+    position: absolute !important;
+    top: calc(100% + 8px) !important;
+    bottom: auto !important;
+    right: 0 !important;
+    left: auto !important;
+    width: min(340px,calc(100vw - 24px)) !important;
+    max-width: calc(100vw - 24px) !important;
+    box-sizing: border-box;
+  }
+}
+
+/* Ограничиваем системную горизонтальную прокрутку */
+
+@media (pointer: fine) {
+  html, body {
+    overscroll-behavior-x: none;
+  }
+}

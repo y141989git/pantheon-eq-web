@@ -294,8 +294,25 @@
 
     art.hidden = prefs.hidden;
 
-    art.style.backgroundImage =
+    const active =
+      root.dataset.eqPage === "experiment" &&
+      page.classList.contains("exp-launcher");
+
+    const image =
       `url("data:image/svg+xml,${encodeURIComponent(selected.svg)}")`;
+
+    root.classList.toggle(
+      "eq163-wallpaper-active",
+      active && !prefs.hidden
+    );
+
+    if(active && !prefs.hidden){
+      root.style.setProperty("--eq163-wallpaper",image);
+    }else{
+      root.style.removeProperty("--eq163-wallpaper");
+    }
+
+    art.hidden = true;
 
     art.setAttribute("aria-label", selected.name);
 
@@ -393,12 +410,12 @@
     if (Math.abs(accumulated) < 120) return;
 
     if (root.dataset.eqPage === "home" &&
-        accumulated < 0) {
+        accumulated > 0) {
       event.preventDefault();
       openEqPage("experiment");
       lastSwitch = now;
     } else if (root.dataset.eqPage === "experiment" &&
-               accumulated > 0) {
+               accumulated < 0) {
       event.preventDefault();
 
       if (!window.returnEqWorkspace160?.()) {
