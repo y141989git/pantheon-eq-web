@@ -1,4 +1,4 @@
-import { db } from "./database.js?v=165";
+import { db } from "./database.js?v=166";
 
 export function installAccountPreferences({ getAccount, getRevision }) {
   const $ = (selector) => document.querySelector(selector);

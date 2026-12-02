@@ -1,9 +1,9 @@
-import { db } from "./database.js?v=165";
-import { transition } from "./deep-work-state.js?v=165";
+import { db } from "./database.js?v=166";
+import { transition } from "./deep-work-state.js?v=166";
+import { createFocusStats } from "./deep-work-stats.js?v=166";
 
 const $ = (id) => document.getElementById(id);
 const card = $("deep-work-card");
-const home = $("new");
 const categories = ["Китайский", "PMP", "Работа", "Программирование"];
 const labelCategory = (value) =>
   value === "Программирование" ? "Вайбкод" : value;
@@ -67,7 +67,7 @@ let state = fresh(),
   reading = false,
   epoch = 0,
   dirty = false,
-  period = "day";
+  saveStatus = "";
 const key = () => "eq-deep-work-v149:" + account;
 const clamp = (v, min, max) =>
   Math.min(max, Math.max(min, Math.round(Number(v) || min)));
@@ -113,7 +113,14 @@ function remaining() {
         ? clamp($("dw-break").value, 1, 60) * 60000
         : 40 * 60000;
 }
-let statsSignature = "";
+const renderStats = createFocusStats({
+  summary: $("dw-today"),
+  panel: $("dw-stats"),
+  period: $("dw-period"),
+  container: $("dw-stats-list"),
+  categories,
+  labelCategory,
+});
 let renderedDay;
 const clock = $("dw-clock");
 const progress = $("dw-progress");
@@ -221,87 +228,16 @@ function render() {
   $("dw-status").textContent =
     mode === "cloud"
       ? navigator.onLine
-        ? "Облако"
+        ? saveStatus || "Облако"
         : "Нет сети · только просмотр"
       : mode === "local"
         ? "На устройстве · облако не настроено"
         : mode === "error"
           ? "Нет связи с облаком"
           : "Подключение…";
-  const now = new Date(),
-    today = new Date(
-      now.getFullYear(),
-      now.getMonth(),
-      now.getDate(),
-    ).getTime();
+  const now = new Date();
   renderedDay = now.toDateString();
-  const todays = state.history.filter((x) => x.at >= today);
-  $("dw-today").textContent =
-    todays.length +
-    " сесс. · " +
-    todays.reduce((n, x) => n + x.minutes, 0) +
-    " мин";
-  if ($("dw-stats").open) {
-    let start = today;
-    if (period === "week") {
-      const d = new Date(today);
-      d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
-      start = d.getTime();
-    }
-    if (period === "month")
-      start = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
-    const rows = state.history.filter((x) => x.at >= start);
-
-    const signature = JSON.stringify([account, period, rows]);
-    if (signature !== statsSignature) {
-      statsSignature = signature;
-      const container = $("dw-stats-list");
-      container.replaceChildren();
-      const minutes = rows.reduce((n, x) => n + x.minutes, 0);
-
-      const summary = document.createElement("div");
-      summary.className = "dw-stat-summary";
-
-      for (const [value, label] of [
-        [rows.length, "Сессий"],
-        [minutes, "Минут"],
-      ]) {
-        const metric = document.createElement("div");
-        const strong = document.createElement("strong");
-        const small = document.createElement("small");
-        strong.textContent = value;
-        small.textContent = label;
-        metric.append(strong, small);
-        summary.append(metric);
-      }
-      container.append(summary);
-
-      for (const category of [
-        ...categories,
-        ...(rows.some((x) => x.category === "Другое") ? ["Другое"] : []),
-      ]) {
-        const list = rows.filter((x) => x.category === category);
-        const total = list.reduce((n, x) => n + x.minutes, 0);
-        const row = document.createElement("div");
-        row.className = "dw-stat-row";
-
-        const heading = document.createElement("div");
-        const name = document.createElement("span");
-        const value = document.createElement("span");
-        name.textContent = labelCategory(category);
-        value.textContent = list.length + " · " + total + " мин";
-        heading.append(name, value);
-
-        const track = document.createElement("div");
-        track.className = "dw-stat-track";
-        const bar = document.createElement("div");
-        bar.style.width = (minutes ? (100 * total) / minutes : 0) + "%";
-        track.append(bar);
-        row.append(heading, track);
-        container.append(row);
-      }
-    }
-  }
+  renderStats(state.history, now);
 }
 function adopt(row) {
   if (
@@ -432,10 +368,8 @@ async function act(action) {
     notifyLocal(next);
     return;
   }
-  const previous = state,
-    previousDirty = dirty;
   busy = true;
-  state = next;
+  saveStatus = "Облако · сохранение…";
   render();
   try {
     const { data, error } = await db
@@ -450,17 +384,16 @@ async function act(action) {
     if (data) {
       dirty = false;
       adopt(data);
+      saveStatus = "Облако · сохранено";
       db.functions
         .invoke("weather-push", { body: { action: "deep-work-notify" } })
         .catch(() => {});
     } else {
-      state = previous;
-      dirty = previousDirty;
+      saveStatus = "Облако · состояние изменилось";
     }
   } catch {
     if (token === epoch) {
-      state = previous;
-      dirty = previousDirty;
+      saveStatus = "Облако · ошибка сохранения";
       console.warn("Deep Work: save failed");
     }
   } finally {
@@ -479,6 +412,7 @@ function accountChanged(id) {
   reading = false;
   dirty = false;
   revision = 0;
+  saveStatus = "";
   mode = id ? "loading" : "error";
   if (id) {
     try {
@@ -525,10 +459,7 @@ $("dw-preset").addEventListener("change", () => {
   $("dw-settings").open = false;
   render();
 });
-$("dw-period").addEventListener("change", () => {
-  period = $("dw-period").value;
-  render();
-});
+$("dw-period").addEventListener("change", render);
 $("dw-stats").addEventListener("toggle", render);
 window.addEventListener("storage", (e) => {
   if (account && mode === "local" && e.key === key()) {

@@ -94,3 +94,19 @@ html[data-eq-page="chinese"] #new .dashboard-layout #site-chinese-card {
   line-height: 1.5;
   margin: 8px 0 0;
 }
+
+/* V166 grammar */
+.eq166-grammar-count {
+  display:block;
+  margin-bottom:7px;
+  color:var(--muted);
+  font-size:.75rem;
+  font-variant-numeric:tabular-nums;
+}
+
+.eq166-grammar-description {
+  margin:6px 0 12px;
+  color:var(--muted);
+  font-size:.9rem;
+  line-height:1.5;
+}

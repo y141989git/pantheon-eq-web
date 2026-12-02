@@ -338,9 +338,12 @@ browserTest(
     await context.setOffline(false);
     await until(page, () => !document.querySelector("#dw-start").disabled);
     await page.keyboard.press("Alt+Shift+ArrowRight");
-    await wait(page, "#eq162-play");
-    await text(page, "#eq162-time", "39:55");
-    await page.locator("#eq162-play").click();
+    await wait(page, "#exp-clock-widget");
+    assert.equal(await page.locator("#eq162-play").count(),0);
+    await page.locator("#dw-float-toggle").click();
+    await wait(page, "#dw-start");
+    await text(page, "#dw-clock", "39:55");
+    await page.locator("#dw-start").click();
     await until(
       page,
       () => window.testDb.rows.deep_work_state[0]?.revision === 2,
@@ -349,7 +352,7 @@ browserTest(
       await page.locator("#dw-floating").getAttribute("data-phase"),
       "paused-focus",
     );
-    if (await page.locator("#eq162-pip").isVisible()) {
+    if (await page.locator("#dw-pip").isVisible()) {
       // Capture the browser API result without relying on a window manager.
       const pipAvailable = await page.evaluate(() => {
         const pip = window.documentPictureInPicture;
@@ -371,7 +374,7 @@ browserTest(
         return true;
       });
       assert.ok(pipAvailable);
-      await page.locator("#eq162-pip").click();
+      await page.locator("#dw-pip").click();
       await until(page, () => window.testPip || window.testPipFailure);
       assert.equal(
         await page.evaluate(() => window.testPipRequested?.width),
@@ -566,6 +569,81 @@ browserTest(
 
     assert.ok(
       await page.locator("#chinese-grammar165").isHidden()
+    );
+  }
+);
+
+browserTest(
+  "Interrupted focus is saved in cloud and displayed",
+  desktop,
+  async (page)=>{
+    await login(page);
+    await text(page,"#dw-status","Облако");
+
+    await page.locator("#dw-start").click();
+
+    await until(page,()=>
+      window.testDb.rows.deep_work_state[0]?.data.phase==="focus"
+    );
+
+    await until(page,()=>
+      document.querySelector("#dw-floating").dataset.phase==="focus"
+    );
+
+    await page.locator("#dw-float-toggle").click();
+    await page.locator("#dw-reset").click();
+
+    await until(page,()=>
+      window.testDb.rows.deep_work_state[0]?.data.history.some(
+        item=>item.status==="interrupted"
+      )
+    );
+
+    await until(page,()=>
+      document.querySelector("#dw-floating").hidden
+    );
+
+    await page.locator("#dw-stats summary").click();
+    await text(page,"#dw-stats-list","Прервана");
+    await text(page,"#dw-stats-list","Прервано");
+  }
+);
+
+browserTest(
+  "Mobile reachability restores emotion form position",
+  mobile,
+  async (page)=>{
+    await login(page);
+    await page.evaluate(()=>window.scrollTo(0,0));
+
+    await page.evaluate(()=>{
+      const target=document.querySelector("#new");
+
+      function send(type,y){
+        const touch=new Touch({
+          identifier:1,target,clientX:150,clientY:y
+        });
+
+        target.dispatchEvent(new TouchEvent(type,{
+          bubbles:true,cancelable:true,
+          touches:type==="touchend"?[]:[touch],
+          changedTouches:[touch]
+        }));
+      }
+
+      send("touchstart",100);
+      send("touchmove",220);
+      send("touchend",220);
+    });
+
+    await until(page,()=>
+      document.querySelector("#new").classList.contains("reachability-active")
+    );
+
+    await page.locator(".simple-emotion").first().tap();
+
+    await until(page,()=>
+      !document.querySelector("#new").classList.contains("reachability-active")
     );
   }
 );

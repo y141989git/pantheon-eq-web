@@ -626,3 +626,11 @@ html[data-theme=dark] #next-thought {
 main {
     padding-bottom:85px!important;
 }
+
+@media (max-width: 700px) and (pointer: coarse) and (hover: none) {
+  html[data-eq-page="home"] #new.reachability-active .dashboard-layout {
+    margin-top: 31vh;
+    margin-top: 31dvh;
+    overflow-anchor: none;
+  }
+}

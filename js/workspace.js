@@ -408,7 +408,12 @@
       const icon = document.createElement("span");
       icon.className = "exp-icon";
       icon.style.setProperty("--app-color",app.color);
-      icon.textContent = app.icon;
+      icon.setAttribute("aria-hidden", "true");
+      const symbol = document.createElement("span");
+      symbol.className = "exp-symbol";
+      if ([...app.icon].length > 1) symbol.classList.add("exp-symbol-wide");
+      symbol.textContent = app.icon;
+      icon.append(symbol);
 
       const label = document.createElement("span");
       label.textContent = app.name;

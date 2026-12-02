@@ -65,7 +65,7 @@ async function capture(root, stage) {
         if (workspace) {
           await page.keyboard.press("Alt+Shift+ArrowRight");
           await page.locator("#exp-grid").waitFor();
-          await page.locator("#eq162-clock-row").waitFor();
+          await page.locator("#exp-clock-widget").waitFor();
           if (await page.locator("#eq162-wall-change").count()) {
             await page.waitForFunction(() =>
               document.documentElement.classList.contains(

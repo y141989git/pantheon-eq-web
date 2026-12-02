@@ -1,10 +1,10 @@
 import {
   db, login, logout, getSession,
   getRecords, addRecord
-} from "./database.js?v=165";
+} from "./database.js?v=166";
 
-import { createDiaryView } from "./diary-view.js?v=165";
-import { installAccountPreferences } from "./account-preferences.js?v=165";
+import { createDiaryView } from "./diary-view.js?v=166";
+import { installAccountPreferences } from "./account-preferences.js?v=166";
 
 const $ = s => document.querySelector(s);
 

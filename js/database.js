@@ -4,7 +4,7 @@ import { createClient } from
 import {
   SUPABASE_URL,
   SUPABASE_KEY
-} from "./config.js?v=165";
+} from "./config.js?v=166";
 
 export const db = createClient(
   SUPABASE_URL,

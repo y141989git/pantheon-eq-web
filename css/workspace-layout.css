@@ -457,7 +457,7 @@ body:has(#private-content:not([hidden])) > header {
   }
 }
 
-/* 165 — четыре плитки на всех устройствах */
+/* Четыре плитки на всех устройствах */
 #new.exp-launcher #exp-grid {
   grid-template-columns: repeat(4,minmax(0,1fr));
   gap: 20px 8px;
@@ -467,7 +467,17 @@ body:has(#private-content:not([hidden])) > header {
 #new.exp-launcher #exp-grid .exp-icon {
   width: min(100%,88px);
   aspect-ratio: 1;
-  font-size: clamp(20px,7vw,34px);
+  container-type: inline-size;
+}
+
+.exp-symbol {
+  font-size: 70cqi;
+  line-height: 1;
+}
+
+.exp-symbol-wide {
+  font-size: 31cqi;
+  font-weight: 700;
 }
 
 #new.exp-launcher #exp-grid .exp-app {
@@ -481,4 +491,24 @@ body:has(#private-content:not([hidden])) > header {
 #new #quick-apps[hidden],
 #new #my-projects[hidden] {
   display: none !important;
+}
+
+/* V166 workspace clock */
+#exp-clock-widget {
+  width:100%;
+  margin-inline:auto;
+  align-items:center;
+  text-align:center;
+}
+
+#exp-clock-widget[data-clock-style] #exp-clock-time {
+  font-size:clamp(60px,21vw,112px);
+}
+
+#exp-clock-widget[data-clock-style="digital"] #exp-clock-time {
+  font-size:clamp(54px,19vw,100px);
+}
+
+#exp-clock-widget .exp-clock-line {
+  justify-content:center;
 }

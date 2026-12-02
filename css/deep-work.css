@@ -117,47 +117,96 @@
   flex-basis: 100%;
   padding: 12px 0 5px;
 }
+.dw-surface #dw-pip[hidden] {
+  display: none;
+}
+.dw-surface #dw-pip {
+  flex: 0 0 42px;
+  height: 42px;
+  color: var(--accent);
+}
 .dw-stat-summary {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
   margin: 12px 0;
 }
 .dw-stat-summary > div {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   background: var(--soft);
-  border-radius: 14px;
-  padding: 12px;
-  gap: 4px;
+  border-radius: 12px;
+  padding: 8px 10px;
 }
 .dw-stat-summary strong {
-  font-size: 27px;
+  font-size: clamp(18px, 4vw, 23px);
+  line-height: 1.25;
   color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
-.dw-stat-summary small {
+.dw-stat-summary small,
+.dw-stat-row,
+.dw-stat-history {
   font-size: 12px;
 }
 .dw-stat-row {
-  margin: 10px 0;
+  margin: 8px 0;
 }
 .dw-stat-row > div:first-child {
   display: flex;
   justify-content: space-between;
-  font-size: 12px;
+  gap: 8px;
 }
-.dw-stat-track {
-  height: 5px;
-  border-radius: 10px;
-  background: var(--soft);
-  margin-top: 5px;
-  overflow: hidden;
+.dw-surface #dw-stats-list .dw-stat-track {
+  height: 6px;
+  margin: 3px 0 0;
 }
-.dw-stat-track > div {
-  height: 100%;
-  border-radius: 10px;
-  background: var(--accent);
+.dw-stat-completion strong,
+.dw-stat-categories h3,
+.dw-stat-history h3 {
+  color: var(--text);
+  font-size: 13px;
+}
+.dw-stat-categories h3,
+.dw-stat-history h3 {
+  margin: 14px 0 6px;
+}
+.dw-stat-history ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dw-stat-history li {
+  --dw-completed: #246a46;
+  --dw-interrupted: #855000;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0 8px;
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+}
+[data-theme="dark"] .dw-stat-history li {
+  --dw-completed: #87d9a8;
+  --dw-interrupted: #ffce7e;
+}
+.dw-stat-history li > strong,
+.dw-stat-duration {
+  color: var(--text);
+}
+.dw-stat-history li > :nth-child(even) {
+  text-align: right;
+}
+.dw-stat-completed,
+.dw-stat-interrupted {
+  font-weight: 650;
+}
+.dw-stat-completed {
+  color: var(--dw-completed);
+}
+.dw-stat-interrupted {
+  color: var(--dw-interrupted);
 }
 #new > #my-trends {
   width: 100%;

@@ -67,3 +67,78 @@ test("break completion and reset preserve recorded focus history", () => {
   assert.equal(reset.phase, "idle");
   assert.deepEqual(reset.history, completed.history);
 });
+
+test("Early reset records 25 minutes",()=>{
+  const running=transition(initial(),"start",0,selection);
+  const stopped=transition(running,"reset",25*60000);
+
+  assert.equal(stopped.phase,"idle");
+  assert.equal(stopped.history.length,1);
+  assert.equal(stopped.history[0].status,"interrupted");
+  assert.equal(stopped.history[0].elapsedSeconds,1500);
+  assert.equal(stopped.history[0].minutes,25);
+  assert.equal(stopped.history[0].plannedMinutes,40);
+  assert.equal(stopped.history[0].id,selection.id);
+});
+
+test("Interrupted focus excludes paused time",()=>{
+  const running=transition(initial(),"start",0,selection);
+  const paused=transition(running,"pause",10*60000);
+  const stopped=transition(paused,"reset",30*60000);
+
+  assert.equal(stopped.history[0].elapsedSeconds,600);
+  assert.equal(stopped.history[0].status,"interrupted");
+});
+
+test("Immediate reset is recorded only once",()=>{
+  const running=transition(initial(),"start",0,selection);
+  const stopped=transition(running,"reset",0);
+
+  assert.equal(stopped.history.length,1);
+  assert.equal(stopped.history[0].elapsedSeconds,0);
+  assert.equal(
+    transition(stopped,"reset",1000).history.length,1
+  );
+});
+
+test("Resetting a break does not create focus history",()=>{
+  const running=transition(initial(),"start",0,selection);
+  const finished=transition(running,"tick",running.endsAt);
+  const rest=transition(finished,"start",running.endsAt,selection);
+  const stopped=transition(rest,"reset",running.endsAt+1000);
+
+  assert.deepEqual(stopped.history,finished.history);
+});
+
+test("Expired focus is completed instead of interrupted",()=>{
+  const running=transition(initial(),"start",0,selection);
+  const stopped=transition(running,"reset",running.endsAt+1);
+
+  assert.equal(stopped.history.length,1);
+  assert.equal(stopped.history[0].minutes,40);
+  assert.notEqual(stopped.history[0].status,"interrupted");
+});
+
+const {summarizeHistory,formatFocusTime}=await import(
+  pathToFileURL(resolve(root,"js/deep-work-stats.js"))
+);
+
+test("Statistics include legacy and interrupted sessions",()=>{
+  const now=new Date(2026,11,2,12);
+  const at=now.getTime()-60000;
+
+  const stats=summarizeHistory([
+    {id:"old",category:"PMP",minutes:40,at},
+    {
+      id:"new",category:"Работа",minutes:25,
+      elapsedSeconds:1500,status:"interrupted",at
+    }
+  ],"day",now);
+
+  assert.equal(stats.total,2);
+  assert.equal(stats.completed,1);
+  assert.equal(stats.interrupted,1);
+  assert.equal(stats.seconds,3900);
+  assert.equal(stats.completion,50);
+  assert.equal(formatFocusTime(stats.seconds),"1 ч 5 мин");
+});

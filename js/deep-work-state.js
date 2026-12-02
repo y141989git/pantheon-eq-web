@@ -1,20 +1,36 @@
+function recordFocus(state, entry) {
+  if (!state.id || state.history.some(({ id }) => id === state.id))
+    return state.history;
+  return [...state.history, { id: state.id, category: state.category, ...entry }];
+}
+
 export function transition(s, action, now, options = {}) {
   const phase = s.phase,
     running = phase === "focus" || phase === "break";
-  const remaining = running ? Math.max(0, s.endsAt - now) : s.remaining || 0;
-  if (running && remaining === 0) {
-    const history =
-      phase === "focus" && !s.history.some((x) => x.id === s.id)
-        ? [
-            ...s.history,
-            {
-              id: s.id,
-              category: s.category,
-              minutes: s.duration,
-              at: s.endsAt,
-            },
-          ]
-        : s.history;
+  const remaining = running ? Math.max(0, s.endsAt - now) : s.remaining;
+  const expired = running && remaining === 0;
+  if (action === "reset") {
+    if (phase === "idle") return s;
+    let history = s.history;
+    if (phase === "focus" && expired) {
+      history = recordFocus(s, { minutes: s.duration, at: s.endsAt });
+    } else if (phase === "focus" || phase === "paused-focus") {
+      const planned = s.duration * 60000;
+      const elapsed = Math.max(0, Math.min(planned, planned - remaining));
+      history = recordFocus(s, {
+        status: "interrupted",
+        elapsedSeconds: elapsed / 1000,
+        plannedMinutes: s.duration,
+        minutes: elapsed / 60000,
+        at: now,
+      });
+    }
+    return { ...s, phase: "idle", endsAt: 0, remaining: 0, id: null, history };
+  }
+  if (expired) {
+    const history = phase === "focus"
+      ? recordFocus(s, { minutes: s.duration, at: s.endsAt })
+      : s.history;
     return {
       ...s,
       phase: phase === "focus" ? "ready-break" : "ready-focus",
@@ -33,8 +49,6 @@ export function transition(s, action, now, options = {}) {
       endsAt: now + remaining,
       remaining: 0,
     };
-  if (action === "reset")
-    return { ...s, phase: "idle", endsAt: 0, remaining: 0, id: null };
   if (action === "start" && !running && phase !== "ready-break") {
     return {
       ...s,

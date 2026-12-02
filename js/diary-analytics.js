@@ -1,5 +1,5 @@
 import { $, emotions, node, dateKey, dayPeriods, dayPeriod, dateLabel, container, removeAfter }
-  from "./diary-format.js?v=165";
+  from "./diary-format.js?v=166";
 
 export function createDiaryAnalytics() {
   let entries = [];
